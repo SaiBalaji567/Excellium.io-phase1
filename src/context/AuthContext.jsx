@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import {
     createContext,
     useContext,
@@ -6,6 +7,7 @@ import {
 } from "react";
 
 import { supabase } from "../services/supabase";
+import { useSessionTimeout } from "../hooks/useSessionTimeout";
 
 const AuthContext = createContext(null);
 
@@ -68,6 +70,12 @@ export function AuthProvider({ children }) {
             subscription.unsubscribe();
         };
     }, []);
+
+    useSessionTimeout(Boolean(user), async () => {
+        await supabase.auth.signOut();
+        setUser(null);
+        setSession(null);
+    });
 
     async function signUp(email, password) {
         return supabase.auth.signUp({

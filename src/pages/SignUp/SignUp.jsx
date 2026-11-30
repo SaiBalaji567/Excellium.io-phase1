@@ -6,6 +6,7 @@ import AuthInput from "../../components/auth/AuthInput";
 import Button from "../../components/common/Button/Button";
 
 import { useAuth } from "../../context/AuthContext";
+import { validatePassword } from "../../utils/password";
 
 function SignUp() {
     const { signUp } = useAuth();
@@ -38,8 +39,9 @@ function SignUp() {
             return;
         }
 
-        if (formData.password.length < 6) {
-            setError("Password must be at least 6 characters.");
+        const { valid, failures } = validatePassword(formData.password);
+        if (!valid) {
+            setError(`Password requirements not met: ${failures.join(", ")}.`);
             return;
         }
 

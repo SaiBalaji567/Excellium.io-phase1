@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function TypingText({
     text,
@@ -8,6 +8,11 @@ function TypingText({
 }) {
 
     const [displayed, setDisplayed] = useState("");
+    const onCompleteRef = useRef(onComplete);
+
+    useEffect(() => {
+        onCompleteRef.current = onComplete;
+    }, [onComplete]);
 
     useEffect(() => {
 
@@ -23,7 +28,7 @@ function TypingText({
 
                 clearInterval(interval);
 
-                onComplete?.();
+                onCompleteRef.current?.();
 
             }
 
@@ -31,7 +36,7 @@ function TypingText({
 
         return () => clearInterval(interval);
 
-    }, [text]);
+    }, [text, speed]);
 
     return (
 

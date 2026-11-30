@@ -6,12 +6,14 @@ import UserInputBar from "./UserInputBar";
 import ThinkingPanel from "./ThinkingPanel";
 import ConversationRenderer from "./ConversationRenderer";
 import BacktestPanel from "./BacktestPanel";
+import DiscussionPanel from "./DiscussionPanel";
 
 function Workspace({
     workflowStage,
     setWorkflowStage,
     strategyId,
-    strategyData,
+    strategyDescription,
+    aiResult,
 }) {
     const [showConversation, setShowConversation] =
         useState(false);
@@ -71,9 +73,23 @@ function Workspace({
                     }
                 />
             ) : (
-                <IntelligencePanel>
-                    <ConversationRenderer />
-                </IntelligencePanel>
+                <>
+                    {aiResult && (
+                        <DiscussionPanel
+                            discussion={aiResult.discussion}
+                            issues={aiResult.issues}
+                            verdict={aiResult.verdict}
+                            possible={aiResult.possible}
+                            questions={aiResult.questions}
+                            recommendations={aiResult.recommendations}
+                            executablePlan={aiResult.executablePlan}
+                        />
+                    )}
+
+                    <IntelligencePanel>
+                        <ConversationRenderer />
+                    </IntelligencePanel>
+                </>
             )}
 
             {showConversation && (
@@ -81,6 +97,7 @@ function Workspace({
                     workflowStage={workflowStage}
                     setWorkflowStage={setWorkflowStage}
                     strategyId={strategyId}
+                    strategyDescription={strategyDescription}
                 />
             )}
 

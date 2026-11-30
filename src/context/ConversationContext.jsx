@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components */
 import {
     createContext,
     useContext,
@@ -76,7 +77,7 @@ export function ConversationProvider({ children }) {
                 strategy_id: activeStrategyId,
                 role: message.role,
                 type: message.type,
-                text: message.text,
+                text: message.text ?? "",
             })
             .select()
             .single();

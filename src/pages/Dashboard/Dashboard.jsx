@@ -7,10 +7,12 @@ import Workspace from "../../components/dashboard/workspace";
 
 import { useAuth } from "../../context/AuthContext";
 import { supabase } from "../../services/supabase";
+import { discussStrategy } from "../../services/aiService";
 
 function Dashboard() {
     const [workflowStage, setWorkflowStage] = useState("describe");
     const [strategyData, setStrategyData] = useState(null);
+    const [aiResult, setAiResult] = useState(null);
     const [error, setError] = useState("");
 
     const { user } = useAuth();
@@ -43,6 +45,15 @@ function Dashboard() {
             ...data,
             strategyId: strategy.id,
         });
+
+        // Mandatory multi-agent discussion for new strategy interpretation.
+        try {
+            const result = await discussStrategy(data.description || data.name || "");
+            setAiResult(result);
+        } catch (e) {
+            console.error("Discussion failed:", e);
+            setAiResult(null);
+        }
 
         setWorkflowStage("interpret");
     }
@@ -86,7 +97,8 @@ function Dashboard() {
                         workflowStage={workflowStage}
                         setWorkflowStage={setWorkflowStage}
                         strategyId={strategyData?.strategyId}
-                        strategyData={strategyData}
+                        strategyDescription={strategyData?.description}
+                        aiResult={aiResult}
                     />
                 )}
 

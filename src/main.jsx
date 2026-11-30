@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 
 import App from "./App";
+import ErrorBoundary from "./components/common/ErrorBoundary";
 
 import { AuthProvider } from "./context/AuthContext";
 import { ConversationProvider } from "./context/ConversationContext";
@@ -12,10 +13,12 @@ import "./styles/animations.css";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
     <React.StrictMode>
-        <AuthProvider>
-            <ConversationProvider>
-                <App />
-            </ConversationProvider>
-        </AuthProvider>
+        <ErrorBoundary>
+            <AuthProvider>
+                <ConversationProvider>
+                    <App />
+                </ConversationProvider>
+            </AuthProvider>
+        </ErrorBoundary>
     </React.StrictMode>
 );

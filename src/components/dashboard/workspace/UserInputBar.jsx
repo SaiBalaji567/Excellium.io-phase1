@@ -2,12 +2,13 @@ import { useState } from "react";
 import { ArrowUp } from "lucide-react";
 
 import { useConversation } from "../../../context/ConversationContext";
-import assistantReplies from "../../../mock/assistantReplies";
+import { interpretStrategy } from "../../../services/aiService";
 
 function UserInputBar({
     workflowStage,
     setWorkflowStage,
     strategyId,
+    strategyDescription,
 }) {
     const [input, setInput] = useState("");
     const [loading, setLoading] = useState(false);
@@ -96,29 +97,52 @@ function UserInputBar({
         );
 
         if (workflowStage === "interpret") {
-            setTimeout(async () => {
-                await addMessage(
-                    {
-                        ...assistantReplies[0],
-                        role: "assistant",
-                    },
-                    strategyId
-                );
+            // Real AI follow-up instead of mock replies.
+            (async () => {
+                try {
+                    const result = await interpretStrategy(
+                        `Strategy: ${strategyDescription || "user strategy"}\n\nUser feedback: ${userInput}`
+                    );
+
+                    const blocks = Array.isArray(result?.blocks)
+                        ? result.blocks
+                        : (Array.isArray(result) ? result : []);
+
+                    for (const block of blocks) {
+                        await addMessage(
+                            {
+                                role: "assistant",
+                                type: block.type || "assistant",
+                                text: block.text || "",
+                                items: block.items,
+                            },
+                            strategyId
+                        );
+                    }
+
+                    // Clarification question (from AI questions or a default).
+                    const question =
+                        (Array.isArray(result?.questions) && result.questions[0]) ||
+                        "Did I interpret your strategy correctly? If anything is inaccurate, tell me what should change.";
+
+                    await addMessage(
+                        {
+                            role: "assistant",
+                            type: "clarification",
+                            title: "Strategy Clarification",
+                            questionNumber: "Question 1 of 1",
+                            question,
+                            helper: "Please specify the desired behavior.",
+                        },
+                        strategyId
+                    );
+                } catch (e) {
+                    console.error("AI follow-up failed:", e);
+                }
 
                 setWorkflowStage("clarify");
-            }, 1800);
-
-            setTimeout(async () => {
-                await addMessage(
-                    {
-                        ...assistantReplies[1],
-                        role: "assistant",
-                    },
-                    strategyId
-                );
-
                 setLoading(false);
-            }, 3300);
+            })();
 
             return;
         }
