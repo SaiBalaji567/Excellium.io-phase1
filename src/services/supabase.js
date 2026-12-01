@@ -1,8 +1,11 @@
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl =
+const rawUrl =
     import.meta.env.EXCELLIUM_SUPABASE_URL ||
     import.meta.env.VITE_SUPABASE_URL;
+const supabaseUrl = rawUrl
+    ? rawUrl.replace(/\/+$/, "").replace(/\/rest\/v1.*$/, "")
+    : undefined;
 const supabaseAnonKey =
     import.meta.env.EXCELLIUM_SUPABASE_ANON_KEY ||
     import.meta.env.VITE_SUPABASE_ANON_KEY;
