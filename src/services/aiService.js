@@ -51,14 +51,22 @@ export async function generateCode(description, platform) {
     return platform === "mql5" ? "// MQL5 template fallback" : "// Pine template fallback";
 }
 
-export async function analyzePerformance(metrics) {
+export async function analyzePerformance(result) {
+    const payload =
+        result && typeof result === "object" && !Array.isArray(result)
+            ? { result }
+            : { metrics: result };
+
     try {
-        const { data } = await aiApi.post("/ai/analyze", { metrics });
-        if (data?.analysis) return data.analysis;
+        const { data } = await aiApi.post("/ai/analyze", payload, { timeout: 60000 });
+        return {
+            analysis: data?.analysis || "",
+            report: data?.report || null,
+        };
     } catch (error) {
-        console.error("AI analyzePerformance failed, falling back to mock:", error);
+        console.error("AI analyzePerformance failed:", error);
+        return { analysis: "", report: null };
     }
-    return "The strategy demonstrates a positive simulated expectancy.";
 }
 
 export default { isAIConfigured, interpretStrategy, discussStrategy, generateCode, analyzePerformance };

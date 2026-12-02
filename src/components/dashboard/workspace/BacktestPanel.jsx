@@ -4,6 +4,7 @@ import { AlertTriangle, Play, RefreshCw } from "lucide-react";
 import { useAuth } from "../../../context/AuthContext";
 import { analyzePerformance } from "../../../services/aiService";
 import {
+    INSTRUMENTS,
     inferBacktestConfig,
     runBacktest,
     saveBacktestRun,
@@ -79,6 +80,43 @@ function formatDate(value) {
     });
 }
 
+function formatDateTime(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "—";
+    return date.toLocaleString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+    });
+}
+
+function formatAge(seconds) {
+    if (seconds === null || seconds === undefined) return "—";
+    const value = Number(seconds);
+    if (!Number.isFinite(value) || value < 0) return "—";
+    if (value < 90) return `${Math.round(value)}s ago`;
+    if (value < 5400) return `${Math.round(value / 60)}m ago`;
+    if (value < 172800) return `${Math.round(value / 3600)}h ago`;
+    return `${Math.round(value / 86400)}d ago`;
+}
+
+const VERDICT_STYLES = {
+    promising: "border-[var(--green)]/40 bg-[var(--green)]/10 text-[var(--green)]",
+    mixed: "border-yellow-500/40 bg-yellow-500/10 text-yellow-300",
+    weak: "border-red-500/40 bg-red-500/10 text-red-300",
+    insufficient_data: "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-secondary)]",
+};
+
+function highlightTone(tone) {
+    if (tone === "positive") return "text-[var(--green)]";
+    if (tone === "negative") return "text-red-400";
+    if (tone === "warning") return "text-yellow-400";
+    return "text-[var(--text-primary)]";
+}
+
 function describeEntry(entry) {
     if (!entry) return "—";
     switch (entry.type) {
@@ -144,8 +182,9 @@ function ConfigCard({ config, onChange, onRun, running }) {
                         Backtest Settings
                     </h3>
                     <p className="mt-1 text-sm text-[var(--text-muted)]">
-                        Real historical candles via Yahoo Finance, with Binance
-                        and Twelve Data fallbacks.
+                        Real candles from Yahoo Finance (1m–1d), with Binance and
+                        Twelve Data fallbacks. Covers forex, indices,
+                        commodities, crypto and stocks.
                     </p>
                 </div>
 
@@ -169,6 +208,7 @@ function ConfigCard({ config, onChange, onRun, running }) {
                     Symbol
                     <input
                         type="text"
+                        list="backtest-symbols"
                         value={config.symbol}
                         disabled={running}
                         onChange={(event) =>
@@ -177,6 +217,13 @@ function ConfigCard({ config, onChange, onRun, running }) {
                         placeholder="XAUUSD"
                         className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 text-sm uppercase text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--green)] disabled:opacity-60"
                     />
+                    <datalist id="backtest-symbols">
+                        {INSTRUMENTS.flatMap((group) => group.symbols).map(
+                            (symbol) => (
+                                <option key={symbol} value={symbol} />
+                            )
+                        )}
+                    </datalist>
                 </label>
 
                 <label className="text-sm text-[var(--text-secondary)]">
@@ -189,6 +236,8 @@ function ConfigCard({ config, onChange, onRun, running }) {
                         }
                         className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--green)] disabled:opacity-60"
                     >
+                        <option value="1m">1 minute</option>
+                        <option value="5m">5 minutes</option>
                         <option value="15m">15 minutes</option>
                         <option value="30m">30 minutes</option>
                         <option value="1h">1 hour</option>
@@ -231,6 +280,19 @@ function ConfigCard({ config, onChange, onRun, running }) {
                     />
                 </label>
             </div>
+
+            <label className="mt-4 flex cursor-pointer items-center gap-3 text-sm text-[var(--text-secondary)]">
+                <input
+                    type="checkbox"
+                    checked={Boolean(config.fresh)}
+                    disabled={running}
+                    onChange={(event) =>
+                        onChange("fresh", event.target.checked)
+                    }
+                    className="h-4 w-4 accent-[var(--green)]"
+                />
+                Bypass cache and pull the latest available bars now
+            </label>
         </div>
     );
 }
@@ -333,7 +395,7 @@ function ErrorPanel({ error, onRetry }) {
     );
 }
 
-function PerformanceReport({ result, analysis, analysisLoading, onRerun }) {
+function PerformanceReport({ result, analysis, report, analysisLoading, onRerun }) {
     const metrics = result.metrics || {};
     const spec = result.spec || {};
     const equityValues = (result.equityCurve || []).map((point) =>
@@ -404,6 +466,13 @@ function PerformanceReport({ result, analysis, analysisLoading, onRerun }) {
                         Capital:{" "}
                         <span className="text-[var(--text-secondary)]">
                             {formatCurrency(metrics.initialCapital)}
+                        </span>
+                    </span>
+                    <span>
+                        Latest bar:{" "}
+                        <span className="text-[var(--text-secondary)]">
+                            {formatDateTime(result.period?.to)} (
+                            {formatAge(result.lastBarAgeSeconds)})
                         </span>
                     </span>
                 </div>
@@ -817,20 +886,123 @@ function PerformanceReport({ result, analysis, analysisLoading, onRerun }) {
             )}
 
             <div className="rounded-2xl border border-[var(--green)]/20 bg-[var(--green)]/5 p-7">
-                <h3 className="text-lg font-medium text-[var(--green)]">
-                    AI Performance Analysis
-                </h3>
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div>
+                        <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
+                            Performance Report
+                        </p>
+                        <h3 className="mt-1 text-2xl font-semibold text-[var(--text-primary)]">
+                            {report?.headline || "Backtest Analysis"}
+                        </h3>
+                    </div>
 
-                <p className="mt-4 whitespace-pre-line leading-8 text-[var(--text-secondary)]">
+                    {report?.verdict && (
+                        <span
+                            className={`rounded-full border px-4 py-1.5 text-sm font-medium ${
+                                VERDICT_STYLES[report.verdict] ||
+                                VERDICT_STYLES.insufficient_data
+                            }`}
+                        >
+                            {report.verdictLabel}
+                        </span>
+                    )}
+                </div>
+
+                {report?.highlights?.length > 0 && (
+                    <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                        {report.highlights.map((item) => (
+                            <div
+                                key={item.label}
+                                className="rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3"
+                            >
+                                <p className="text-xs text-[var(--text-muted)]">
+                                    {item.label}
+                                </p>
+                                <p
+                                    className={`mt-1 text-lg font-semibold ${highlightTone(
+                                        item.tone
+                                    )}`}
+                                >
+                                    {item.value}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                )}
+
+                <p className="mt-5 whitespace-pre-line leading-8 text-[var(--text-secondary)]">
                     {analysisLoading
-                        ? "Analyzing the backtest metrics..."
-                        : analysis || result.summary}
+                        ? "Generating the report from the backtest results..."
+                        : analysis || report?.summary || result.summary}
                 </p>
 
-                <p className="mt-4 text-xs leading-6 text-[var(--text-muted)]">
-                    These figures come from a proxy backtest on historical OHLC
-                    data. They are not live, broker-executed, or independently
-                    validated trading performance.
+                {report && (
+                    <div className="mt-6 grid gap-6 md:grid-cols-2">
+                        <div>
+                            <h4 className="text-sm font-semibold text-[var(--green)]">
+                                What worked
+                            </h4>
+                            {report.strengths?.length ? (
+                                <ul className="mt-3 space-y-2 text-sm leading-6 text-[var(--text-secondary)]">
+                                    {report.strengths.map((item) => (
+                                        <li key={item}>• {item}</li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p className="mt-3 text-sm text-[var(--text-muted)]">
+                                    No clear strengths detected in this sample.
+                                </p>
+                            )}
+                        </div>
+
+                        <div>
+                            <h4 className="text-sm font-semibold text-red-300">
+                                What needs work
+                            </h4>
+                            {report.weaknesses?.length ? (
+                                <ul className="mt-3 space-y-2 text-sm leading-6 text-[var(--text-secondary)]">
+                                    {report.weaknesses.map((item) => (
+                                        <li key={item}>• {item}</li>
+                                    ))}
+                                </ul>
+                            ) : (
+                                <p className="mt-3 text-sm text-[var(--text-muted)]">
+                                    No major weaknesses flagged.
+                                </p>
+                            )}
+                        </div>
+                    </div>
+                )}
+
+                {report?.riskAssessment && (
+                    <div className="mt-6 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] p-4">
+                        <h4 className="text-sm font-semibold text-[var(--text-primary)]">
+                            Risk assessment
+                        </h4>
+                        <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
+                            {report.riskAssessment}
+                        </p>
+                    </div>
+                )}
+
+                {report?.recommendations?.length > 0 && (
+                    <div className="mt-6">
+                        <h4 className="text-sm font-semibold text-[var(--text-primary)]">
+                            Recommendations
+                        </h4>
+                        <ul className="mt-3 space-y-2 text-sm leading-6 text-[var(--text-secondary)]">
+                            {report.recommendations.map((item) => (
+                                <li key={item}>• {item}</li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
+                <p className="mt-5 text-xs leading-6 text-[var(--text-muted)]">
+                    This report is generated from the simulated backtest results
+                    above. The figures come from a proxy backtest on historical
+                    OHLC data — they are not live, broker-executed, or
+                    independently validated trading performance.
                 </p>
             </div>
 
@@ -869,6 +1041,7 @@ function BacktestPanel({
     const [result, setResult] = useState(null);
     const [error, setError] = useState("");
     const [analysis, setAnalysis] = useState("");
+    const [report, setReport] = useState(null);
     const [analysisLoading, setAnalysisLoading] = useState(false);
 
     const hasAutoRun = useRef(false);
@@ -891,6 +1064,7 @@ function BacktestPanel({
         setError("");
         setResult(null);
         setAnalysis("");
+        setReport(null);
         setAnalysisLoading(false);
 
         try {
@@ -913,11 +1087,13 @@ function BacktestPanel({
 
             setAnalysisLoading(true);
             try {
-                const text = await analyzePerformance(data.metrics);
-                setAnalysis(text || "");
+                const ai = await analyzePerformance(data);
+                setAnalysis(ai?.analysis || "");
+                setReport(ai?.report || null);
             } catch (analysisError) {
                 console.error("AI performance analysis failed:", analysisError);
                 setAnalysis("");
+                setReport(null);
             } finally {
                 setAnalysisLoading(false);
             }
@@ -968,6 +1144,7 @@ function BacktestPanel({
                 <PerformanceReport
                     result={result}
                     analysis={analysis}
+                    report={report}
                     analysisLoading={analysisLoading}
                     onRerun={() => void execute(config)}
                 />
