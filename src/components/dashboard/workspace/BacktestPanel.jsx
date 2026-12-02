@@ -1,518 +1,275 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AlertTriangle, Play, RefreshCw } from "lucide-react";
 
-const steps = [
-    "Compiling strategy logic...",
-    "Loading historical market data...",
-    "Detecting liquidity sweeps...",
-    "Identifying Fair Value Gaps...",
-    "Validating entry conditions...",
-    "Running historical trade simulations...",
-    "Calculating performance metrics...",
-    "Stress testing risk model...",
-    "Generating institutional report...",
+import { useAuth } from "../../../context/AuthContext";
+import { analyzePerformance } from "../../../services/aiService";
+import {
+    inferBacktestConfig,
+    runBacktest,
+    saveBacktestRun,
+} from "../../../services/backtestService";
+
+const RUN_STEPS = [
+    "Compiling the strategy into a proxy model",
+    "Requesting historical market data",
+    "Validating candle quality and coverage",
+    "Running trade-by-trade simulation",
+    "Calculating risk and performance metrics",
+    "Building the performance report",
 ];
 
-const equityData = [
-    100, 104, 101, 109, 116, 113, 121, 128, 125,
-    137, 145, 142, 151, 160, 157, 169, 181, 176,
-    186, 195, 191, 204, 218, 231, 244, 252, 267,
-    281, 286.4,
-];
+const SOURCE_LABELS = {
+    yahoo: "Yahoo Finance",
+    binance: "Binance",
+    twelvedata: "Twelve Data",
+};
 
-const drawdownData = [
-    0, -1.2, -3.8, -2.1, -1.4, -4.7, -2.3, -1.1,
-    -2.8, -1.5, -3.2, -1.7, -2.4, -1.3, -3.6, -2.1,
-    -1.2, -4.1, -2.8, -1.6, -2.4, -1.1, -1.8, -0.9,
-    -1.4, -0.8, -1.2, -0.6, -0.4,
-];
+function buildLinePath(values, width, height, padding = 10) {
+    if (!values.length) return "";
 
-const monthlyReturns = [
-    4.2, -1.8, 7.4, 5.1, -2.3, 8.6,
-    6.2, 3.9, -1.4, 9.1, 5.7, 4.8,
-];
+    const min = Math.min(...values);
+    const max = Math.max(...values);
+    const span = max - min || 1;
+    const usableHeight = height - padding * 2;
 
-function buildLinePath(data, width, height, min, max) {
-    return data
+    return values
         .map((value, index) => {
             const x =
-                (index / (data.length - 1)) * width;
-
+                values.length === 1
+                    ? width / 2
+                    : (index / (values.length - 1)) * width;
             const y =
-                height -
-                ((value - min) / (max - min)) * height;
+                padding + (1 - (value - min) / span) * usableHeight;
 
-            return `${index === 0 ? "M" : "L"} ${x} ${y}`;
+            return `${index === 0 ? "M" : "L"} ${x.toFixed(2)} ${y.toFixed(2)}`;
         })
         .join(" ");
 }
 
-function Metric({ label, value, positive = false }) {
-    return (
-        <div
-            className="
-                rounded-2xl
-                border
-                border-[var(--border)]
-                bg-[var(--bg-primary)]
-                p-5
-            "
-        >
-            <p className="text-sm text-[var(--text-muted)]">
-                {label}
-            </p>
+function formatPct(value, digits = 2) {
+    const number = Number(value || 0);
+    return `${number >= 0 ? "+" : ""}${number.toFixed(digits)}%`;
+}
 
-            <p
-                className={`mt-2 text-2xl font-semibold ${
-                    positive
-                        ? "text-[var(--green)]"
-                        : "text-[var(--text-primary)]"
-                }`}
-            >
+function formatMagnitudePct(value, digits = 2) {
+    return `${Math.abs(Number(value || 0)).toFixed(digits)}%`;
+}
+
+function formatR(value) {
+    const number = Number(value || 0);
+    return `${number >= 0 ? "+" : ""}${number.toFixed(2)}R`;
+}
+
+function formatCurrency(value) {
+    return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2,
+    }).format(Number(value || 0));
+}
+
+function formatDate(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return "—";
+    return date.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+    });
+}
+
+function describeEntry(entry) {
+    if (!entry) return "—";
+    switch (entry.type) {
+        case "ema_cross":
+            return `EMA ${entry.fast} / ${entry.slow} crossover`;
+        case "breakout":
+            return `${entry.lookback}-bar breakout`;
+        case "rsi":
+            return `RSI ${entry.period} (${entry.oversold}/${entry.overbought})`;
+        case "price_vs_ma":
+            return `Price vs SMA ${entry.maPeriod} (${entry.side})`;
+        case "always":
+            return "Always in market";
+        default:
+            return entry.type;
+    }
+}
+
+function describeFilters(filters = []) {
+    if (!filters.length) return "None";
+    return filters
+        .map((filter) => {
+            if (filter.type === "price_vs_ma") {
+                return `Price ${filter.side} SMA ${filter.maPeriod}`;
+            }
+            if (filter.type === "ema_trend") {
+                return `EMA ${filter.fast} > EMA ${filter.slow}`;
+            }
+            if (filter.type === "rsi") {
+                return `RSI ${filter.period} guard`;
+            }
+            return filter.type;
+        })
+        .join(" · ");
+}
+
+function Metric({ label, value, tone = "neutral" }) {
+    const toneClass =
+        tone === "positive"
+            ? "text-[var(--green)]"
+            : tone === "negative"
+                ? "text-red-400"
+                : tone === "warning"
+                    ? "text-yellow-400"
+                    : "text-[var(--text-primary)]";
+
+    return (
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)] p-5">
+            <p className="text-sm text-[var(--text-muted)]">{label}</p>
+            <p className={`mt-2 text-2xl font-semibold ${toneClass}`}>
                 {value}
             </p>
         </div>
     );
 }
 
-function PerformanceReport() {
-    const equityPath = buildLinePath(
-        equityData,
-        700,
-        240,
-        90,
-        300
-    );
-
-    const drawdownPath = buildLinePath(
-        drawdownData,
-        700,
-        180,
-        -5,
-        1
-    );
-
-    const maxMonthlyReturn = Math.max(
-        ...monthlyReturns.map(Math.abs)
-    );
-
+function ConfigCard({ config, onChange, onRun, running }) {
     return (
-        <section className="space-y-8">
-
-            <div>
-                <h2 className="text-3xl font-semibold text-[var(--text-primary)]">
-                    Performance Report
-                </h2>
-
-                <p className="mt-2 text-[var(--text-secondary)]">
-                    Historical validation completed successfully.
-                </p>
-            </div>
-
-            <div
-                className="
-                    grid
-                    grid-cols-2
-                    gap-4
-                    md:grid-cols-4
-                "
-            >
-                <Metric
-                    label="Net Return"
-                    value="+186.4%"
-                    positive
-                />
-
-                <Metric
-                    label="Win Rate"
-                    value="68.4%"
-                    positive
-                />
-
-                <Metric
-                    label="Profit Factor"
-                    value="2.31"
-                    positive
-                />
-
-                <Metric
-                    label="Max Drawdown"
-                    value="4.7%"
-                />
-
-                <Metric
-                    label="Sharpe Ratio"
-                    value="1.82"
-                    positive
-                />
-
-                <Metric
-                    label="Total Trades"
-                    value="247"
-                />
-
-                <Metric
-                    label="Expectancy"
-                    value="+0.47R"
-                    positive
-                />
-
-                <Metric
-                    label="Avg. Trade"
-                    value="+0.76%"
-                    positive
-                />
-            </div>
-
-            <div
-                className="
-                    rounded-2xl
-                    border
-                    border-[var(--border)]
-                    bg-[var(--bg-primary)]
-                    p-6
-                "
-            >
-                <div className="mb-5">
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)]/60 p-6 backdrop-blur-xl">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
                     <h3 className="text-lg font-medium text-[var(--text-primary)]">
-                        Equity Curve
+                        Backtest Settings
                     </h3>
-
                     <p className="mt-1 text-sm text-[var(--text-muted)]">
-                        Simulated cumulative strategy performance
+                        Real historical candles via Yahoo Finance, with Binance
+                        and Twelve Data fallbacks.
                     </p>
                 </div>
 
-                <div className="w-full overflow-hidden">
-                    <svg
-                        viewBox="0 0 700 240"
-                        className="h-auto w-full"
-                        role="img"
-                        aria-label="Equity curve showing simulated strategy growth"
-                    >
-                        <line
-                            x1="0"
-                            y1="210"
-                            x2="700"
-                            y2="210"
-                            stroke="currentColor"
-                            opacity="0.12"
-                        />
-
-                        <line
-                            x1="0"
-                            y1="120"
-                            x2="700"
-                            y2="120"
-                            stroke="currentColor"
-                            opacity="0.08"
-                        />
-
-                        <line
-                            x1="0"
-                            y1="30"
-                            x2="700"
-                            y2="30"
-                            stroke="currentColor"
-                            opacity="0.08"
-                        />
-
-                        <path
-                            d={equityPath}
-                            fill="none"
-                            stroke="var(--green)"
-                            strokeWidth="3"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                </div>
-            </div>
-
-            <div
-                className="
-                    rounded-2xl
-                    border
-                    border-[var(--border)]
-                    bg-[var(--bg-primary)]
-                    p-6
-                "
-            >
-                <div className="mb-5">
-                    <h3 className="text-lg font-medium text-[var(--text-primary)]">
-                        Drawdown Curve
-                    </h3>
-
-                    <p className="mt-1 text-sm text-[var(--text-muted)]">
-                        Simulated portfolio drawdown
-                    </p>
-                </div>
-
-                <svg
-                    viewBox="0 0 700 180"
-                    className="h-auto w-full"
-                    role="img"
-                    aria-label="Drawdown curve showing simulated portfolio drawdowns"
+                <button
+                    type="button"
+                    onClick={onRun}
+                    disabled={running}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--green)] px-5 py-3 text-sm font-semibold text-black transition-all duration-300 hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                    <line
-                        x1="0"
-                        y1="30"
-                        x2="700"
-                        y2="30"
-                        stroke="currentColor"
-                        opacity="0.08"
-                    />
-
-                    <line
-                        x1="0"
-                        y1="90"
-                        x2="700"
-                        y2="90"
-                        stroke="currentColor"
-                        opacity="0.08"
-                    />
-
-                    <line
-                        x1="0"
-                        y1="150"
-                        x2="700"
-                        y2="150"
-                        stroke="currentColor"
-                        opacity="0.12"
-                    />
-
-                    <path
-                        d={drawdownPath}
-                        fill="none"
-                        stroke="var(--text-secondary)"
-                        strokeWidth="3"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    />
-                </svg>
+                    {running ? (
+                        <RefreshCw size={16} className="animate-spin" />
+                    ) : (
+                        <Play size={16} />
+                    )}
+                    {running ? "Running..." : "Run backtest"}
+                </button>
             </div>
 
-            <div
-                className="
-                    rounded-2xl
-                    border
-                    border-[var(--border)]
-                    bg-[var(--bg-primary)]
-                    p-6
-                "
-            >
-                <div className="mb-6">
-                    <h3 className="text-lg font-medium text-[var(--text-primary)]">
-                        Monthly Returns
-                    </h3>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <label className="text-sm text-[var(--text-secondary)]">
+                    Symbol
+                    <input
+                        type="text"
+                        value={config.symbol}
+                        disabled={running}
+                        onChange={(event) =>
+                            onChange("symbol", event.target.value.toUpperCase())
+                        }
+                        placeholder="XAUUSD"
+                        className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 text-sm uppercase text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--green)] disabled:opacity-60"
+                    />
+                </label>
 
-                    <p className="mt-1 text-sm text-[var(--text-muted)]">
-                        Simulated monthly performance distribution
-                    </p>
-                </div>
+                <label className="text-sm text-[var(--text-secondary)]">
+                    Timeframe
+                    <select
+                        value={config.timeframe}
+                        disabled={running}
+                        onChange={(event) =>
+                            onChange("timeframe", event.target.value)
+                        }
+                        className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--green)] disabled:opacity-60"
+                    >
+                        <option value="15m">15 minutes</option>
+                        <option value="30m">30 minutes</option>
+                        <option value="1h">1 hour</option>
+                        <option value="4h">4 hours</option>
+                        <option value="1d">1 day</option>
+                    </select>
+                </label>
 
-                <div className="grid grid-cols-6 gap-3 md:grid-cols-12">
+                <label className="text-sm text-[var(--text-secondary)]">
+                    Initial capital (USD)
+                    <input
+                        type="number"
+                        min="100"
+                        step="100"
+                        value={config.initialCapital}
+                        disabled={running}
+                        onChange={(event) =>
+                            onChange(
+                                "initialCapital",
+                                Number(event.target.value)
+                            )
+                        }
+                        className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--green)] disabled:opacity-60"
+                    />
+                </label>
 
-                    {monthlyReturns.map((value, index) => {
-                        const height = Math.max(
-                            12,
-                            (Math.abs(value) /
-                                maxMonthlyReturn) *
-                                100
-                        );
-
-                        return (
-                            <div
-                                key={index}
-                                className="flex flex-col items-center gap-2"
-                            >
-                                <div className="flex h-32 items-end">
-                                    <div
-                                        className="
-                                            w-5
-                                            rounded-t-md
-                                            bg-[var(--green)]
-                                        "
-                                        style={{
-                                            height: `${height}%`,
-                                            opacity:
-                                                value > 0
-                                                    ? 1
-                                                    : 0.35,
-                                        }}
-                                    />
-                                </div>
-
-                                <span className="text-xs text-[var(--text-muted)]">
-                                    {index + 1}
-                                </span>
-
-                                <span
-                                    className={
-                                        value >= 0
-                                            ? "text-xs text-[var(--green)]"
-                                            : "text-xs text-[var(--text-muted)]"
-                                    }
-                                >
-                                    {value > 0 ? "+" : ""}
-                                    {value}%
-                                </span>
-                            </div>
-                        );
-                    })}
-
-                </div>
+                <label className="text-sm text-[var(--text-secondary)]">
+                    Risk per trade (%)
+                    <input
+                        type="number"
+                        min="0.1"
+                        max="10"
+                        step="0.1"
+                        value={config.riskPercent}
+                        disabled={running}
+                        onChange={(event) =>
+                            onChange("riskPercent", Number(event.target.value))
+                        }
+                        className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--green)] disabled:opacity-60"
+                    />
+                </label>
             </div>
-
-            <div
-                className="
-                    rounded-2xl
-                    border
-                    border-[var(--green)]/20
-                    bg-[var(--green)]/5
-                    p-7
-                "
-            >
-                <h3 className="text-lg font-medium text-[var(--green)]">
-                    AI Performance Analysis
-                </h3>
-
-                <p className="mt-4 leading-8 text-[var(--text-secondary)]">
-                    The strategy demonstrates a positive simulated
-                    expectancy with a strong profit factor and controlled
-                    drawdown. Performance remains relatively consistent
-                    across the tested period, while the equity curve shows
-                    sustained growth with limited periods of contraction.
-                </p>
-
-                <p className="mt-4 leading-8 text-[var(--text-secondary)]">
-                    The primary strength is the combination of a high
-                    win rate and disciplined position management. The
-                    simulated maximum drawdown remains below 5%, indicating
-                    comparatively controlled downside risk within this
-                    demonstration dataset.
-                </p>
-
-                <p className="mt-4 leading-8 text-[var(--text-secondary)]">
-                    These figures are simulated prototype results and are
-                    not live or independently validated trading performance.
-                </p>
-            </div>
-
-            <div
-                className="
-                    rounded-2xl
-                    border
-                    border-[var(--green)]/30
-                    bg-[var(--green)]/5
-                    p-7
-                "
-            >
-                <h3 className="text-xl font-semibold text-[var(--text-primary)]">
-                    Strategy Approval Required
-                </h3>
-
-                <p className="mt-3 text-lg leading-8 text-[var(--text-primary)]">
-                    Are you satisfied with the strategy's performance,
-                    or would you like to make changes before code generation?
-                </p>
-
-                <p className="mt-3 text-sm text-[var(--text-muted)]">
-                    Code generation will only become available after you
-                    approve the current strategy performance.
-                </p>
-            </div>
-
-        </section>
+        </div>
     );
 }
 
-function BacktestPanel({ setWorkflowStage }) {
-    const [currentStep, setCurrentStep] = useState(0);
-    const [completed, setCompleted] = useState(false);
-
-    useEffect(() => {
-        if (currentStep >= steps.length - 1) {
-            const timer = setTimeout(() => {
-                setCompleted(true);
-                setWorkflowStage("report");
-            }, 1000);
-
-            return () => clearTimeout(timer);
-        }
-
-        const timer = setTimeout(() => {
-            setCurrentStep((prev) => prev + 1);
-        }, 900);
-
-        return () => clearTimeout(timer);
-    }, [currentStep, setWorkflowStage]);
-
-    if (completed) {
-        return <PerformanceReport />;
-    }
-
-    const progress =
-        ((currentStep + 1) / steps.length) * 100;
+function ProgressPanel({ currentStep }) {
+    const progress = ((currentStep + 1) / RUN_STEPS.length) * 100;
 
     return (
-        <section
-            className="
-                rounded-3xl
-                border
-                border-[var(--border)]
-                bg-[var(--bg-secondary)]
-                p-10
-            "
-        >
+        <section className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)] p-10">
             <h2 className="text-3xl font-semibold text-[var(--text-primary)]">
                 Historical Validation
             </h2>
 
             <p className="mt-3 text-[var(--text-secondary)]">
-                Running institutional-grade simulations on historical market
-                data.
+                Fetching real historical candles and running the strategy
+                simulation.
             </p>
 
             <div className="mt-10">
-
                 <div className="mb-4 flex justify-between text-sm text-[var(--text-secondary)]">
                     <span>Progress</span>
-
-                    <span>
-                        {Math.round(progress)}%
-                    </span>
+                    <span>{Math.round(progress)}%</span>
                 </div>
 
                 <div className="h-3 overflow-hidden rounded-full bg-[var(--bg-primary)]">
-
                     <div
-                        className="
-                            h-full
-                            rounded-full
-                            bg-[var(--green)]
-                            transition-all
-                            duration-700
-                        "
-                        style={{
-                            width: `${progress}%`,
-                        }}
+                        className="h-full rounded-full bg-[var(--green)] transition-all duration-700"
+                        style={{ width: `${progress}%` }}
                     />
-
                 </div>
-
             </div>
 
             <div className="mt-10 space-y-5">
-
-                {steps.map((step, index) => {
+                {RUN_STEPS.map((step, index) => {
                     const done = index < currentStep;
                     const active = index === currentStep;
 
                     return (
-                        <div
-                            key={step}
-                            className="flex items-center gap-4"
-                        >
+                        <div key={step} className="flex items-center gap-4">
                             <span
                                 className={
                                     done
@@ -522,11 +279,7 @@ function BacktestPanel({ setWorkflowStage }) {
                                             : "text-[var(--text-muted)]"
                                 }
                             >
-                                {done
-                                    ? "✓"
-                                    : active
-                                        ? "⟳"
-                                        : "○"}
+                                {done ? "✓" : active ? "⟳" : "○"}
                             </span>
 
                             <span
@@ -543,10 +296,683 @@ function BacktestPanel({ setWorkflowStage }) {
                         </div>
                     );
                 })}
+            </div>
+        </section>
+    );
+}
 
+function ErrorPanel({ error, onRetry }) {
+    return (
+        <section className="rounded-3xl border border-red-500/30 bg-red-500/5 p-8">
+            <div className="flex items-start gap-4">
+                <AlertTriangle className="mt-1 text-red-400" size={22} />
+                <div>
+                    <h2 className="text-xl font-semibold text-red-300">
+                        Backtest could not run
+                    </h2>
+                    <p className="mt-3 text-sm leading-7 text-red-200/80">
+                        {error}
+                    </p>
+                    <p className="mt-3 text-sm leading-7 text-[var(--text-muted)]">
+                        Try a supported symbol such as XAUUSD, EURUSD, BTCUSD,
+                        SPX500 or NAS100, or change the timeframe. If the data
+                        provider is rate-limited, add a Twelve Data key to the
+                        Render environment and redeploy.
+                    </p>
+                    <button
+                        type="button"
+                        onClick={onRetry}
+                        className="mt-5 inline-flex items-center gap-2 rounded-xl border border-red-400/40 px-5 py-3 text-sm font-medium text-red-200 transition-colors hover:bg-red-500/10"
+                    >
+                        <RefreshCw size={16} />
+                        Retry backtest
+                    </button>
+                </div>
+            </div>
+        </section>
+    );
+}
+
+function PerformanceReport({ result, analysis, analysisLoading, onRerun }) {
+    const metrics = result.metrics || {};
+    const spec = result.spec || {};
+    const equityValues = (result.equityCurve || []).map((point) =>
+        Number(point.equity)
+    );
+    const drawdownValues = (result.drawdownCurve || []).map((point) =>
+        Number(point.value)
+    );
+    const equityPath = buildLinePath(equityValues, 700, 240);
+    const drawdownPath = buildLinePath(drawdownValues, 700, 180);
+
+    const monthly = (result.monthlyReturns || []).slice(-24);
+    const maxMonthly = Math.max(
+        1,
+        ...monthly.map((item) => Math.abs(Number(item.returnPct || 0)))
+    );
+
+    const trades = (result.trades || []).slice(-12).reverse();
+    const sourceLabel =
+        SOURCE_LABELS[result.dataSource] || result.dataSource || "market data";
+
+    return (
+        <section className="space-y-8">
+            <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                    <h2 className="text-3xl font-semibold text-[var(--text-primary)]">
+                        Performance Report
+                    </h2>
+                    <p className="mt-2 text-[var(--text-secondary)]">
+                        {result.symbol} · {result.timeframe} ·{" "}
+                        {SOURCE_LABELS[result.dataSource] || result.dataSource}
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    onClick={onRerun}
+                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-5 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--green)] hover:text-[var(--green)]"
+                >
+                    <RefreshCw size={16} />
+                    Re-run
+                </button>
             </div>
 
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)]/60 px-6 py-4 text-sm text-[var(--text-muted)]">
+                <div className="flex flex-wrap gap-x-8 gap-y-2">
+                    <span>
+                        Provider:{" "}
+                        <span className="text-[var(--text-secondary)]">
+                            {sourceLabel} ({result.providerSymbol})
+                        </span>
+                    </span>
+                    <span>
+                        Candles:{" "}
+                        <span className="text-[var(--text-secondary)]">
+                            {result.barCount?.toLocaleString?.() ??
+                                result.barCount}
+                        </span>
+                    </span>
+                    <span>
+                        Period:{" "}
+                        <span className="text-[var(--text-secondary)]">
+                            {formatDate(result.period?.from)} →{" "}
+                            {formatDate(result.period?.to)}
+                        </span>
+                    </span>
+                    <span>
+                        Capital:{" "}
+                        <span className="text-[var(--text-secondary)]">
+                            {formatCurrency(metrics.initialCapital)}
+                        </span>
+                    </span>
+                </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                <Metric
+                    label="Net Return"
+                    value={formatPct(metrics.netReturnPct)}
+                    tone={
+                        Number(metrics.netReturnPct) >= 0
+                            ? "positive"
+                            : "negative"
+                    }
+                />
+                <Metric
+                    label="Win Rate"
+                    value={`${Number(metrics.winRate || 0).toFixed(1)}%`}
+                    tone={Number(metrics.winRate) >= 50 ? "positive" : "neutral"}
+                />
+                <Metric
+                    label="Profit Factor"
+                    value={
+                        Number(metrics.profitFactor) >= 99
+                            ? "∞"
+                            : Number(metrics.profitFactor || 0).toFixed(2)
+                    }
+                    tone={
+                        Number(metrics.profitFactor) > 1.5
+                            ? "positive"
+                            : Number(metrics.profitFactor) > 1
+                                ? "neutral"
+                                : "negative"
+                    }
+                />
+                <Metric
+                    label="Max Drawdown"
+                    value={formatMagnitudePct(metrics.maxDrawdownPct)}
+                    tone="warning"
+                />
+                <Metric
+                    label="Sharpe Ratio"
+                    value={Number(metrics.sharpe || 0).toFixed(2)}
+                    tone={
+                        Number(metrics.sharpe) > 1
+                            ? "positive"
+                            : Number(metrics.sharpe) > 0
+                                ? "neutral"
+                                : "negative"
+                    }
+                />
+                <Metric
+                    label="Total Trades"
+                    value={Number(metrics.totalTrades || 0).toLocaleString()}
+                />
+                <Metric
+                    label="Expectancy"
+                    value={formatR(metrics.expectancyR)}
+                    tone={
+                        Number(metrics.expectancyR) >= 0
+                            ? "positive"
+                            : "negative"
+                    }
+                />
+                <Metric
+                    label="Avg. Trade"
+                    value={formatPct(metrics.avgTradePct)}
+                    tone={
+                        Number(metrics.avgTradePct) >= 0
+                            ? "positive"
+                            : "negative"
+                    }
+                />
+            </div>
+
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)] p-6">
+                <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <h3 className="text-lg font-medium text-[var(--text-primary)]">
+                            Equity Curve
+                        </h3>
+                        <p className="mt-1 text-sm text-[var(--text-muted)]">
+                            Simulated cumulative equity using{" "}
+                            {formatCurrency(metrics.initialCapital)} starting
+                            capital
+                        </p>
+                    </div>
+                    <div className="text-right text-sm">
+                        <p className="text-[var(--text-muted)]">Final equity</p>
+                        <p className="font-semibold text-[var(--green)]">
+                            {formatCurrency(metrics.finalEquity)}
+                        </p>
+                    </div>
+                </div>
+
+                {equityPath ? (
+                    <svg
+                        viewBox="0 0 700 240"
+                        className="h-auto w-full"
+                        role="img"
+                        aria-label="Equity curve from the backtest"
+                    >
+                        {[40, 120, 200].map((y) => (
+                            <line
+                                key={y}
+                                x1="0"
+                                y1={y}
+                                x2="700"
+                                y2={y}
+                                stroke="currentColor"
+                                opacity="0.08"
+                            />
+                        ))}
+                        <path
+                            d={equityPath}
+                            fill="none"
+                            stroke="var(--green)"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+                ) : (
+                    <p className="text-sm text-[var(--text-muted)]">
+                        No equity data returned.
+                    </p>
+                )}
+            </div>
+
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)] p-6">
+                <div className="mb-5">
+                    <h3 className="text-lg font-medium text-[var(--text-primary)]">
+                        Drawdown Curve
+                    </h3>
+                    <p className="mt-1 text-sm text-[var(--text-muted)]">
+                        Peak-to-trough decline during the backtest
+                    </p>
+                </div>
+
+                {drawdownPath ? (
+                    <svg
+                        viewBox="0 0 700 180"
+                        className="h-auto w-full"
+                        role="img"
+                        aria-label="Drawdown curve from the backtest"
+                    >
+                        {[30, 90, 150].map((y) => (
+                            <line
+                                key={y}
+                                x1="0"
+                                y1={y}
+                                x2="700"
+                                y2={y}
+                                stroke="currentColor"
+                                opacity="0.08"
+                            />
+                        ))}
+                        <path
+                            d={drawdownPath}
+                            fill="none"
+                            stroke="var(--text-secondary)"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        />
+                    </svg>
+                ) : (
+                    <p className="text-sm text-[var(--text-muted)]">
+                        No drawdown data returned.
+                    </p>
+                )}
+            </div>
+
+            {monthly.length > 0 && (
+                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)] p-6">
+                    <div className="mb-6">
+                        <h3 className="text-lg font-medium text-[var(--text-primary)]">
+                            Monthly Returns
+                        </h3>
+                        <p className="mt-1 text-sm text-[var(--text-muted)]">
+                            Simulated monthly performance distribution
+                        </p>
+                    </div>
+
+                    <div className="flex gap-3 overflow-x-auto pb-2">
+                        {monthly.map((item) => {
+                            const value = Number(item.returnPct || 0);
+                            const height = Math.max(
+                                8,
+                                (Math.abs(value) / maxMonthly) * 100
+                            );
+
+                            return (
+                                <div
+                                    key={item.month}
+                                    className="flex min-w-[42px] flex-col items-center gap-2"
+                                >
+                                    <div className="flex h-32 items-end">
+                                        <div
+                                            className="w-5 rounded-t-md"
+                                            style={{
+                                                height: `${height}%`,
+                                                backgroundColor:
+                                                    value >= 0
+                                                        ? "var(--green)"
+                                                        : "rgb(248 113 113)",
+                                                opacity:
+                                                    value >= 0 ? 1 : 0.75,
+                                            }}
+                                        />
+                                    </div>
+                                    <span className="text-[10px] text-[var(--text-muted)]">
+                                        {item.month?.slice(2)}
+                                    </span>
+                                    <span
+                                        className={
+                                            value >= 0
+                                                ? "text-[10px] text-[var(--green)]"
+                                                : "text-[10px] text-red-400"
+                                        }
+                                    >
+                                        {value > 0 ? "+" : ""}
+                                        {value.toFixed(1)}%
+                                    </span>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            )}
+
+            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)] p-6">
+                <div className="mb-5">
+                    <h3 className="text-lg font-medium text-[var(--text-primary)]">
+                        Backtest Model
+                    </h3>
+                    <p className="mt-1 text-sm text-[var(--text-muted)]">
+                        The natural-language strategy was translated into the
+                        following executable proxy rules.
+                    </p>
+                </div>
+
+                <div className="grid gap-4 md:grid-cols-3">
+                    <div>
+                        <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
+                            Entry
+                        </p>
+                        <p className="mt-2 text-sm text-[var(--text-secondary)]">
+                            {describeEntry(spec.entry)}
+                        </p>
+                    </div>
+                    <div>
+                        <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
+                            Filters
+                        </p>
+                        <p className="mt-2 text-sm text-[var(--text-secondary)]">
+                            {describeFilters(spec.filters)}
+                        </p>
+                    </div>
+                    <div>
+                        <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
+                            Direction
+                        </p>
+                        <p className="mt-2 text-sm capitalize text-[var(--text-secondary)]">
+                            {spec.direction || "both"}
+                        </p>
+                    </div>
+                    <div>
+                        <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
+                            Stop loss
+                        </p>
+                        <p className="mt-2 text-sm text-[var(--text-secondary)]">
+                            {spec.exit?.stopType === "percent"
+                                ? `${spec.exit?.stopValue}% of entry`
+                                : `${spec.exit?.stopValue} × ATR(${spec.exit?.atrPeriod})`}
+                        </p>
+                    </div>
+                    <div>
+                        <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
+                            Take profit
+                        </p>
+                        <p className="mt-2 text-sm text-[var(--text-secondary)]">
+                            {spec.exit?.takeProfitR}R
+                        </p>
+                    </div>
+                    <div>
+                        <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
+                            Risk / trade
+                        </p>
+                        <p className="mt-2 text-sm text-[var(--text-secondary)]">
+                            {spec.riskPercent}% · max{" "}
+                            {spec.maxTradesPerDay || "unlimited"} trades/day
+                        </p>
+                    </div>
+                </div>
+
+                <p className="mt-6 border-t border-[var(--border)] pt-5 text-sm leading-7 text-[var(--text-muted)]">
+                    {result.notes ||
+                        "This is a proxy backtest using OHLC data, not a live execution of the original strategy."}
+                </p>
+            </div>
+
+            {trades.length > 0 && (
+                <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]">
+                    <div className="border-b border-[var(--border)] px-6 py-5">
+                        <h3 className="text-lg font-medium text-[var(--text-primary)]">
+                            Recent Trades
+                        </h3>
+                        <p className="mt-1 text-sm text-[var(--text-muted)]">
+                            Last {trades.length} simulated trades
+                        </p>
+                    </div>
+
+                    <div className="overflow-x-auto">
+                        <table className="w-full min-w-[720px] text-left text-sm">
+                            <thead className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
+                                <tr className="border-b border-[var(--border)]">
+                                    <th className="px-6 py-4">Exit date</th>
+                                    <th className="px-6 py-4">Side</th>
+                                    <th className="px-6 py-4">Entry</th>
+                                    <th className="px-6 py-4">Exit</th>
+                                    <th className="px-6 py-4">R</th>
+                                    <th className="px-6 py-4">P&amp;L</th>
+                                    <th className="px-6 py-4">Reason</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {trades.map((trade) => (
+                                    <tr
+                                        key={`${trade.id}-${trade.exitTime}`}
+                                        className="border-b border-[var(--border)]/60 last:border-0"
+                                    >
+                                        <td className="px-6 py-4 text-[var(--text-secondary)]">
+                                            {formatDate(trade.exitTime)}
+                                        </td>
+                                        <td className="px-6 py-4">
+                                            <span
+                                                className={
+                                                    trade.direction === "long"
+                                                        ? "rounded-full bg-[var(--green)]/10 px-3 py-1 text-xs font-medium text-[var(--green)]"
+                                                        : "rounded-full bg-red-500/10 px-3 py-1 text-xs font-medium text-red-400"
+                                                }
+                                            >
+                                                {trade.direction}
+                                            </span>
+                                        </td>
+                                        <td className="px-6 py-4 text-[var(--text-secondary)]">
+                                            {Number(trade.entryPrice).toFixed(
+                                                Number(trade.entryPrice) > 20
+                                                    ? 2
+                                                    : 5
+                                            )}
+                                        </td>
+                                        <td className="px-6 py-4 text-[var(--text-secondary)]">
+                                            {Number(trade.exitPrice).toFixed(
+                                                Number(trade.exitPrice) > 20
+                                                    ? 2
+                                                    : 5
+                                            )}
+                                        </td>
+                                        <td
+                                            className={
+                                                Number(trade.rMultiple) >= 0
+                                                    ? "px-6 py-4 text-[var(--green)]"
+                                                    : "px-6 py-4 text-red-400"
+                                            }
+                                        >
+                                            {formatR(trade.rMultiple)}
+                                        </td>
+                                        <td
+                                            className={
+                                                Number(trade.pnl) >= 0
+                                                    ? "px-6 py-4 text-[var(--green)]"
+                                                    : "px-6 py-4 text-red-400"
+                                            }
+                                        >
+                                            {formatCurrency(trade.pnl)}
+                                        </td>
+                                        <td className="px-6 py-4 capitalize text-[var(--text-muted)]">
+                                            {String(
+                                                trade.exitReason || "—"
+                                            ).replaceAll("_", " ")}
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            )}
+
+            {(result.warnings || []).length > 0 && (
+                <div className="rounded-2xl border border-yellow-500/30 bg-yellow-500/5 p-6">
+                    <div className="flex items-start gap-3">
+                        <AlertTriangle
+                            className="mt-0.5 text-yellow-400"
+                            size={20}
+                        />
+                        <div>
+                            <h3 className="text-base font-medium text-yellow-300">
+                                Backtest approximations
+                            </h3>
+                            <ul className="mt-3 space-y-2 text-sm leading-6 text-yellow-100/70">
+                                {result.warnings.map((warning) => (
+                                    <li key={warning}>• {warning}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            <div className="rounded-2xl border border-[var(--green)]/20 bg-[var(--green)]/5 p-7">
+                <h3 className="text-lg font-medium text-[var(--green)]">
+                    AI Performance Analysis
+                </h3>
+
+                <p className="mt-4 whitespace-pre-line leading-8 text-[var(--text-secondary)]">
+                    {analysisLoading
+                        ? "Analyzing the backtest metrics..."
+                        : analysis || result.summary}
+                </p>
+
+                <p className="mt-4 text-xs leading-6 text-[var(--text-muted)]">
+                    These figures come from a proxy backtest on historical OHLC
+                    data. They are not live, broker-executed, or independently
+                    validated trading performance.
+                </p>
+            </div>
+
+            <div className="rounded-2xl border border-[var(--green)]/30 bg-[var(--green)]/5 p-7">
+                <h3 className="text-xl font-semibold text-[var(--text-primary)]">
+                    Strategy Approval Required
+                </h3>
+
+                <p className="mt-3 text-lg leading-8 text-[var(--text-primary)]">
+                    Are you satisfied with the strategy's performance, or would
+                    you like to make changes before code generation?
+                </p>
+
+                <p className="mt-3 text-sm text-[var(--text-muted)]">
+                    Code generation will only become available after you approve
+                    the current strategy performance.
+                </p>
+            </div>
         </section>
+    );
+}
+
+function BacktestPanel({
+    strategyId,
+    strategyDescription,
+    executablePlan,
+    setWorkflowStage,
+}) {
+    const { user } = useAuth();
+
+    const [config, setConfig] = useState(() =>
+        inferBacktestConfig(executablePlan)
+    );
+    const [phase, setPhase] = useState("running");
+    const [currentStep, setCurrentStep] = useState(0);
+    const [result, setResult] = useState(null);
+    const [error, setError] = useState("");
+    const [analysis, setAnalysis] = useState("");
+    const [analysisLoading, setAnalysisLoading] = useState(false);
+
+    const hasAutoRun = useRef(false);
+
+    useEffect(() => {
+        if (phase !== "running") return undefined;
+
+        const timer = setInterval(() => {
+            setCurrentStep((step) =>
+                Math.min(step + 1, RUN_STEPS.length - 1)
+            );
+        }, 1500);
+
+        return () => clearInterval(timer);
+    }, [phase]);
+
+    async function execute(nextConfig) {
+        setPhase("running");
+        setCurrentStep(0);
+        setError("");
+        setResult(null);
+        setAnalysis("");
+        setAnalysisLoading(false);
+
+        try {
+            const data = await runBacktest({
+                description: strategyDescription || "",
+                executablePlan: executablePlan || {},
+                ...nextConfig,
+            });
+
+            setResult(data);
+            setPhase("done");
+            setCurrentStep(RUN_STEPS.length - 1);
+            setWorkflowStage("report");
+
+            void saveBacktestRun({
+                userId: user?.id,
+                strategyId,
+                result: data,
+            });
+
+            setAnalysisLoading(true);
+            try {
+                const text = await analyzePerformance(data.metrics);
+                setAnalysis(text || "");
+            } catch (analysisError) {
+                console.error("AI performance analysis failed:", analysisError);
+                setAnalysis("");
+            } finally {
+                setAnalysisLoading(false);
+            }
+        } catch (backtestError) {
+            console.error("Backtest failed:", backtestError);
+            setError(
+                backtestError?.response?.data?.detail ||
+                    backtestError?.message ||
+                    "The backtest could not be completed."
+            );
+            setPhase("error");
+        }
+    }
+
+    useEffect(() => {
+        if (hasAutoRun.current) return;
+        hasAutoRun.current = true;
+        void execute(config);
+        // The initial config is intentionally captured once on mount.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, []);
+
+    function updateConfig(key, value) {
+        setConfig((previous) => ({ ...previous, [key]: value }));
+    }
+
+    return (
+        <div className="space-y-8">
+            <ConfigCard
+                config={config}
+                onChange={updateConfig}
+                onRun={() => void execute(config)}
+                running={phase === "running"}
+            />
+
+            {phase === "running" && (
+                <ProgressPanel currentStep={currentStep} />
+            )}
+
+            {phase === "error" && (
+                <ErrorPanel
+                    error={error}
+                    onRetry={() => void execute(config)}
+                />
+            )}
+
+            {phase === "done" && result && (
+                <PerformanceReport
+                    result={result}
+                    analysis={analysis}
+                    analysisLoading={analysisLoading}
+                    onRerun={() => void execute(config)}
+                />
+            )}
+        </div>
     );
 }
 

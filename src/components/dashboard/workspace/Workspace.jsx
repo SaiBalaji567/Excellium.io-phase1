@@ -30,6 +30,9 @@ function Workspace({
                 />
 
                 <BacktestPanel
+                    strategyId={strategyId}
+                    strategyDescription={strategyDescription}
+                    executablePlan={aiResult?.executablePlan}
                     setWorkflowStage={setWorkflowStage}
                 />
 
