@@ -13,6 +13,7 @@ function Dashboard() {
     const [workflowStage, setWorkflowStage] = useState("describe");
     const [strategyData, setStrategyData] = useState(null);
     const [aiResult, setAiResult] = useState(null);
+    const [lastBacktestResult, setLastBacktestResult] = useState(null);
     const [error, setError] = useState("");
 
     const { user } = useAuth();
@@ -99,6 +100,9 @@ function Dashboard() {
                         strategyId={strategyData?.strategyId}
                         strategyDescription={strategyData?.description}
                         aiResult={aiResult}
+                        setAiResult={setAiResult}
+                        lastBacktestResult={lastBacktestResult}
+                        setLastBacktestResult={setLastBacktestResult}
                     />
                 )}
 

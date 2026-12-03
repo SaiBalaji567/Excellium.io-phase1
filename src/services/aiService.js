@@ -94,4 +94,61 @@ export async function analyzePerformance(result) {
     }
 }
 
-export default { isAIConfigured, interpretStrategy, discussStrategy, generateCode, analyzePerformance };
+export async function respondToStrategy({
+    description,
+    message,
+    stage,
+    history = [],
+    currentPlan = {},
+    backtestResult = null,
+}) {
+    try {
+        const { data } = await aiApi.post(
+            "/ai/respond",
+            { description, message, stage, history, currentPlan, backtestResult },
+            { timeout: 120000 }
+        );
+
+        return {
+            blocks: normalizeBlocks(data?.blocks),
+            discussion: Array.isArray(data?.discussion) ? data.discussion : [],
+            issues: Array.isArray(data?.issues) ? data.issues : [],
+            verdict: data?.verdict || "proceed",
+            possible: data?.possible !== false,
+            questions: Array.isArray(data?.questions) ? data.questions : [],
+            recommendations: Array.isArray(data?.recommendations) ? data.recommendations : [],
+            executablePlan:
+                data?.executablePlan && typeof data.executablePlan === "object"
+                    ? data.executablePlan
+                    : currentPlan,
+            nextStage: data?.nextStage || null,
+        };
+    } catch (error) {
+        console.error("AI respondToStrategy failed:", error);
+        return {
+            blocks: [
+                {
+                    type: "assistant",
+                    text: "I couldn't process that right now. Please try again, or tell me what you'd like to change.",
+                },
+            ],
+            discussion: [],
+            issues: [],
+            verdict: "revise",
+            possible: true,
+            questions: [],
+            recommendations: [],
+            executablePlan: currentPlan,
+            nextStage: null,
+        };
+    }
+}
+
+export default {
+    isAIConfigured,
+    interpretStrategy,
+    discussStrategy,
+    generateCode,
+    analyzePerformance,
+    respondToStrategy,
+};

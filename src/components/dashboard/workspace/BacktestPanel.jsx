@@ -1030,6 +1030,7 @@ function BacktestPanel({
     strategyDescription,
     executablePlan,
     setWorkflowStage,
+    onResult,
 }) {
     const { user } = useAuth();
 
@@ -1078,6 +1079,7 @@ function BacktestPanel({
             setPhase("done");
             setCurrentStep(RUN_STEPS.length - 1);
             setWorkflowStage("report");
+            onResult?.(data);
 
             void saveBacktestRun({
                 userId: user?.id,

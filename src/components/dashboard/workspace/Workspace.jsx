@@ -14,6 +14,9 @@ function Workspace({
     strategyId,
     strategyDescription,
     aiResult,
+    setAiResult,
+    lastBacktestResult,
+    setLastBacktestResult,
 }) {
     const [showConversation, setShowConversation] =
         useState(false);
@@ -34,6 +37,7 @@ function Workspace({
                     strategyDescription={strategyDescription}
                     executablePlan={aiResult?.executablePlan}
                     setWorkflowStage={setWorkflowStage}
+                    onResult={setLastBacktestResult}
                 />
 
                 {workflowStage === "report" && (
@@ -41,6 +45,10 @@ function Workspace({
                         workflowStage={workflowStage}
                         setWorkflowStage={setWorkflowStage}
                         strategyId={strategyId}
+                        strategyDescription={strategyDescription}
+                        aiResult={aiResult}
+                        setAiResult={setAiResult}
+                        lastBacktestResult={lastBacktestResult}
                     />
                 )}
 
@@ -101,6 +109,9 @@ function Workspace({
                     setWorkflowStage={setWorkflowStage}
                     strategyId={strategyId}
                     strategyDescription={strategyDescription}
+                    aiResult={aiResult}
+                    setAiResult={setAiResult}
+                    lastBacktestResult={lastBacktestResult}
                 />
             )}
 
