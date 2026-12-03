@@ -59,6 +59,12 @@ export function ConversationProvider({ children }) {
 
         const optimisticId = crypto.randomUUID();
 
+        // List blocks carry their content in `items`; persist it as newline text
+        // so it survives reloads on the existing strategy_messages schema.
+        const persistedText =
+            message.text ??
+            (Array.isArray(message.items) ? message.items.join("\n") : "");
+
         const optimisticMessage = {
             ...message,
             id: optimisticId,
@@ -77,7 +83,7 @@ export function ConversationProvider({ children }) {
                 strategy_id: activeStrategyId,
                 role: message.role,
                 type: message.type,
-                text: message.text ?? "",
+                text: persistedText,
             })
             .select()
             .single();
@@ -100,7 +106,12 @@ export function ConversationProvider({ children }) {
         setMessages((prev) =>
             prev.map((item) =>
                 item.id === optimisticId
-                    ? data
+                    ? {
+                          ...optimisticMessage,
+                          ...data,
+                          // The DB row has no items column; keep the rich block.
+                          items: data.items ?? message.items,
+                      }
                     : item
             )
         );

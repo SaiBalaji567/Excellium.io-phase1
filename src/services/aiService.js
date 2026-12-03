@@ -4,26 +4,51 @@ export function isAIConfigured() {
     return true;
 }
 
+// Ensure every block is renderable: list blocks must carry an items array,
+// and every block needs a type. Text-only list blocks are split into lines.
+function normalizeBlocks(blocks) {
+    if (!Array.isArray(blocks)) return [];
+
+    return blocks
+        .map((block) => {
+            if (!block || typeof block !== "object") return null;
+
+            const type = block.type || "assistant";
+            const items =
+                type === "list" && !Array.isArray(block.items)
+                    ? String(block.text || "")
+                          .split("\n")
+                          .map((line) => line.trim())
+                          .filter(Boolean)
+                    : block.items;
+
+            return { ...block, type, items };
+        })
+        .filter(Boolean);
+}
+
 export async function interpretStrategy(description) {
     try {
         const { data } = await aiApi.post("/ai/interpret", { description });
-        if (Array.isArray(data?.blocks) && data.blocks.length) {
-            return { blocks: data.blocks, discussion: null, issues: [], verdict: "proceed" };
+        const blocks = normalizeBlocks(data?.blocks);
+        if (blocks.length) {
+            return { blocks, discussion: null, issues: [], verdict: "proceed" };
         }
     } catch (error) {
         console.error("AI interpretStrategy failed, falling back to mock:", error);
     }
 
     const { default: mock } = await import("../mock/conversation.js");
-    return { blocks: mock, discussion: null, issues: [], verdict: "proceed" };
+    return { blocks: normalizeBlocks(mock), discussion: null, issues: [], verdict: "proceed" };
 }
 
 export async function discussStrategy(description) {
     try {
         const { data } = await aiApi.post("/ai/discuss", { description });
-        if (Array.isArray(data?.blocks) && data.blocks.length) {
+        const blocks = normalizeBlocks(data?.blocks);
+        if (blocks.length) {
             return {
-                blocks: data.blocks,
+                blocks,
                 discussion: data.discussion || [],
                 issues: data.issues || [],
                 verdict: data.verdict || "proceed",
@@ -38,7 +63,7 @@ export async function discussStrategy(description) {
     }
 
     const { default: mock } = await import("../mock/conversation.js");
-    return { blocks: mock, discussion: [], issues: [], verdict: "proceed", possible: true, questions: [], recommendations: [], executablePlan: {} };
+    return { blocks: normalizeBlocks(mock), discussion: [], issues: [], verdict: "proceed", possible: true, questions: [], recommendations: [], executablePlan: {} };
 }
 
 export async function generateCode(description, platform) {

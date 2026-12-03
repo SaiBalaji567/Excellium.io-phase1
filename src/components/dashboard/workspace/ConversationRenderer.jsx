@@ -2,12 +2,13 @@ import { useConversation } from "../../../context/ConversationContext";
 import TypingText from "./TypingText";
 
 function ConversationRenderer() {
-    const { messages } = useConversation();
+    const { messages = [] } = useConversation();
+    const safeMessages = Array.isArray(messages) ? messages : [];
 
     return (
         <div className="space-y-8">
 
-            {messages.map((block) => {
+            {safeMessages.map((block) => {
 
                 switch (block.type) {
 
@@ -33,7 +34,16 @@ function ConversationRenderer() {
                             </h3>
                         );
 
-                    case "list":
+                    case "list": {
+
+                        const listItems = Array.isArray(block.items)
+                            ? block.items
+                            : String(block.text || "")
+                                  .split("\n")
+                                  .map((line) => line.trim())
+                                  .filter(Boolean);
+
+                        if (!listItems.length) return null;
 
                         return (
                             <div
@@ -51,7 +61,7 @@ function ConversationRenderer() {
                             >
                                 <div className="space-y-4">
 
-                                    {block.items.map((item, index) => (
+                                    {listItems.map((item, index) => (
 
                                         <p
                                             key={index}
@@ -66,6 +76,8 @@ function ConversationRenderer() {
 
                             </div>
                         );
+
+                    }
 
                     case "verification":
 
