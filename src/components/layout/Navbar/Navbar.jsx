@@ -33,11 +33,7 @@ function Navbar() {
                                     <Button>Get Started</Button>
                                 </Link>
                             </>
-                        ) : (
-                            <Link to="/home">
-                                <Button>Open App</Button>
-                            </Link>
-                        )}
+                        ) : null}
                     </div>
 
                     <button
@@ -67,11 +63,7 @@ function Navbar() {
                                         <Button className="w-full">Get Started</Button>
                                     </Link>
                                 </>
-                            ) : (
-                                <Link to="/home" onClick={close} className="pt-2">
-                                    <Button className="w-full">Open App</Button>
-                                </Link>
-                            )}
+                            ) : null}
                         </div>
                     </nav>
                 )}
