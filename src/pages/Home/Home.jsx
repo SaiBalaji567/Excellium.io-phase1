@@ -41,29 +41,7 @@ function statusTone(stage) {
     return "bg-[var(--bg-primary)] text-[var(--text-secondary)]";
 }
 
-function QuickActionCard({ icon: Icon, title, description, to, meta, cta }) {
-    return (
-        <Link
-            to={to}
-            className="group rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--green)]/35"
-        >
-            <div className="flex items-start justify-between gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--green)]/25 bg-[var(--green)]/10 text-[var(--green)]">
-                    <Icon size={24} />
-                </div>
-                <span className="rounded-full border border-[var(--border)] bg-[var(--bg-primary)] px-3 py-1 text-xs text-[var(--text-muted)]">
-                    {meta}
-                </span>
-            </div>
-            <h3 className="mt-6 text-2xl font-semibold text-[var(--text-primary)]">{title}</h3>
-            <p className="mt-3 leading-7 text-[var(--text-secondary)]">{description}</p>
-            <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--green)] transition-all group-hover:gap-3">
-                {cta}
-                <ArrowRight size={16} />
-            </span>
-        </Link>
-    );
-}
+
 
 function Panel({ title, icon: Icon, action, children }) {
     return (
@@ -160,48 +138,45 @@ function Home() {
                 <DashboardNavbar ctaLabel="" ctaTo="" />
 
                 <section className="mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
-                    <div className="grid gap-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-end">
-                        <div className="max-w-3xl">
-                            <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
-                                Excellium Dashboard
-                            </span>
-                            <h1 className="mt-6 text-[clamp(2rem,7vw,3.75rem)] font-bold leading-tight text-[var(--text-primary)]">
-                                Welcome back, {name}.
-                                <br />
-                                Build, test, and automate.
-                            </h1>
-                            <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--text-secondary)]">
-                                Your trading workspace for AI strategy creation, performance review, and execution readiness.
-                            </p>
+                    <div className="max-w-4xl">
+                        <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
+                            Excellium Dashboard
+                        </span>
+                        <h1 className="mt-6 text-[clamp(2rem,7vw,3.75rem)] font-bold leading-tight text-[var(--text-primary)]">
+                            Welcome back, {name}.
+                            <br />
+                            Build, test, and automate.
+                        </h1>
+                        <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--text-secondary)]">
+                            Your trading workspace for AI strategy creation, performance review, and execution readiness.
+                        </p>
 
-                            <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
-                                <Link
-                                    to="/dashboard"
-                                    className="inline-flex items-center gap-2 rounded-2xl bg-[var(--green)] px-6 py-3.5 font-semibold text-black transition-all duration-300 hover:scale-[1.02]"
-                                >
-                                    Start Trading
-                                    <ArrowRight size={18} />
-                                </Link>
-                            </div>
-                        </div>
-
-                        <div className="grid gap-4 sm:grid-cols-2">
-                            <QuickActionCard
-                                icon={BrainCircuit}
-                                title="AI Core"
-                                description="Generate, interpret, and refine trading strategies with Excellium's AI workflow."
+                        <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+                            <Link
                                 to="/dashboard"
-                                meta="Live"
-                                cta="Open AI Core"
-                            />
-                            <QuickActionCard
-                                icon={Wallet}
-                                title="Wallet"
-                                description={`${accountType === "live" ? "Live" : "Demo"} account balance: $${balance.toLocaleString(undefined, { maximumFractionDigits: 2 })}. View wallet and account details.`}
+                                className="inline-flex items-center gap-2 rounded-2xl bg-[var(--green)] px-6 py-3.5 font-semibold text-black transition-all duration-300 hover:scale-[1.02]"
+                            >
+                                Start Trading
+                                <ArrowRight size={18} />
+                            </Link>
+
+                            <Link
+                                to="/dashboard"
+                                className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)]/50 px-5 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition-all duration-300 hover:border-[var(--green)]/40 hover:text-[var(--green)]"
+                            >
+                                <BrainCircuit size={18} className="text-[var(--green)]" />
+                                AI Core
+                                <ArrowRight size={16} className="text-[var(--text-muted)]" />
+                            </Link>
+
+                            <Link
                                 to="/wallet"
-                                meta={accountType === "live" ? "Live" : "Demo"}
-                                cta="Open Wallet"
-                            />
+                                className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)]/50 px-5 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition-all duration-300 hover:border-[var(--green)]/40 hover:text-[var(--green)]"
+                            >
+                                <Wallet size={18} className="text-[var(--green)]" />
+                                Wallet
+                                <ArrowRight size={16} className="text-[var(--text-muted)]" />
+                            </Link>
                         </div>
                     </div>
 

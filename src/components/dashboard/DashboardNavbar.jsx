@@ -31,7 +31,10 @@ function DashboardNavbar({ ctaLabel = "Open Builder", ctaTo = "/dashboard" }) {
                             Home
                         </NavLink>
                         <NavLink to="/dashboard" className={navClass}>
-                            Builder
+                            AI Core
+                        </NavLink>
+                        <NavLink to="/wallet" className={navClass}>
+                            Wallet
                         </NavLink>
                     </nav>
                 </div>
@@ -74,7 +77,10 @@ function DashboardNavbar({ ctaLabel = "Open Builder", ctaTo = "/dashboard" }) {
                             Home
                         </NavLink>
                         <NavLink to="/dashboard" className={navClass} onClick={close}>
-                            Builder
+                            AI Core
+                        </NavLink>
+                        <NavLink to="/wallet" className={navClass} onClick={close}>
+                            Wallet
                         </NavLink>
                         {ctaLabel && ctaTo ? (
                             <Link
