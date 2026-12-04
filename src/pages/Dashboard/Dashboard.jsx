@@ -81,7 +81,9 @@ function Dashboard() {
     const [aiPlan, setAiPlan] = useState({});
     const [lastBacktest, setLastBacktest] = useState(null);
     const [lastReport, setLastReport] = useState("");
+    const [visibleHistory, setVisibleHistory] = useState(12);
     const endRef = useRef(null);
+    const historyRef = useRef(null);
 
     useEffect(() => {
         endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
@@ -157,6 +159,13 @@ function Dashboard() {
         if (!q) return strategies;
         return strategies.filter((s) => (s.name || "untitled strategy").toLowerCase().includes(q));
     }, [strategies, search]);
+
+
+
+    const shownStrategies = useMemo(
+        () => filteredStrategies.slice(0, visibleHistory),
+        [filteredStrategies, visibleHistory]
+    );
 
     async function loadLatestBacktest(strategyId) {
         const { data, error: btError } = await supabase
@@ -391,57 +400,74 @@ function Dashboard() {
 
     const sidebar = (
         <div className="flex h-full min-h-0 flex-col">
-            <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] p-4">
+            <div className="flex items-center justify-between gap-3 px-3 py-3 sm:px-4">
                 <div>
-                    <p className="text-sm font-semibold text-[var(--text-primary)]">AI Core</p>
-                    <p className="text-xs text-[var(--text-muted)]">Strategy conversations</p>
+                    <p className="text-sm font-semibold text-[var(--text-primary)]">Conversations</p>
+                    <p className="text-xs text-[var(--text-muted)]">Recent history</p>
                 </div>
                 <button
                     type="button"
                     onClick={startNewConversation}
-                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--green)] px-3 py-2 text-xs font-semibold text-black"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)]/50 px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--green)]/30"
                 >
                     <MessageSquarePlus size={14} />
                     New
                 </button>
             </div>
 
-            <div className="border-b border-[var(--border)] p-3">
-                <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-3 py-2">
+            <div className="px-3 pb-3 sm:px-4">
+                <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)]/40 px-3 py-2">
                     <Search size={14} className="text-[var(--text-muted)]" />
                     <input
                         value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Search conversations"
+                        onChange={(e) => {
+                            setSearch(e.target.value);
+                            setVisibleHistory(12);
+                        }}
+                        placeholder="Search"
                         className="w-full bg-transparent text-sm text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
                     />
                 </div>
             </div>
 
-            <div className="min-h-0 flex-1 overflow-y-auto p-2">
+            <div
+                ref={historyRef}
+                onScroll={(e) => {
+                    const el = e.currentTarget;
+                    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 40 && visibleHistory < filteredStrategies.length) {
+                        setVisibleHistory((v) => Math.min(v + 10, filteredStrategies.length));
+                    }
+                }}
+                className="min-h-0 flex-1 overflow-y-auto px-2 pb-3"
+            >
                 {strategiesLoading ? (
                     <p className="px-3 py-4 text-sm text-[var(--text-secondary)]">Loading...</p>
-                ) : filteredStrategies.length === 0 ? (
+                ) : shownStrategies.length === 0 ? (
                     <p className="px-3 py-4 text-sm text-[var(--text-secondary)]">No conversations found.</p>
                 ) : (
-                    filteredStrategies.map((s) => {
-                        const active = activeStrategy?.id === s.id;
-                        return (
-                            <button
-                                key={s.id}
-                                type="button"
-                                onClick={() => openStrategy(s)}
-                                className={`mb-1 w-full rounded-xl px-3 py-3 text-left transition ${
-                                    active
-                                        ? "bg-[var(--green)]/10 border border-[var(--green)]/20"
-                                        : "hover:bg-[var(--bg-primary)] border border-transparent"
-                                }`}
-                            >
-                                <p className="truncate text-sm font-medium text-[var(--text-primary)]">{s.name || "Untitled strategy"}</p>
-                                <p className="mt-1 text-xs text-[var(--text-muted)]">Updated {formatTime(s.updated_at || s.created_at)}</p>
-                            </button>
-                        );
-                    })
+                    <>
+                        {shownStrategies.map((s) => {
+                            const active = activeStrategy?.id === s.id;
+                            return (
+                                <button
+                                    key={s.id}
+                                    type="button"
+                                    onClick={() => openStrategy(s)}
+                                    className={`mb-1 w-full rounded-xl px-3 py-2.5 text-left transition ${
+                                        active
+                                            ? "bg-[var(--green)]/10 text-[var(--text-primary)]"
+                                            : "text-[var(--text-secondary)] hover:bg-[var(--bg-primary)]/50 hover:text-[var(--text-primary)]"
+                                    }`}
+                                >
+                                    <p className="truncate text-sm font-medium">{s.name || "Untitled strategy"}</p>
+                                    <p className="mt-1 text-[11px] text-[var(--text-muted)]">{formatTime(s.updated_at || s.created_at)}</p>
+                                </button>
+                            );
+                        })}
+                        {visibleHistory < filteredStrategies.length && (
+                            <p className="px-3 py-2 text-[11px] text-[var(--text-muted)]">Scroll to show more...</p>
+                        )}
+                    </>
                 )}
             </div>
         </div>
@@ -451,7 +477,8 @@ function Dashboard() {
         <main className="min-h-screen bg-[var(--bg-primary)]">
             <DashboardNavbar ctaLabel="" ctaTo="" />
 
-            <div className="mx-auto max-w-[1600px] px-3 py-4 sm:px-4 lg:px-6">
+            <div className="mx-auto h-[calc(100dvh-80px)] max-w-[1600px] px-3 py-3 sm:px-4 lg:px-6">
+                <div className="flex h-full min-h-0 flex-col">
                 <div className="flex items-center gap-2 pb-3 lg:hidden">
                     <button
                         type="button"
@@ -469,12 +496,12 @@ function Dashboard() {
                     </button>
                 </div>
 
-                <div className={`grid min-h-[calc(100vh-140px)] gap-4 ${sidebarOpen ? "lg:grid-cols-[320px_minmax(0,1fr)]" : "lg:grid-cols-1"}`}>
-                    <aside className={`${sidebarOpen ? "hidden lg:block" : "hidden"} min-h-0 rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/45`}>
+                <div className={`grid min-h-0 flex-1 gap-4 ${sidebarOpen ? "lg:grid-cols-[280px_minmax(0,1fr)]" : "lg:grid-cols-1"}`}>
+                    <aside className={`${sidebarOpen ? "hidden lg:block" : "hidden"} min-h-0 rounded-2xl border border-[var(--border)]/70 bg-[var(--bg-secondary)]/20`}>
                         {sidebar}
                     </aside>
 
-                    <section className="flex min-h-[calc(100vh-140px)] min-w-0 flex-col rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/30">
+                    <section className="flex min-h-0 min-w-0 flex-col rounded-2xl border border-[var(--border)]/70 bg-[var(--bg-secondary)]/20">
                         <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 py-3 sm:px-5">
                             <div className="flex min-w-0 items-center gap-3">
                                 <button
@@ -567,17 +594,17 @@ function Dashboard() {
                             </div>
                         </div>
 
-                        <div className="border-t border-[var(--border)] px-3 py-3 sm:px-5 sm:py-4">
+                        <div className="sticky bottom-0 z-10 px-3 pb-3 pt-2 sm:px-5 sm:pb-4">
                             <div className="mx-auto max-w-4xl">
                                 {error && <p className="mb-3 text-sm text-red-400">{error}</p>}
-                                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/60 p-2 sm:p-3">
+                                <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/90 p-2 shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-xl sm:p-3">
                                     <textarea
                                         value={input}
                                         onChange={(e) => setInput(e.target.value)}
                                         onKeyDown={onComposerKeyDown}
-                                        rows={3}
+                                        rows={2}
                                         placeholder="Describe your strategy, or use /define, /test, /report, /deploy..."
-                                        className="max-h-48 min-h-[72px] w-full resize-y bg-transparent px-2 py-2 text-sm leading-7 text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
+                                        className="max-h-40 min-h-[56px] w-full resize-y bg-transparent px-2 py-2 text-sm leading-7 text-[var(--text-primary)] outline-none placeholder:text-[var(--text-muted)]"
                                     />
                                     <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-1">
                                         <div className="flex flex-wrap gap-2 text-[11px] text-[var(--text-muted)]">
@@ -591,7 +618,7 @@ function Dashboard() {
                                                     {cmd}
                                                 </button>
                                             ))}
-                                            <span className="self-center">Enter to send • Shift+Enter for new line</span>
+                                            <span className="self-center hidden sm:inline">Enter to send • Shift+Enter for new line</span>
                                         </div>
                                         <button
                                             type="button"
@@ -607,6 +634,7 @@ function Dashboard() {
                             </div>
                         </div>
                     </section>
+                </div>
                 </div>
             </div>
 
