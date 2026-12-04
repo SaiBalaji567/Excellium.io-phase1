@@ -36,6 +36,7 @@ function Footer() {
                             <nav className="flex flex-col gap-3">
                                 <a href="/#features" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Features</a>
                                 <a href="/#roadmap" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Roadmap</a>
+                                <a href="/#faq" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">FAQ</a>
                                 <Link to="/dashboard" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">AI Core</Link>
                                 <Link to="/wallet" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Wallet</Link>
                             </nav>

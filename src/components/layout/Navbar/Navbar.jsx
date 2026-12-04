@@ -26,6 +26,7 @@ function Navbar() {
                     <div className="hidden items-center gap-6 md:flex">
                         <a href="#features" className="text-sm text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]">Features</a>
                         <a href="#roadmap" className="text-sm text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]">Roadmap</a>
+                        <a href="#faq" className="text-sm text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]">FAQ</a>
                         {!user ? (
                             <>
                                 <Link to="/login" className="text-sm text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]">Sign in</Link>
@@ -56,6 +57,7 @@ function Navbar() {
                         <div className="flex flex-col gap-3">
                             <a href="#features" onClick={close} className="rounded-lg px-2 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]">Features</a>
                             <a href="#roadmap" onClick={close} className="rounded-lg px-2 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]">Roadmap</a>
+                            <a href="#faq" onClick={close} className="rounded-lg px-2 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]">FAQ</a>
                             {!user ? (
                                 <>
                                     <Link to="/login" onClick={close} className="rounded-lg px-2 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]">Sign in</Link>
