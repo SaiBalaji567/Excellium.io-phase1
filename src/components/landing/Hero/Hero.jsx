@@ -1,16 +1,100 @@
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import Button from "../../common/Button/Button";
 import Container from "../../common/Container/Container";
 import { heroContent } from "../../../constants/landing";
 
 function Hero() {
+    const sectionRef = useRef(null);
+    const glowRef = useRef(null);
+    const rafRef = useRef(0);
+    const targetRef = useRef({ x: 50, y: 35 });
+    const currentRef = useRef({ x: 50, y: 35 });
+
+    useEffect(() => {
+        const section = sectionRef.current;
+        const glow = glowRef.current;
+        if (!section || !glow) return undefined;
+
+        const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        const setGlow = (xPct, yPct) => {
+            glow.style.left = `${xPct}%`;
+            glow.style.top = `${yPct}%`;
+        };
+
+        // Initial position.
+        setGlow(currentRef.current.x, currentRef.current.y);
+
+        if (!finePointer || reduceMotion) {
+            // Touch/no-hover devices: gentle ambient drift (static when reduced motion is preferred).
+            if (!reduceMotion) glow.classList.add("hero-glow-ambient");
+            return undefined;
+        }
+
+        const animate = () => {
+            rafRef.current = 0;
+            const cur = currentRef.current;
+            const tgt = targetRef.current;
+            // Smooth easing toward cursor.
+            cur.x += (tgt.x - cur.x) * 0.12;
+            cur.y += (tgt.y - cur.y) * 0.12;
+            setGlow(cur.x, cur.y);
+
+            const dx = Math.abs(tgt.x - cur.x);
+            const dy = Math.abs(tgt.y - cur.y);
+            if (dx > 0.05 || dy > 0.05) {
+                rafRef.current = window.requestAnimationFrame(animate);
+            }
+        };
+
+        const requestTick = () => {
+            if (!rafRef.current) rafRef.current = window.requestAnimationFrame(animate);
+        };
+
+        const onMove = (e) => {
+            const rect = section.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const x = ((e.clientX - rect.left) / rect.width) * 100;
+            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            targetRef.current = {
+                x: Math.max(10, Math.min(90, x)),
+                y: Math.max(10, Math.min(90, y)),
+            };
+            requestTick();
+        };
+
+        const onLeave = () => {
+            targetRef.current = { x: 50, y: 35 };
+            requestTick();
+        };
+
+        section.addEventListener("pointermove", onMove);
+        section.addEventListener("pointerleave", onLeave);
+
+        return () => {
+            section.removeEventListener("pointermove", onMove);
+            section.removeEventListener("pointerleave", onLeave);
+            if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
+        };
+    }, []);
+
     return (
         <section
+            ref={sectionRef}
             id="hero"
-            className="relative overflow-hidden bg-[var(--bg-primary)] py-32"
+            className="relative overflow-hidden bg-[var(--bg-primary)] pb-14 pt-8 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14"
         >
-            {/* Background Glow */}
-            <div className="pointer-events-none absolute left-1/2 top-16 h-[min(520px,90vw)] w-[min(520px,90vw)] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[140px]" />
+            {/* Background Glow (follows cursor on desktop, ambient on touch) */}
+            <div
+                ref={glowRef}
+                className="pointer-events-none absolute h-[min(560px,92vw)] w-[min(560px,92vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(45,227,139,0.22)_0%,rgba(45,227,139,0.10)_28%,rgba(45,227,139,0.03)_55%,transparent_72%)] blur-3xl transition-opacity duration-300"
+                style={{ left: "50%", top: "35%" }}
+            />
+
+            {/* Secondary static glow for depth */}
+            <div className="pointer-events-none absolute right-[10%] top-[15%] h-[min(260px,50vw)] w-[min(260px,50vw)] rounded-full bg-[var(--green)]/5 blur-[100px]" />
 
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(45,227,139,0.08),transparent_55%)]" />
@@ -30,10 +114,14 @@ function Hero() {
             <Container>
                 <div className="relative mx-auto max-w-7xl">
 
-                    <div className="fade-up rounded-3xl border border-[var(--border)] bg-white/[0.03] px-4 py-10 backdrop-blur-xl sm:px-8 sm:py-14 md:px-16 md:py-16">
+                    <div className="fade-up rounded-3xl border border-[var(--border)] bg-white/[0.03] px-4 py-8 backdrop-blur-xl sm:px-8 sm:py-10 md:px-16 md:py-12">
+
+                        <p className="font-mono text-[clamp(2rem,8vw,4.75rem)] font-bold leading-none tracking-[0.12em] text-[var(--text-primary)] sm:tracking-[0.18em]">
+                            EXCELLIUM
+                        </p>
 
                         {/* Eyebrow */}
-                        <span className="inline-flex max-w-full select-none items-center rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--green)] sm:text-xs sm:tracking-[0.3em]">
+                        <span className="mt-5 inline-flex max-w-full select-none items-center rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--green)] sm:mt-6 sm:text-xs sm:tracking-[0.3em]">
                             {heroContent.eyebrow}
                         </span>
 
