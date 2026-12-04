@@ -15,7 +15,7 @@ function DashboardNavbar({ ctaLabel = "Open Builder", ctaTo = "/dashboard" }) {
     const close = () => setOpen(false);
 
     return (
-        <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[rgba(8,12,16,0.85)] backdrop-blur-xl">
+        <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface-glass-strong)] backdrop-blur-xl">
             <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
                 <div className="flex min-w-0 items-center gap-4 sm:gap-8">
                     <Link

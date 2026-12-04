@@ -12,7 +12,7 @@ function Navbar() {
     const close = () => setOpen(false);
 
     return (
-        <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[color:rgba(11,15,19,0.8)] backdrop-blur-xl">
+        <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-xl">
             <Container>
                 <div className="flex h-20 items-center justify-between gap-4">
                     <Link

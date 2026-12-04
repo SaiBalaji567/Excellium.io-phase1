@@ -33,6 +33,8 @@ function Hero() {
             return undefined;
         }
 
+        let lastPointer = null;
+
         const animate = () => {
             rafRef.current = 0;
             const cur = currentRef.current;
@@ -53,11 +55,11 @@ function Hero() {
             if (!rafRef.current) rafRef.current = window.requestAnimationFrame(animate);
         };
 
-        const onMove = (e) => {
+        const updateTargetFromPointer = (clientX, clientY) => {
             const rect = section.getBoundingClientRect();
             if (!rect.width || !rect.height) return;
-            const x = ((e.clientX - rect.left) / rect.width) * 100;
-            const y = ((e.clientY - rect.top) / rect.height) * 100;
+            const x = ((clientX - rect.left) / rect.width) * 100;
+            const y = ((clientY - rect.top) / rect.height) * 100;
             targetRef.current = {
                 x: Math.max(10, Math.min(90, x)),
                 y: Math.max(10, Math.min(90, y)),
@@ -65,17 +67,41 @@ function Hero() {
             requestTick();
         };
 
+        const onMove = (e) => {
+            lastPointer = { x: e.clientX, y: e.clientY };
+            updateTargetFromPointer(e.clientX, e.clientY);
+        };
+
         const onLeave = () => {
+            lastPointer = null;
             targetRef.current = { x: 50, y: 35 };
             requestTick();
         };
 
+        const onScroll = () => {
+            if (!lastPointer) return;
+            const rect = section.getBoundingClientRect();
+            const inside =
+                lastPointer.x >= rect.left &&
+                lastPointer.x <= rect.right &&
+                lastPointer.y >= rect.top &&
+                lastPointer.y <= rect.bottom;
+            if (!inside) {
+                targetRef.current = { x: 50, y: 35 };
+                requestTick();
+                return;
+            }
+            updateTargetFromPointer(lastPointer.x, lastPointer.y);
+        };
+
         section.addEventListener("pointermove", onMove);
         section.addEventListener("pointerleave", onLeave);
+        window.addEventListener("scroll", onScroll, { passive: true });
 
         return () => {
             section.removeEventListener("pointermove", onMove);
             section.removeEventListener("pointerleave", onLeave);
+            window.removeEventListener("scroll", onScroll);
             if (rafRef.current) window.cancelAnimationFrame(rafRef.current);
         };
     }, []);
@@ -104,8 +130,8 @@ function Hero() {
                 className="absolute inset-0 opacity-[0.04]"
                 style={{
                     backgroundImage: `
-                        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px)
+                        linear-gradient(var(--grid-line) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px)
                     `,
                     backgroundSize: "40px 40px",
                 }}
@@ -114,7 +140,7 @@ function Hero() {
             <Container>
                 <div className="relative mx-auto max-w-7xl">
 
-                    <div className="fade-up rounded-3xl border border-[var(--border)] bg-white/[0.03] px-4 py-8 backdrop-blur-xl sm:px-8 sm:py-10 md:px-16 md:py-12">
+                    <div className="fade-up rounded-3xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-8 backdrop-blur-xl sm:px-8 sm:py-10 md:px-16 md:py-12">
 
                         <p className="font-mono text-[clamp(2rem,8vw,4.75rem)] font-bold leading-none tracking-[0.12em] text-[var(--text-primary)] sm:tracking-[0.18em]">
                             EXCELLIUM

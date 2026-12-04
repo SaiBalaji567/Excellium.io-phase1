@@ -12,8 +12,8 @@ function AuthCard({ title, subtitle, children }) {
                 className="absolute inset-0 opacity-[0.04]"
                 style={{
                     backgroundImage: `
-                        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px)
+                        linear-gradient(var(--grid-line) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px)
                     `,
                     backgroundSize: "40px 40px",
                 }}
@@ -22,7 +22,7 @@ function AuthCard({ title, subtitle, children }) {
             <Container>
                 <div className="relative flex min-h-screen items-center justify-center py-10 sm:py-20">
 
-                    <div className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-white/[0.03] p-6 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,.45)] sm:p-10">
+                    <div className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-[var(--surface-soft)] p-6 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,.45)] sm:p-10">
 
                         {/* Logo */}
                         <h1 className="text-center font-mono text-2xl font-bold tracking-[0.16em] text-[var(--text-primary)] sm:text-3xl sm:tracking-[0.2em]">
