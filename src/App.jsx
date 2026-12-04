@@ -8,6 +8,7 @@ import Dashboard from "./pages/Dashboard/Dashboard";
 import Strategy from "./pages/Strategy/Strategy";
 import Profile from "./pages/Profile/Profile";
 import Wallet from "./pages/Wallet/Wallet";
+import Operations from "./pages/Operations/Operations";
 import Privacy from "./pages/Legal/Privacy";
 import Terms from "./pages/Legal/Terms";
 
@@ -67,6 +68,15 @@ function App() {
                     element={
                         <ProtectedRoute>
                             <Wallet />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/operations"
+                    element={
+                        <ProtectedRoute>
+                            <Operations />
                         </ProtectedRoute>
                     }
                 />

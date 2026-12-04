@@ -33,6 +33,9 @@ function DashboardNavbar({ ctaLabel = "Open Builder", ctaTo = "/dashboard" }) {
                         <NavLink to="/dashboard" className={navClass}>
                             AI Core
                         </NavLink>
+                        <NavLink to="/operations" className={navClass}>
+                            Operations
+                        </NavLink>
                         <NavLink to="/wallet" className={navClass}>
                             Wallet
                         </NavLink>
@@ -78,6 +81,9 @@ function DashboardNavbar({ ctaLabel = "Open Builder", ctaTo = "/dashboard" }) {
                         </NavLink>
                         <NavLink to="/dashboard" className={navClass} onClick={close}>
                             AI Core
+                        </NavLink>
+                        <NavLink to="/operations" className={navClass} onClick={close}>
+                            Operations
                         </NavLink>
                         <NavLink to="/wallet" className={navClass} onClick={close}>
                             Wallet
