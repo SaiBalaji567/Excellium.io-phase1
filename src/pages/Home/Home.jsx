@@ -3,13 +3,11 @@ import { Link } from "react-router-dom";
 import {
     ArrowRight,
     Bell,
-    BrainCircuit,
     Clock3,
     FileText,
     LineChart,
     Newspaper,
     Plus,
-    Wallet,
 } from "lucide-react";
 
 import DashboardNavbar from "../../components/dashboard/DashboardNavbar";
@@ -158,24 +156,6 @@ function Home() {
                             >
                                 Start Trading
                                 <ArrowRight size={18} />
-                            </Link>
-
-                            <Link
-                                to="/dashboard"
-                                className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)]/50 px-5 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition-all duration-300 hover:border-[var(--green)]/40 hover:text-[var(--green)]"
-                            >
-                                <BrainCircuit size={18} className="text-[var(--green)]" />
-                                AI Core
-                                <ArrowRight size={16} className="text-[var(--text-muted)]" />
-                            </Link>
-
-                            <Link
-                                to="/wallet"
-                                className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)]/50 px-5 py-3.5 text-sm font-semibold text-[var(--text-primary)] transition-all duration-300 hover:border-[var(--green)]/40 hover:text-[var(--green)]"
-                            >
-                                <Wallet size={18} className="text-[var(--green)]" />
-                                Wallet
-                                <ArrowRight size={16} className="text-[var(--text-muted)]" />
                             </Link>
                         </div>
                     </div>
