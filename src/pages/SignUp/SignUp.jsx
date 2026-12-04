@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import AuthCard from "../../components/auth/AuthCard";
 import AuthInput from "../../components/auth/AuthInput";
@@ -10,6 +10,7 @@ import { validatePassword } from "../../utils/password";
 
 function SignUp() {
     const { signUp } = useAuth();
+    const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
         email: "",
@@ -66,7 +67,7 @@ function SignUp() {
             return;
         }
 
-        setSuccess("Account created successfully.");
+        navigate("/home", { replace: true });
     }
 
     return (

@@ -1,0 +1,258 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+    Bot,
+    CreditCard,
+    FolderOpen,
+    LogOut,
+    Mail,
+    Save,
+    Shield,
+    User,
+    Wallet,
+} from "lucide-react";
+
+import DashboardNavbar from "../../components/dashboard/DashboardNavbar";
+import { useAuth } from "../../context/AuthContext";
+import { supabase } from "../../services/supabase";
+
+function StatCard({ icon: Icon, label, value, sub }) {
+    return (
+        <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)]/60 p-5">
+            <div className="flex items-center gap-3 text-[var(--text-muted)]">
+                <Icon size={18} />
+                <span className="text-sm">{label}</span>
+            </div>
+            <div className="mt-3 text-2xl font-semibold text-[var(--text-primary)]">{value}</div>
+            {sub && <p className="mt-1 text-sm text-[var(--text-secondary)]">{sub}</p>}
+        </div>
+    );
+}
+
+function Profile() {
+    const { user, signOut } = useAuth();
+    const navigate = useNavigate();
+
+    const metadata = user?.user_metadata || {};
+    const [name, setName] = useState(() => metadata.name || "");
+    const [accountType, setAccountType] = useState(() => metadata.accountType || "demo");
+    const [balance, setBalance] = useState(
+        () => metadata.balance ?? ((metadata.accountType === "live") ? 0 : 10000)
+    );
+    const [saving, setSaving] = useState(false);
+    const [message, setMessage] = useState("");
+    const [error, setError] = useState("");
+
+    const email = user?.email || "";
+    const initials = (name || email || "U")
+        .split(/[\s@._-]+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((p) => p[0]?.toUpperCase())
+        .join("");
+
+    async function handleSave(e) {
+        e.preventDefault();
+        setSaving(true);
+        setError("");
+        setMessage("");
+
+        const nextBalance = Number(balance);
+        const { error: updateError } = await supabase.auth.updateUser({
+            data: {
+                ...metadata,
+                name: name.trim(),
+                accountType,
+                balance: Number.isFinite(nextBalance) ? nextBalance : 0,
+            },
+        });
+
+        setSaving(false);
+        if (updateError) {
+            setError(updateError.message);
+            return;
+        }
+        setMessage("Profile updated.");
+    }
+
+    async function handleSignOut() {
+        await signOut();
+        navigate("/login", { replace: true });
+    }
+
+    return (
+        <main className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">
+            <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[180px]" />
+            <div className="relative z-10">
+                <DashboardNavbar ctaLabel="Go to Dashboard" ctaTo="/dashboard" />
+
+                <section className="mx-auto max-w-7xl px-8 pb-16 pt-14">
+                    <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+                        <div>
+                            <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
+                                Profile
+                            </span>
+                            <h1 className="mt-4 text-4xl font-bold text-[var(--text-primary)]">
+                                Account settings
+                            </h1>
+                            <p className="mt-2 text-[var(--text-secondary)]">
+                                Manage your identity, trading mode, and platform access.
+                            </p>
+                        </div>
+
+                        <button
+                            onClick={handleSignOut}
+                            className="inline-flex items-center gap-2 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm font-medium text-red-300 transition hover:bg-red-500/15"
+                        >
+                            <LogOut size={16} />
+                            Sign out
+                        </button>
+                    </div>
+
+                    <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+                        <form
+                            onSubmit={handleSave}
+                            className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-8"
+                        >
+                            <div className="flex items-center gap-5">
+                                <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[var(--green)]/30 bg-[var(--green)]/10 text-2xl font-bold text-[var(--green)]">
+                                    {initials || <User />}
+                                </div>
+                                <div>
+                                    <h2 className="text-2xl font-semibold text-[var(--text-primary)]">
+                                        {name || "Your name"}
+                                    </h2>
+                                    <p className="text-[var(--text-secondary)]">{email}</p>
+                                </div>
+                            </div>
+
+                            <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                                <label className="text-sm text-[var(--text-secondary)]">
+                                    Full name
+                                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 focus-within:border-[var(--green)]">
+                                        <User size={16} className="text-[var(--text-muted)]" />
+                                        <input
+                                            value={name}
+                                            onChange={(e) => setName(e.target.value)}
+                                            placeholder="Your name"
+                                            className="w-full bg-transparent text-sm text-[var(--text-primary)] outline-none"
+                                        />
+                                    </div>
+                                </label>
+
+                                <label className="text-sm text-[var(--text-secondary)]">
+                                    Email
+                                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 opacity-80">
+                                        <Mail size={16} className="text-[var(--text-muted)]" />
+                                        <input
+                                            value={email}
+                                            disabled
+                                            className="w-full bg-transparent text-sm text-[var(--text-primary)] outline-none"
+                                        />
+                                    </div>
+                                </label>
+
+                                <label className="text-sm text-[var(--text-secondary)]">
+                                    Account type
+                                    <select
+                                        value={accountType}
+                                        onChange={(e) => {
+                                            const next = e.target.value;
+                                            setAccountType(next);
+                                            if (next === "demo" && (!balance || Number(balance) === 0)) {
+                                                setBalance(10000);
+                                            }
+                                        }}
+                                        className="mt-2 w-full rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--green)]"
+                                    >
+                                        <option value="demo">Demo</option>
+                                        <option value="live">Live</option>
+                                    </select>
+                                </label>
+
+                                <label className="text-sm text-[var(--text-secondary)]">
+                                    Balance (USD)
+                                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 focus-within:border-[var(--green)]">
+                                        <Wallet size={16} className="text-[var(--text-muted)]" />
+                                        <input
+                                            type="number"
+                                            min="0"
+                                            step="0.01"
+                                            value={balance}
+                                            onChange={(e) => setBalance(e.target.value)}
+                                            className="w-full bg-transparent text-sm text-[var(--text-primary)] outline-none"
+                                        />
+                                    </div>
+                                </label>
+                            </div>
+
+                            {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
+                            {message && <p className="mt-4 text-sm text-[var(--green)]">{message}</p>}
+
+                            <button
+                                type="submit"
+                                disabled={saving}
+                                className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--green)] px-5 py-3 font-semibold text-black transition hover:scale-[1.01] disabled:opacity-60"
+                            >
+                                <Save size={16} />
+                                {saving ? "Saving..." : "Save profile"}
+                            </button>
+                        </form>
+
+                        <div className="space-y-6">
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <StatCard
+                                    icon={Shield}
+                                    label="Account mode"
+                                    value={accountType === "live" ? "Live" : "Demo"}
+                                    sub={accountType === "live" ? "Real execution mode" : "Safe testing mode"}
+                                />
+                                <StatCard
+                                    icon={CreditCard}
+                                    label="Balance"
+                                    value={`$${Number(balance || 0).toLocaleString(undefined, { maximumFractionDigits: 2 })}`}
+                                    sub="Account balance"
+                                />
+                            </div>
+
+                            <div className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-6">
+                                <div className="flex items-center gap-3">
+                                    <Bot size={20} className="text-[var(--green)]" />
+                                    <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+                                        Connected Brokers
+                                    </h3>
+                                </div>
+                                <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
+                                    No broker connected yet. Broker auto-execution setup will appear here.
+                                </p>
+                                <div className="mt-4 rounded-xl border border-dashed border-[var(--border)] px-4 py-4 text-sm text-[var(--text-muted)]">
+                                    Coming next: connect your first broker for automated trade execution.
+                                </div>
+                            </div>
+
+                            <div className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-6">
+                                <div className="flex items-center gap-3">
+                                    <FolderOpen size={20} className="text-[var(--green)]" />
+                                    <h3 className="text-lg font-semibold text-[var(--text-primary)]">
+                                        Saved Strategies
+                                    </h3>
+                                </div>
+                                <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
+                                    Access your strategy workspace and continue where you left off.
+                                </p>
+                                <Link
+                                    to="/dashboard"
+                                    className="mt-4 inline-flex text-sm font-semibold text-[var(--green)] hover:underline"
+                                >
+                                    Open strategy builder →
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    );
+}
+
+export default Profile;
