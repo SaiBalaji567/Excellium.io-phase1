@@ -14,6 +14,22 @@
   animation: fadeRight .8s ease forwards;
 }
 
+.page-transition {
+  animation: pageEnter .28s ease-out both;
+  will-change: opacity, transform;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -57,5 +73,16 @@
   to {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition,
+  .fade-up,
+  .fade-in,
+  .fade-left,
+  .fade-right {
+    animation: none !important;
+    transform: none !important;
   }
 }

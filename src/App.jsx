@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { useEffect } from "react";
 
 import Landing from "./pages/Landing/Landing";
 import Login from "./pages/Login/Login";
@@ -14,10 +15,16 @@ import Terms from "./pages/Legal/Terms";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 
-function App() {
+function AnimatedRoutes() {
+    const location = useLocation();
+
+    useEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }, [location.pathname]);
+
     return (
-        <BrowserRouter>
-            <Routes>
+        <div key={location.pathname} className="page-transition">
+            <Routes location={location}>
 
                 {/* Public Routes */}
 
@@ -85,6 +92,14 @@ function App() {
                 <Route path="/terms" element={<Terms />} />
 
             </Routes>
+        </div>
+    );
+}
+
+function App() {
+    return (
+        <BrowserRouter>
+            <AnimatedRoutes />
         </BrowserRouter>
     );
 }
