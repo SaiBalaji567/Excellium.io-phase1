@@ -77,7 +77,7 @@ function Dashboard() {
 
             <div className="relative z-10">
 
-                <DashboardNavbar />
+                <DashboardNavbar ctaLabel="" ctaTo="" />
 
                 <ProgressTracker workflowStage={workflowStage} />
 

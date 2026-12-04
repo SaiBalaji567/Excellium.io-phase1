@@ -37,12 +37,14 @@ function DashboardNavbar({ ctaLabel = "Open Builder", ctaTo = "/dashboard" }) {
                 </div>
 
                 <div className="flex items-center gap-2 sm:gap-3">
-                    <Link
-                        to={ctaTo}
-                        className="hidden rounded-xl bg-[var(--green)] px-4 py-2.5 text-sm font-semibold text-black transition-all duration-300 hover:scale-[1.02] sm:inline-flex"
-                    >
-                        {ctaLabel}
-                    </Link>
+                    {ctaLabel && ctaTo ? (
+                        <Link
+                            to={ctaTo}
+                            className="hidden rounded-xl bg-[var(--green)] px-4 py-2.5 text-sm font-semibold text-black transition-all duration-300 hover:scale-[1.02] sm:inline-flex"
+                        >
+                            {ctaLabel}
+                        </Link>
+                    ) : null}
 
                     <Link
                         to="/profile"
@@ -74,13 +76,15 @@ function DashboardNavbar({ ctaLabel = "Open Builder", ctaTo = "/dashboard" }) {
                         <NavLink to="/dashboard" className={navClass} onClick={close}>
                             Builder
                         </NavLink>
-                        <Link
-                            to={ctaTo}
-                            onClick={close}
-                            className="mt-2 inline-flex items-center justify-center rounded-xl bg-[var(--green)] px-4 py-2.5 text-sm font-semibold text-black"
-                        >
-                            {ctaLabel}
-                        </Link>
+                        {ctaLabel && ctaTo ? (
+                            <Link
+                                to={ctaTo}
+                                onClick={close}
+                                className="mt-2 inline-flex items-center justify-center rounded-xl bg-[var(--green)] px-4 py-2.5 text-sm font-semibold text-black"
+                            >
+                                {ctaLabel}
+                            </Link>
+                        ) : null}
                     </div>
                 </nav>
             )}

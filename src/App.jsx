@@ -7,6 +7,8 @@ import Home from "./pages/Home/Home";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Strategy from "./pages/Strategy/Strategy";
 import Profile from "./pages/Profile/Profile";
+import Privacy from "./pages/Legal/Privacy";
+import Terms from "./pages/Legal/Terms";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 
@@ -58,6 +60,9 @@ function App() {
                         </ProtectedRoute>
                     }
                 />
+
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/terms" element={<Terms />} />
 
             </Routes>
         </BrowserRouter>
