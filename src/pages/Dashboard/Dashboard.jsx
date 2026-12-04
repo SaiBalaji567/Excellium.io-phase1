@@ -62,7 +62,7 @@ function Dashboard() {
     return (
         <main className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">
 
-            <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[180px]" />
+            <div className="pointer-events-none absolute left-1/2 top-0 h-[min(600px,92vw)] w-[min(600px,92vw)] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[180px]" />
 
             <div
                 className="pointer-events-none absolute inset-0 opacity-[0.04]"
@@ -82,7 +82,7 @@ function Dashboard() {
                 <ProgressTracker workflowStage={workflowStage} />
 
                 {error && (
-                    <div className="mx-auto mt-6 max-w-7xl px-8">
+                    <div className="mx-auto mt-6 max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-5 py-4 text-sm text-red-400">
                             {error}
                         </div>

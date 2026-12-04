@@ -26,7 +26,7 @@ function Workspace({
         workflowStage === "report"
     ) {
         return (
-            <section className="mx-auto mt-8 max-w-7xl px-8">
+            <section className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
 
                 <WorkspaceHeader
                     workflowStage={workflowStage}
@@ -58,7 +58,7 @@ function Workspace({
 
     if (workflowStage === "code") {
         return (
-            <section className="mx-auto mt-8 max-w-7xl px-8">
+            <section className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
 
                 <WorkspaceHeader
                     workflowStage={workflowStage}
@@ -71,7 +71,7 @@ function Workspace({
     }
 
     return (
-        <section className="mx-auto mt-8 max-w-7xl px-8">
+        <section className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
 
             <WorkspaceHeader
                 workflowStage={workflowStage}
@@ -341,12 +341,16 @@ void OnTick()
                 <div
                     className="
                         flex
-                        items-center
-                        justify-between
+                        flex-col
+                        gap-2
                         border-b
                         border-[var(--border)]
-                        px-6
+                        px-4
                         py-4
+                        sm:flex-row
+                        sm:items-center
+                        sm:justify-between
+                        sm:px-6
                     "
                 >
 
@@ -372,12 +376,15 @@ void OnTick()
 
                 <pre
                     className="
-                        max-h-[600px]
+                        max-h-[60vh]
                         overflow-auto
-                        p-6
-                        text-sm
-                        leading-7
+                        p-4
+                        text-xs
+                        leading-6
                         text-[var(--text-secondary)]
+                        sm:p-6
+                        sm:text-sm
+                        sm:leading-7
                     "
                 >
                     {generated

@@ -143,7 +143,7 @@ function Home() {
 
     return (
         <main className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">
-            <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[180px]" />
+            <div className="pointer-events-none absolute left-1/2 top-0 h-[min(600px,92vw)] w-[min(600px,92vw)] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[180px]" />
             <div
                 className="pointer-events-none absolute inset-0 opacity-[0.04]"
                 style={{
@@ -158,12 +158,12 @@ function Home() {
             <div className="relative z-10">
                 <DashboardNavbar ctaLabel="Create Strategy" ctaTo="/dashboard" />
 
-                <section className="mx-auto max-w-7xl px-8 pb-16 pt-14">
+                <section className="mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
                     <div className="max-w-3xl">
                         <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
                             Excellium Home
                         </span>
-                        <h1 className="mt-6 text-4xl font-bold leading-tight text-[var(--text-primary)] md:text-6xl">
+                        <h1 className="mt-6 text-[clamp(2rem,7vw,3.75rem)] font-bold leading-tight text-[var(--text-primary)]">
                             Welcome back, {name}.
                             <br />
                             Build, test, and automate.
@@ -173,7 +173,7 @@ function Home() {
                             are your core workflows — from idea to execution.
                         </p>
 
-                        <div className="mt-8 flex flex-wrap gap-4">
+                        <div className="mt-8 flex flex-wrap gap-3 sm:gap-4">
                             <Link
                                 to="/dashboard"
                                 className="inline-flex items-center gap-2 rounded-2xl bg-[var(--green)] px-6 py-3.5 font-semibold text-black transition-all duration-300 hover:scale-[1.02]"

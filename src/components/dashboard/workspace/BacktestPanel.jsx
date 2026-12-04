@@ -302,7 +302,7 @@ function ProgressPanel({ currentStep }) {
 
     return (
         <section className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)] p-10">
-            <h2 className="text-3xl font-semibold text-[var(--text-primary)]">
+            <h2 className="text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
                 Historical Validation
             </h2>
 
@@ -365,7 +365,7 @@ function ProgressPanel({ currentStep }) {
 
 function ErrorPanel({ error, onRetry }) {
     return (
-        <section className="rounded-3xl border border-red-500/30 bg-red-500/5 p-8">
+        <section className="rounded-3xl border border-red-500/30 bg-red-500/5 p-5 sm:p-8">
             <div className="flex items-start gap-4">
                 <AlertTriangle className="mt-1 text-red-400" size={22} />
                 <div>
@@ -421,7 +421,7 @@ function PerformanceReport({ result, analysis, report, analysisLoading, onRerun 
         <section className="space-y-8">
             <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                    <h2 className="text-3xl font-semibold text-[var(--text-primary)]">
+                    <h2 className="text-2xl font-semibold text-[var(--text-primary)] sm:text-3xl">
                         Performance Report
                     </h2>
                     <p className="mt-2 text-[var(--text-secondary)]">
@@ -478,7 +478,7 @@ function PerformanceReport({ result, analysis, report, analysisLoading, onRerun 
                 </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
                 <Metric
                     label="Net Return"
                     value={formatPct(metrics.netReturnPct)}

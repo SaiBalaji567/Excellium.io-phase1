@@ -23,7 +23,7 @@ function StatCard({ icon: Icon, label, value, sub }) {
                 <Icon size={18} />
                 <span className="text-sm">{label}</span>
             </div>
-            <div className="mt-3 text-2xl font-semibold text-[var(--text-primary)]">{value}</div>
+            <div className="mt-3 break-words text-2xl font-semibold text-[var(--text-primary)]">{value}</div>
             {sub && <p className="mt-1 text-sm text-[var(--text-secondary)]">{sub}</p>}
         </div>
     );
@@ -82,17 +82,17 @@ function Profile() {
 
     return (
         <main className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">
-            <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[600px] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[180px]" />
+            <div className="pointer-events-none absolute left-1/2 top-0 h-[min(600px,92vw)] w-[min(600px,92vw)] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[180px]" />
             <div className="relative z-10">
                 <DashboardNavbar ctaLabel="Go to Dashboard" ctaTo="/dashboard" />
 
-                <section className="mx-auto max-w-7xl px-8 pb-16 pt-14">
+                <section className="mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
                     <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
                         <div>
                             <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
                                 Profile
                             </span>
-                            <h1 className="mt-4 text-4xl font-bold text-[var(--text-primary)]">
+                            <h1 className="mt-4 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
                                 Account settings
                             </h1>
                             <p className="mt-2 text-[var(--text-secondary)]">
@@ -112,25 +112,25 @@ function Profile() {
                     <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
                         <form
                             onSubmit={handleSave}
-                            className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-8"
+                            className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-5 sm:p-8"
                         >
-                            <div className="flex items-center gap-5">
-                                <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[var(--green)]/30 bg-[var(--green)]/10 text-2xl font-bold text-[var(--green)]">
+                            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+                                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[var(--green)]/30 bg-[var(--green)]/10 text-xl font-bold text-[var(--green)] sm:h-20 sm:w-20 sm:text-2xl">
                                     {initials || <User />}
                                 </div>
-                                <div>
+                                <div className="min-w-0">
                                     <h2 className="text-2xl font-semibold text-[var(--text-primary)]">
                                         {name || "Your name"}
                                     </h2>
-                                    <p className="text-[var(--text-secondary)]">{email}</p>
+                                    <p className="break-all text-[var(--text-secondary)]">{email}</p>
                                 </div>
                             </div>
 
                             <div className="mt-8 grid gap-5 sm:grid-cols-2">
                                 <label className="text-sm text-[var(--text-secondary)]">
                                     Full name
-                                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 focus-within:border-[var(--green)]">
-                                        <User size={16} className="text-[var(--text-muted)]" />
+                                    <div className="mt-2 flex min-w-0 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 focus-within:border-[var(--green)]">
+                                        <User size={16} className="shrink-0 text-[var(--text-muted)]" />
                                         <input
                                             value={name}
                                             onChange={(e) => setName(e.target.value)}
@@ -142,8 +142,8 @@ function Profile() {
 
                                 <label className="text-sm text-[var(--text-secondary)]">
                                     Email
-                                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 opacity-80">
-                                        <Mail size={16} className="text-[var(--text-muted)]" />
+                                    <div className="mt-2 flex min-w-0 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 opacity-80">
+                                        <Mail size={16} className="shrink-0 text-[var(--text-muted)]" />
                                         <input
                                             value={email}
                                             disabled
@@ -172,8 +172,8 @@ function Profile() {
 
                                 <label className="text-sm text-[var(--text-secondary)]">
                                     Balance (USD)
-                                    <div className="mt-2 flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 focus-within:border-[var(--green)]">
-                                        <Wallet size={16} className="text-[var(--text-muted)]" />
+                                    <div className="mt-2 flex min-w-0 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)] px-4 py-3 focus-within:border-[var(--green)]">
+                                        <Wallet size={16} className="shrink-0 text-[var(--text-muted)]" />
                                         <input
                                             type="number"
                                             min="0"

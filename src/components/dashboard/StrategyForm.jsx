@@ -44,15 +44,15 @@ function StrategyForm({ onInterpret }) {
     }
 
     return (
-        <section className="mx-auto mt-8 max-w-7xl px-8">
-            <div className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/60 p-8 backdrop-blur-xl">
+        <section className="mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/60 p-5 backdrop-blur-xl sm:p-8">
 
                 <div>
-                    <h2 className="text-4xl font-bold text-[var(--text-primary)]">
+                    <h2 className="text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
                         Describe Your Strategy
                     </h2>
 
-                    <p className="mt-3 max-w-3xl text-lg text-[var(--text-secondary)]">
+                    <p className="mt-3 max-w-3xl text-base text-[var(--text-secondary)] sm:text-lg">
                         Explain your trading strategy in natural language.
                         Excellium will interpret it, resolve ambiguities,
                         backtest it and generate production-ready code.
@@ -102,7 +102,7 @@ Avoid trading during major news events.`}
                         "
                     />
 
-                    <div className="mt-3 flex justify-between">
+                    <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:justify-between">
 
                         <span className="text-sm text-[var(--text-muted)]">
                             Describe entries, exits, filters and risk management.
@@ -122,7 +122,7 @@ Avoid trading during major news events.`}
                         Target Platform
                     </label>
 
-                    <div className="flex gap-4">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
 
                         <button
                             type="button"
@@ -130,11 +130,14 @@ Avoid trading during major news events.`}
                             onClick={() => setPlatform("pine")}
                             className={`
                                 rounded-2xl
-                                px-6
+                                px-5
                                 py-3
                                 border
+                                text-sm
                                 transition-all
                                 duration-300
+                                sm:px-6
+                                sm:text-base
                                 ${
                                     platform === "pine"
                                         ? "border-[var(--green)] bg-[var(--green)]/10 text-[var(--green)]"
@@ -151,11 +154,14 @@ Avoid trading during major news events.`}
                             onClick={() => setPlatform("mql5")}
                             className={`
                                 rounded-2xl
-                                px-6
+                                px-5
                                 py-3
                                 border
+                                text-sm
                                 transition-all
                                 duration-300
+                                sm:px-6
+                                sm:text-base
                                 ${
                                     platform === "mql5"
                                         ? "border-[var(--green)] bg-[var(--green)]/10 text-[var(--green)]"
@@ -192,16 +198,17 @@ Avoid trading during major news events.`}
                     </p>
                 )}
 
-                <div className="mt-10 flex justify-end">
+                <div className="mt-10 flex justify-stretch sm:justify-end">
 
                     <button
                         type="button"
                         onClick={handleInterpret}
                         disabled={!strategy.trim() || loading}
                         className="
+                            w-full
                             rounded-2xl
                             bg-[var(--green)]
-                            px-8
+                            px-6
                             py-4
                             font-semibold
                             text-black
@@ -211,6 +218,8 @@ Avoid trading during major news events.`}
                             hover:shadow-[0_0_25px_rgba(45,227,139,.35)]
                             disabled:cursor-not-allowed
                             disabled:opacity-50
+                            sm:w-auto
+                            sm:px-8
                         "
                     >
                         {loading

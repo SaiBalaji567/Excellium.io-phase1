@@ -120,13 +120,18 @@ function ConversationRenderer() {
                                 <div
                                     className="
                                         inline-block
-                                        max-w-[80%]
+                                        max-w-[92%]
                                         rounded-2xl
                                         bg-[var(--green)]
-                                        px-6
-                                        py-4
+                                        px-4
+                                        py-3
+                                        text-sm
                                         text-black
                                         animate-[fadeIn_.35s]
+                                        sm:max-w-[80%]
+                                        sm:px-6
+                                        sm:py-4
+                                        sm:text-base
                                     "
                                 >
                                     {block.text}
@@ -144,20 +149,23 @@ function ConversationRenderer() {
                                 <div
                                     className="
                                         inline-block
-                                        max-w-[85%]
+                                        max-w-[95%]
                                         rounded-2xl
                                         border
                                         border-[var(--border)]
                                         bg-[var(--bg-primary)]
-                                        px-6
-                                        py-5
+                                        px-4
+                                        py-4
                                         animate-[fadeIn_.35s]
+                                        sm:max-w-[85%]
+                                        sm:px-6
+                                        sm:py-5
                                     "
                                 >
                                     <TypingText
                                         text={block.text}
                                         speed={15}
-                                        className="whitespace-pre-line leading-8 text-[var(--text-secondary)]"
+                                        className="whitespace-pre-line text-sm leading-7 text-[var(--text-secondary)] sm:text-base sm:leading-8"
                                     />
                                 </div>
                             </div>

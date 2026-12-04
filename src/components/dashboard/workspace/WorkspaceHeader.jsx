@@ -34,14 +34,14 @@ function WorkspaceHeader({ workflowStage }) {
     const stage = content[workflowStage];
 
     return (
-        <div className="mb-8">
+        <div className="mb-6 sm:mb-8">
 
-            <h1 className="font-mono text-5xl font-bold text-[var(--text-primary)]">
-                {stage.title}
+            <h1 className="font-mono text-3xl font-bold text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
+                {stage?.title}
             </h1>
 
-            <p className="mt-4 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">
-                {stage.description}
+            <p className="mt-3 max-w-3xl text-base leading-7 text-[var(--text-secondary)] sm:mt-4 sm:text-lg sm:leading-8">
+                {stage?.description}
             </p>
 
         </div>

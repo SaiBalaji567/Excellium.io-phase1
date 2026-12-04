@@ -14,7 +14,7 @@ function LandingInfo() {
                         Why Excellium
                     </span>
 
-                    <h2 className="mt-6 text-4xl font-bold leading-tight text-[var(--text-primary)] md:text-5xl">
+                    <h2 className="mt-6 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl">
                         {info.title}
                     </h2>
 
@@ -69,7 +69,8 @@ function LandingInfo() {
                                         key={step.title}
                                         className={`
                                             flex
-                                            items-center
+                                            flex-col
+                                            items-start
                                             justify-between
                                             gap-4
                                             rounded-2xl
@@ -77,6 +78,8 @@ function LandingInfo() {
                                             p-5
                                             transition-all
                                             duration-300
+                                            sm:flex-row
+                                            sm:items-center
 
                                             ${
                                                 isComingSoon

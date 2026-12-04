@@ -183,7 +183,7 @@ function ProgressTracker({ workflowStage }) {
                                             sm:mt-4
                                             sm:text-xs
                                             lg:text-sm
-
+                                            ${active ? "block" : "hidden sm:block"}
                                             ${
                                                 active
                                                     ? "font-semibold text-[var(--green)]"

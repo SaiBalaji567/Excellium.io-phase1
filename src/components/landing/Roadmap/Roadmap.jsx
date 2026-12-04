@@ -14,7 +14,7 @@ function Roadmap() {
                         Product Roadmap
                     </span>
 
-                    <h2 className="mt-6 text-4xl font-bold leading-tight text-[var(--text-primary)] md:text-5xl">
+                    <h2 className="mt-6 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl">
                         The Journey Ahead
                     </h2>
 

@@ -5,7 +5,7 @@ function AuthCard({ title, subtitle, children }) {
         <section className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">
 
             {/* Background Glow */}
-            <div className="absolute left-1/2 top-20 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[140px]" />
+            <div className="pointer-events-none absolute left-1/2 top-20 h-[min(520px,90vw)] w-[min(520px,90vw)] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[140px]" />
 
             {/* Grid */}
             <div
@@ -20,27 +20,27 @@ function AuthCard({ title, subtitle, children }) {
             />
 
             <Container>
-                <div className="relative flex min-h-screen items-center justify-center py-20">
+                <div className="relative flex min-h-screen items-center justify-center py-10 sm:py-20">
 
-                    <div className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-white/[0.03] p-10 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,.45)]">
+                    <div className="w-full max-w-md rounded-3xl border border-[var(--border)] bg-white/[0.03] p-6 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,.45)] sm:p-10">
 
                         {/* Logo */}
-                        <h1 className="text-center font-mono text-3xl font-bold tracking-[0.2em] text-[var(--text-primary)]">
+                        <h1 className="text-center font-mono text-2xl font-bold tracking-[0.16em] text-[var(--text-primary)] sm:text-3xl sm:tracking-[0.2em]">
                             EXCELLIUM
                         </h1>
 
                         {/* Heading */}
-                        <h2 className="mt-10 text-center text-3xl font-semibold text-[var(--text-primary)]">
+                        <h2 className="mt-8 text-center text-2xl font-semibold text-[var(--text-primary)] sm:mt-10 sm:text-3xl">
                             {title}
                         </h2>
 
                         {/* Subtitle */}
-                        <p className="mx-auto mt-4 max-w-sm text-center leading-7 text-[var(--text-secondary)]">
+                        <p className="mx-auto mt-4 max-w-sm text-center text-sm leading-7 text-[var(--text-secondary)] sm:text-base">
                             {subtitle}
                         </p>
 
                         {/* Content */}
-                        <div className="mt-10">
+                        <div className="mt-8 sm:mt-10">
                             {children}
                         </div>
 

@@ -17,9 +17,12 @@ body {
   background: var(--bg-primary);
   color: var(--text-primary);
   font-family: "IBM Plex Mono", monospace;
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-width: 0;
 }
 
 a {
@@ -32,9 +35,26 @@ input,
 textarea,
 select {
   font: inherit;
+  min-width: 0;
 }
 
-img {
+img,
+svg,
+video,
+canvas {
   display: block;
   max-width: 100%;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+span,
+a {
+  overflow-wrap: break-word;
 }

@@ -2,7 +2,7 @@ function Section({ children, className = "", id }) {
     return (
         <section
             id={id}
-            className={`py-24 ${className}`}
+            className={`py-16 sm:py-20 lg:py-24 ${className}`}
         >
             {children}
         </section>

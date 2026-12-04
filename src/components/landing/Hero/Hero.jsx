@@ -10,7 +10,7 @@ function Hero() {
             className="relative overflow-hidden bg-[var(--bg-primary)] py-32"
         >
             {/* Background Glow */}
-            <div className="absolute left-1/2 top-16 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[140px]" />
+            <div className="pointer-events-none absolute left-1/2 top-16 h-[min(520px,90vw)] w-[min(520px,90vw)] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[140px]" />
 
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(45,227,139,0.08),transparent_55%)]" />
@@ -30,29 +30,31 @@ function Hero() {
             <Container>
                 <div className="relative mx-auto max-w-7xl">
 
-                    <div className="fade-up rounded-3xl border border-[var(--border)] bg-white/[0.03] px-8 py-16 backdrop-blur-xl md:px-16">
+                    <div className="fade-up rounded-3xl border border-[var(--border)] bg-white/[0.03] px-4 py-10 backdrop-blur-xl sm:px-8 sm:py-14 md:px-16 md:py-16">
 
                         {/* Eyebrow */}
-                        <span className="inline-flex select-none items-center rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs uppercase tracking-[0.3em] text-[var(--green)]">
+                        <span className="inline-flex max-w-full select-none items-center rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--green)] sm:text-xs sm:tracking-[0.3em]">
                             {heroContent.eyebrow}
                         </span>
 
                         {/* Heading */}
-                        <h1 className="mt-8 font-mono text-5xl font-semibold leading-[1.12] tracking-tight text-[var(--text-primary)] md:text-7xl">
+                        <h1 className="mt-8 font-mono text-[clamp(2rem,8vw,4.5rem)] font-semibold leading-[1.1] tracking-tight text-[var(--text-primary)]">
                             Build institutional-grade
-                            <br />
+                            <br className="hidden sm:block" />
+                            <span className="sm:hidden"> </span>
                             trading strategies
-                            <br />
+                            <br className="hidden sm:block" />
+                            <span className="sm:hidden"> </span>
                             with <span className="text-[var(--green)]">AI.</span>
                         </h1>
 
                         {/* Description */}
-                        <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--text-secondary)]">
+                        <p className="mt-6 max-w-2xl text-base leading-7 text-[var(--text-secondary)] sm:text-lg sm:leading-8">
                             {heroContent.description}
                         </p>
 
                         {/* CTA */}
-                        <div className="mt-12 flex flex-col gap-5 sm:flex-row">
+                        <div className="mt-10 flex flex-col gap-4 sm:mt-12 sm:flex-row sm:gap-5">
 
                             <Link
                                 to="/signup"

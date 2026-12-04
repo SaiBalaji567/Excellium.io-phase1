@@ -120,13 +120,15 @@ function UserInputBar({
                 className="
                     flex
                     items-end
-                    gap-4
+                    gap-3
                     rounded-3xl
                     border
                     border-[var(--border)]
                     bg-[var(--bg-secondary)]/60
                     backdrop-blur-xl
-                    p-4
+                    p-3
+                    sm:gap-4
+                    sm:p-4
                 "
             >
                 <textarea
@@ -136,9 +138,9 @@ function UserInputBar({
                     onChange={(e) => setInput(e.target.value)}
                     placeholder={
                         loading
-                            ? "Excellium is analyzing your response..."
+                            ? "Excellium is analyzing..."
                             : workflowStage === "interpret"
-                                ? "Review my interpretation or suggest corrections..."
+                                ? "Review or suggest corrections..."
                                 : workflowStage === "clarify"
                                     ? "Answer the clarification question..."
                                     : workflowStage === "report"
@@ -148,13 +150,16 @@ function UserInputBar({
                                             : "Enter your response..."
                     }
                     className="
+                        min-w-0
                         flex-1
                         resize-none
                         bg-transparent
+                        text-sm
                         outline-none
                         text-[var(--text-primary)]
                         placeholder:text-[var(--text-muted)]
                         disabled:opacity-60
+                        sm:text-base
                     "
                 />
 
@@ -168,8 +173,9 @@ function UserInputBar({
                     }
                     className="
                         flex
-                        h-12
-                        w-12
+                        h-11
+                        w-11
+                        shrink-0
                         items-center
                         justify-center
                         rounded-full
@@ -180,6 +186,8 @@ function UserInputBar({
                         hover:scale-105
                         disabled:cursor-not-allowed
                         disabled:opacity-40
+                        sm:h-12
+                        sm:w-12
                     "
                 >
                     <ArrowUp
