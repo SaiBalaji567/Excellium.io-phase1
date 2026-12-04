@@ -7,6 +7,7 @@ import Home from "./pages/Home/Home";
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Strategy from "./pages/Strategy/Strategy";
 import Profile from "./pages/Profile/Profile";
+import Wallet from "./pages/Wallet/Wallet";
 import Privacy from "./pages/Legal/Privacy";
 import Terms from "./pages/Legal/Terms";
 
@@ -57,6 +58,15 @@ function App() {
                     element={
                         <ProtectedRoute>
                             <Profile />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="/wallet"
+                    element={
+                        <ProtectedRoute>
+                            <Wallet />
                         </ProtectedRoute>
                     }
                 />

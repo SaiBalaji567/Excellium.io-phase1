@@ -197,15 +197,15 @@ function Home() {
                             <QuickActionCard
                                 icon={Wallet}
                                 title="Wallet"
-                                description={`${accountType === "live" ? "Live" : "Demo"} account balance: $${balance.toLocaleString(undefined, { maximumFractionDigits: 2 })}. Manage account mode and balance.`}
-                                to="/profile"
+                                description={`${accountType === "live" ? "Live" : "Demo"} account balance: $${balance.toLocaleString(undefined, { maximumFractionDigits: 2 })}. View wallet and account details.`}
+                                to="/wallet"
                                 meta={accountType === "live" ? "Live" : "Demo"}
                                 cta="Open Wallet"
                             />
                         </div>
                     </div>
 
-                    <div className="mt-14 grid gap-6 xl:grid-cols-2">
+                    <div className="mt-14 space-y-6">
                         <Panel
                             title="Recent Trades"
                             icon={LineChart}

@@ -37,7 +37,7 @@ function Footer() {
                                 <a href="/#features" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Features</a>
                                 <a href="/#roadmap" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Roadmap</a>
                                 <Link to="/dashboard" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">AI Core</Link>
-                                <Link to="/signup" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Get Started</Link>
+                                <Link to="/wallet" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Wallet</Link>
                             </nav>
                         </div>
 
