@@ -12,8 +12,7 @@ function Footer() {
                                 EXCELLIUM
                             </h2>
                             <p className="mt-5 max-w-sm leading-7 text-[var(--text-secondary)]">
-                                AI-powered trading intelligence for building, testing, and deploying
-                                disciplined strategies with clarity.
+                                Build and test trading strategies with AI.
                             </p>
                         </div>
 
@@ -35,7 +34,6 @@ function Footer() {
                             </h3>
                             <nav className="flex flex-col gap-3">
                                 <a href="/#features" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Features</a>
-                                <a href="/#roadmap" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Roadmap</a>
                                 <a href="/#faq" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">FAQ</a>
                                 <Link to="/dashboard" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">AI Core</Link>
                                 <Link to="/wallet" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Wallet</Link>
@@ -58,9 +56,6 @@ function Footer() {
                     <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center">
                         <p className="text-sm text-[var(--text-muted)]">
                             © 2026 Excellium. All rights reserved.
-                        </p>
-                        <p className="text-sm text-[var(--text-muted)]">
-                            Build • Backtest • Optimize • Deploy
                         </p>
                     </div>
                 </div>

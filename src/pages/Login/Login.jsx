@@ -58,7 +58,7 @@ function Login() {
     return (
         <AuthCard
             title="Welcome back"
-            subtitle="Sign in to continue building with Excellium."
+            subtitle="Sign in to your Excellium account."
         >
             <form
                 onSubmit={handleSubmit}

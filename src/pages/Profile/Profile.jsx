@@ -96,7 +96,7 @@ function Profile() {
                                 Account settings
                             </h1>
                             <p className="mt-2 text-[var(--text-secondary)]">
-                                Manage your identity, trading mode, and platform access.
+                                Manage your account details.
                             </p>
                         </div>
 

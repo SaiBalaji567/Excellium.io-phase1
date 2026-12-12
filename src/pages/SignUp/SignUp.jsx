@@ -73,7 +73,7 @@ function SignUp() {
     return (
         <AuthCard
             title="Create your account"
-            subtitle="Build institutional-grade trading strategies with AI."
+            subtitle="Start building strategies with AI."
         >
             <form onSubmit={handleSubmit} className="space-y-6">
 

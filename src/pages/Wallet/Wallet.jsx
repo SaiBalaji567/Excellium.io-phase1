@@ -36,7 +36,7 @@ function Wallet() {
                             Account wallet
                         </h1>
                         <p className="mt-4 max-w-2xl text-lg leading-8 text-[var(--text-secondary)]">
-                            View your account balance, mode, and transaction status. {isLive ? "Live account funds are shown as account data." : "This is a demo balance for practice and testing."}
+                            {isLive ? "View your live account balance." : "View your demo balance."}
                         </p>
                     </div>
 
@@ -84,7 +84,7 @@ function Wallet() {
                                 <h2 className="text-xl font-semibold text-[var(--text-primary)]">Deposit / Withdrawal</h2>
                             </div>
                             <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
-                                Real deposits and withdrawals are not enabled in this version. No financial transaction is processed from this screen.
+                                Deposits and withdrawals are not available yet.
                             </p>
 
                             <div className="mt-6 space-y-4">
@@ -111,8 +111,8 @@ function Wallet() {
                                         <Shield size={16} className="mt-0.5 shrink-0 text-[var(--green)]" />
                                         <p>
                                             {isLive
-                                                ? "Live mode is labeled for real-account workflows, but payment processing is not connected yet."
-                                                : "Demo mode uses practice balance only. Switch account mode in Profile when live funding is supported."}
+                                                ? "Live mode is on, but payments are not connected yet."
+                                                : "Demo mode uses practice money only."}
                                         </p>
                                     </div>
                                 </div>

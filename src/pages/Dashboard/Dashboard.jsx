@@ -528,9 +528,9 @@ function Dashboard() {
                                 {!activeStrategy && messages.length === 0 ? (
                                     <div className="py-8 sm:py-14">
                                         <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[var(--green)]">Excellium AI Core</p>
-                                        <h1 className="mt-4 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">Define, test, and refine strategies in one conversation.</h1>
+                                        <h1 className="mt-4 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">Build your strategy in one chat.</h1>
                                         <p className="mt-4 max-w-2xl leading-7 text-[var(--text-secondary)]">
-                                            Start by describing your strategy, or use a command. I’ll keep context across testing and reporting.
+                                            Describe your idea, then test and improve it here.
                                         </p>
                                         <div className="mt-6 grid gap-3 sm:grid-cols-2">
                                             {[

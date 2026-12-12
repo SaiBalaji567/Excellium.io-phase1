@@ -58,7 +58,7 @@ function Operations() {
                     </span>
                     <h1 className="mt-6 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">Execution & Monitoring</h1>
                     <p className="mt-4 leading-7 text-[var(--text-secondary)]">
-                        Monitor deployment readiness and execution status. Live broker execution is not connected in this build, so no trades are simulated or executed here.
+                        Track strategy status here. Live trading is not connected yet.
                     </p>
                 </div>
 
@@ -95,7 +95,7 @@ function Operations() {
                             <StatusPill>Execution not connected</StatusPill>
                         </div>
                         <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
-                            Strategies can be defined, tested, and prepared in AI Core. Start/pause/stop controls will appear here when a real execution integration is connected.
+                            Build and test strategies in AI Core. Live controls will appear when execution is connected.
                         </p>
 
                         <div className="mt-5 space-y-3">
@@ -150,7 +150,7 @@ function Operations() {
                                 <div>
                                     <h3 className="font-semibold text-[var(--text-primary)]">Execution logs unavailable</h3>
                                     <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-                                        Live execution history, orders, positions, and error logs will appear when a broker integration is connected. Nothing is simulated.
+                                        Orders, positions, and logs will appear when a broker is connected.
                                     </p>
                                 </div>
                             </div>

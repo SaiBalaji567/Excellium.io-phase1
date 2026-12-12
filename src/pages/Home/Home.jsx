@@ -145,9 +145,6 @@ function Home() {
                             <br />
                             Build, test, and automate.
                         </h1>
-                        <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--text-secondary)]">
-                            Your trading workspace for AI strategy creation, performance review, and execution readiness.
-                        </p>
 
                         <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
                             <Link
@@ -164,7 +161,6 @@ function Home() {
                         <Panel
                             title="Recent Trades"
                             icon={LineChart}
-                            action={<span className="text-xs text-[var(--text-muted)]">Live trading feed</span>}
                         >
                             <div className="overflow-x-auto">
                                 <table className="min-w-full text-left text-sm">
@@ -182,7 +178,7 @@ function Home() {
                             <div className="mt-4">
                                 <EmptyState
                                     title="No trades yet"
-                                    description="Recent trades will appear here when broker/automation execution is connected. No trade data is shown until it exists."
+                                    description="Trades will appear here when live trading is connected."
                                 />
                             </div>
                         </Panel>
@@ -202,7 +198,7 @@ function Home() {
                             ) : strategies.length === 0 ? (
                                 <EmptyState
                                     title="No saved strategies"
-                                    description="Start with AI Core to create your first strategy. Your saved strategies will show up here."
+                                    description="Create your first strategy in AI Core."
                                 />
                             ) : (
                                 <div className="space-y-3">
@@ -235,26 +231,16 @@ function Home() {
                         <Panel
                             title="Market Updates"
                             icon={Newspaper}
-                            action={<span className="text-xs text-[var(--text-muted)]">External feed</span>}
                         >
                             <EmptyState
                                 title="Market updates not connected"
-                                description="Live market news and announcements will appear here once a market data/news feed is connected. No market news is fabricated."
+                                description="Live market news will appear here when a news feed is connected."
                             />
-                            <div className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/35 p-4">
-                                <p className="text-sm font-medium text-[var(--text-primary)]">What you’ll see here</p>
-                                <ul className="mt-2 space-y-2 text-sm leading-6 text-[var(--text-secondary)]">
-                                    <li>• Relevant market news for tracked instruments</li>
-                                    <li>• Important announcements and volatility alerts</li>
-                                    <li>• Market movement summaries</li>
-                                </ul>
-                            </div>
                         </Panel>
 
                         <Panel
                             title="Activity & Updates"
                             icon={Bell}
-                            action={<span className="text-xs text-[var(--text-muted)]">Account activity</span>}
                         >
                             <div className="space-y-3">
                                 <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/45 p-4">
