@@ -153,13 +153,11 @@ function Hero() {
 
                         {/* Heading */}
                         <h1 className="mt-8 font-mono text-[clamp(2rem,8vw,4.5rem)] font-semibold leading-[1.1] tracking-tight text-[var(--text-primary)]">
-                            Build institutional-grade
-                            <br className="hidden sm:block" />
-                            <span className="sm:hidden"> </span>
-                            trading strategies
-                            <br className="hidden sm:block" />
-                            <span className="sm:hidden"> </span>
-                            with <span className="text-[var(--green)]">AI.</span>
+                            <span className="text-[var(--text-muted)] line-through decoration-[var(--text-muted)]/60 decoration-2">
+                                Algo trading
+                            </span>
+                            <br />
+                            <span className="text-[var(--green)]">AI Trading.</span>
                         </h1>
 
                         {/* Description */}
@@ -193,45 +191,7 @@ function Hero() {
 
                         </div>
 
-                        {/* Highlights */}
-                        <div className="mt-16 grid gap-5 border-t border-[var(--border)] pt-10 md:grid-cols-3">
 
-                            <div className="rounded-2xl border border-transparent bg-[var(--bg-secondary)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--green)]">
-                                <p className="font-mono text-3xl font-bold text-[var(--green)]">
-                                    AI
-                                </p>
-
-                                <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
-                                    Natural Language → Strategy Generation
-                                </p>
-                            </div>
-
-                            <div className="rounded-2xl border border-transparent bg-[var(--bg-secondary)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--green)]">
-                                <p className="font-mono text-3xl font-bold text-[var(--green)]">
-                                    MQL5
-                                </p>
-
-                                <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
-                                    Pine Script & MetaTrader Automation
-                                </p>
-                            </div>
-
-                            <div className="rounded-2xl border border-transparent bg-[var(--bg-secondary)] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--green)]">
-                                <p className="font-mono text-3xl font-bold text-[var(--green)]">
-                                    24/7
-                                </p>
-
-                                <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
-                                    Build • Backtest • Optimize • Deploy
-                                </p>
-                            </div>
-
-                        </div>
-
-                        {/* Bottom Note */}
-                        <p className="mt-10 font-mono text-xs tracking-wide text-[var(--text-muted)]">
-                            {heroContent.note}
-                        </p>
 
                     </div>
 

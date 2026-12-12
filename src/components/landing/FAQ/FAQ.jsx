@@ -50,9 +50,6 @@ function FAQ() {
                     <h2 className="mt-6 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl">
                         Frequently asked questions
                     </h2>
-                    <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-[var(--text-secondary)]">
-                        Quick answers about how Excellium works and what to expect in the current phase.
-                    </p>
                 </div>
 
                 <div className="mx-auto mt-12 max-w-4xl space-y-4">

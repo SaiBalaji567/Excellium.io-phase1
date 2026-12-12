@@ -18,13 +18,8 @@ function Features() {
                     <h2 className="mt-6 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl">
                         Everything you need to build,
                         <br />
-                        validate and deploy strategies.
+                        test, and use strategies.
                     </h2>
-
-                    <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-[var(--text-secondary)]">
-                        Phase 1 focuses on the AI Strategy Builder while the
-                        remaining modules are under active development.
-                    </p>
 
                 </div>
 
