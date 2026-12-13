@@ -168,13 +168,32 @@ function Dashboard() {
     );
 
     async function loadLatestBacktest(strategyId) {
-        const { data, error: btError } = await supabase
+        let query = supabase
             .from("backtest_runs")
             .select("metrics,symbol,timeframe,spec,report")
-            .eq("strategy_id", strategyId)
+            .eq("strategy_id", strategyId);
+
+        if (user?.id) query = query.eq("user_id", user.id);
+
+        let { data, error: btError } = await query
             .order("created_at", { ascending: false })
             .limit(1)
             .maybeSingle();
+
+        // Fallback for databases that have not applied migration 003 yet.
+        if (btError && user?.id) {
+            const fallback = await supabase
+                .from("backtest_runs")
+                .select("metrics,symbol,timeframe,spec")
+                .eq("strategy_id", strategyId)
+                .eq("user_id", user.id)
+                .order("created_at", { ascending: false })
+                .limit(1)
+                .maybeSingle();
+            data = fallback.data;
+            btError = fallback.error;
+        }
+
         if (btError || !data) return null;
         return { ...data, metrics: data.metrics || {}, ok: true };
     }
@@ -232,8 +251,14 @@ function Dashboard() {
 
         // Update name for clarity.
         const name = description.slice(0, 80);
-        await supabase.from("strategies").update({ name, workflow_stage: "clarify" }).eq("id", strategy.id);
-        setStrategies((prev) => prev.map((s) => (s.id === strategy.id ? { ...s, name, workflow_stage: "clarify" } : s)));
+        const updatedAt = new Date().toISOString();
+        let strategyQuery = supabase
+            .from("strategies")
+            .update({ name, workflow_stage: "clarify", updated_at: updatedAt })
+            .eq("id", strategy.id);
+        if (user?.id) strategyQuery = strategyQuery.eq("user_id", user.id);
+        await strategyQuery;
+        setStrategies((prev) => prev.map((s) => (s.id === strategy.id ? { ...s, name, workflow_stage: "clarify", updated_at: updatedAt } : s)));
         setActiveStrategy((prev) => (prev?.id === strategy.id ? { ...prev, name, workflow_stage: "clarify" } : prev));
 
         const hasContext = messages.length > 0 || Object.keys(aiPlan || {}).length > 0;
@@ -291,12 +316,26 @@ function Dashboard() {
             fresh: true,
         });
         setLastBacktest(result);
-        if (user?.id) await saveBacktestRun({ userId: user.id, strategyId: strategy.id, result });
-        await supabase.from("strategies").update({ workflow_stage: "report" }).eq("id", strategy.id);
+
+        let strategyQuery = supabase
+            .from("strategies")
+            .update({ workflow_stage: "report", updated_at: new Date().toISOString() })
+            .eq("id", strategy.id);
+        if (user?.id) strategyQuery = strategyQuery.eq("user_id", user.id);
+        await strategyQuery;
 
         const report = await analyzePerformance(result);
         const reportText = report?.analysis || "";
         setLastReport(reportText);
+
+        if (user?.id) {
+            await saveBacktestRun({
+                userId: user.id,
+                strategyId: strategy.id,
+                result,
+                report: reportText,
+            });
+        }
 
         const m = result?.metrics || {};
         const summary = [
@@ -329,7 +368,12 @@ function Dashboard() {
         const description = activeStrategy?.name || "Strategy";
         const platform = /mql5|mt5|meta\s*trader/i.test(description + " " + JSON.stringify(aiPlan || {})) ? "mql5" : "pine";
         const code = await generateCode(description, platform);
-        await supabase.from("strategies").update({ workflow_stage: "code" }).eq("id", strategy.id);
+        let strategyQuery = supabase
+            .from("strategies")
+            .update({ workflow_stage: "code", updated_at: new Date().toISOString() })
+            .eq("id", strategy.id);
+        if (user?.id) strategyQuery = strategyQuery.eq("user_id", user.id);
+        await strategyQuery;
         await persistAssistant(
             strategy.id,
             `Deploy preparation (${platform === "mql5" ? "MQL5" : "Pine Script"}):\n\n${code}\n\nLive deployment is not connected in this build. I can help you refine rules and retest before connecting an execution adapter.`

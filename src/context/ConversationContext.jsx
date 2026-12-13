@@ -6,10 +6,12 @@ import {
 } from "react";
 
 import { supabase } from "../services/supabase";
+import { useAuth } from "./AuthContext";
 
 const ConversationContext = createContext();
 
 export function ConversationProvider({ children }) {
+    const { user } = useAuth();
     const [messages, setMessages] = useState([]);
     const [strategyId, setStrategyId] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -25,11 +27,27 @@ export function ConversationProvider({ children }) {
         setStrategyId(nextStrategyId);
 
         try {
-            const { data, error } = await supabase
+            let query = supabase
                 .from("strategy_messages")
                 .select("*")
-                .eq("strategy_id", nextStrategyId)
-                .order("created_at", { ascending: true });
+                .eq("strategy_id", nextStrategyId);
+
+            if (user?.id) {
+                query = query.eq("user_id", user.id);
+            }
+
+            let { data, error } = await query.order("created_at", { ascending: true });
+
+            // Fallback for databases that have not applied migration 003 yet.
+            if (error && user?.id) {
+                const fallback = await supabase
+                    .from("strategy_messages")
+                    .select("*")
+                    .eq("strategy_id", nextStrategyId)
+                    .order("created_at", { ascending: true });
+                data = fallback.data;
+                error = fallback.error;
+            }
 
             if (error) {
                 throw error;
@@ -77,16 +95,32 @@ export function ConversationProvider({ children }) {
             optimisticMessage,
         ]);
 
-        const { data, error } = await supabase
+        const basePayload = {
+            strategy_id: activeStrategyId,
+            role: message.role,
+            type: message.type,
+            text: persistedText,
+        };
+
+        let { data, error } = await supabase
             .from("strategy_messages")
             .insert({
-                strategy_id: activeStrategyId,
-                role: message.role,
-                type: message.type,
-                text: persistedText,
+                ...basePayload,
+                ...(user?.id ? { user_id: user.id } : {}),
             })
             .select()
             .single();
+
+        // Fallback for databases that have not applied migration 003 yet.
+        if (error && user?.id) {
+            const fallback = await supabase
+                .from("strategy_messages")
+                .insert(basePayload)
+                .select()
+                .single();
+            data = fallback.data;
+            error = fallback.error;
+        }
 
         if (error) {
             console.error(

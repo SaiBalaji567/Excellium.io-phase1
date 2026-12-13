@@ -13,6 +13,7 @@ import {
 import DashboardNavbar from "../../components/dashboard/DashboardNavbar";
 import Footer from "../../components/layout/Footer/Footer";
 import { useAuth } from "../../context/AuthContext";
+import { getProfile, profileFromMetadata } from "../../services/profileService";
 import { supabase } from "../../services/supabase";
 
 function formatDate(value) {
@@ -71,10 +72,22 @@ function Home() {
     const { user } = useAuth();
     const [strategies, setStrategies] = useState([]);
     const [loadingStrategies, setLoadingStrategies] = useState(true);
+    const [profile, setProfile] = useState(() => profileFromMetadata(user));
 
-    const name = user?.user_metadata?.name || user?.email?.split("@")[0] || "Trader";
-    const accountType = user?.user_metadata?.accountType || "demo";
-    const balance = Number(user?.user_metadata?.balance ?? (accountType === "live" ? 0 : 10000));
+    const { name, accountType, balance } = profile;
+
+    useEffect(() => {
+        let active = true;
+        async function loadProfile() {
+            if (!user?.id) return;
+            const nextProfile = await getProfile(user.id);
+            if (active && nextProfile) setProfile(nextProfile);
+        }
+        loadProfile();
+        return () => {
+            active = false;
+        };
+    }, [user?.id]);
 
     useEffect(() => {
         let active = true;

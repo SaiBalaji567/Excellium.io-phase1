@@ -1,9 +1,11 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Landmark, Shield, Wallet as WalletIcon } from "lucide-react";
 
 import DashboardNavbar from "../../components/dashboard/DashboardNavbar";
 import Footer from "../../components/layout/Footer/Footer";
 import { useAuth } from "../../context/AuthContext";
+import { getProfile, profileFromMetadata } from "../../services/profileService";
 
 function InfoRow({ label, value }) {
     return (
@@ -16,10 +18,24 @@ function InfoRow({ label, value }) {
 
 function Wallet() {
     const { user } = useAuth();
-    const accountType = user?.user_metadata?.accountType || "demo";
+    const fallbackProfile = profileFromMetadata(user);
+    const [profile, setProfile] = useState(fallbackProfile);
+
+    useEffect(() => {
+        let active = true;
+        async function load() {
+            if (!user?.id) return;
+            const nextProfile = await getProfile(user.id);
+            if (active && nextProfile) setProfile(nextProfile);
+        }
+        load();
+        return () => {
+            active = false;
+        };
+    }, [user?.id]);
+
+    const { accountType, balance, name } = profile;
     const isLive = accountType === "live";
-    const balance = Number(user?.user_metadata?.balance ?? (isLive ? 0 : 10000));
-    const name = user?.user_metadata?.name || user?.email?.split("@")[0] || "Trader";
 
     return (
         <main className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">

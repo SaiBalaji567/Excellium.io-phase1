@@ -174,26 +174,42 @@ export async function runBacktest({
     return data;
 }
 
-export async function saveBacktestRun({ userId, strategyId, result }) {
+export async function saveBacktestRun({ userId, strategyId, result, report }) {
     if (!userId || !strategyId || !result) return null;
 
-    const { data, error } = await supabase
+    const payload = {
+        user_id: userId,
+        strategy_id: strategyId,
+        symbol: result.symbol || result.spec?.symbol,
+        timeframe: result.timeframe || result.spec?.timeframe,
+        data_source: result.dataSource || null,
+        spec: result.spec || {},
+        metrics: result.metrics || {},
+        equity_curve: result.equityCurve || [],
+        drawdown_curve: result.drawdownCurve || [],
+        monthly_returns: result.monthlyReturns || [],
+        trades: result.trades || [],
+        report: report || null,
+    };
+
+    let { data, error } = await supabase
         .from("backtest_runs")
-        .insert({
-            user_id: userId,
-            strategy_id: strategyId,
-            symbol: result.symbol || result.spec?.symbol,
-            timeframe: result.timeframe || result.spec?.timeframe,
-            data_source: result.dataSource || null,
-            spec: result.spec || {},
-            metrics: result.metrics || {},
-            equity_curve: result.equityCurve || [],
-            drawdown_curve: result.drawdownCurve || [],
-            monthly_returns: result.monthlyReturns || [],
-            trades: result.trades || [],
-        })
+        .insert(payload)
         .select()
         .single();
+
+    // Fallback for databases that have not applied migration 003 yet.
+    if (error) {
+        const legacyPayload = { ...payload };
+        delete legacyPayload.report;
+        const fallback = await supabase
+            .from("backtest_runs")
+            .insert(legacyPayload)
+            .select()
+            .single();
+        data = fallback.data;
+        error = fallback.error;
+    }
 
     if (error) {
         // The table is optional; never block the backtest flow if it is missing.

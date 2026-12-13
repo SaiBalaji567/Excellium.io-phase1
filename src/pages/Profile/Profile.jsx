@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
     Bot,
@@ -14,7 +14,11 @@ import {
 
 import DashboardNavbar from "../../components/dashboard/DashboardNavbar";
 import { useAuth } from "../../context/AuthContext";
-import { supabase } from "../../services/supabase";
+import {
+    getProfile,
+    profileFromMetadata,
+    saveProfile,
+} from "../../services/profileService";
 
 function StatCard({ icon: Icon, label, value, sub }) {
     return (
@@ -33,15 +37,29 @@ function Profile() {
     const { user, signOut } = useAuth();
     const navigate = useNavigate();
 
-    const metadata = user?.user_metadata || {};
-    const [name, setName] = useState(() => metadata.name || "");
-    const [accountType, setAccountType] = useState(() => metadata.accountType || "demo");
-    const [balance, setBalance] = useState(
-        () => metadata.balance ?? ((metadata.accountType === "live") ? 0 : 10000)
-    );
+    const fallbackProfile = profileFromMetadata(user);
+    const [name, setName] = useState(fallbackProfile.name);
+    const [accountType, setAccountType] = useState(fallbackProfile.accountType);
+    const [balance, setBalance] = useState(fallbackProfile.balance);
     const [saving, setSaving] = useState(false);
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
+
+    useEffect(() => {
+        let active = true;
+        async function load() {
+            if (!user?.id) return;
+            const profile = await getProfile(user.id);
+            if (!active || !profile) return;
+            setName(profile.name);
+            setAccountType(profile.accountType);
+            setBalance(profile.balance);
+        }
+        load();
+        return () => {
+            active = false;
+        };
+    }, [user?.id]);
 
     const email = user?.email || "";
     const initials = (name || email || "U")
@@ -57,22 +75,24 @@ function Profile() {
         setError("");
         setMessage("");
 
-        const nextBalance = Number(balance);
-        const { error: updateError } = await supabase.auth.updateUser({
-            data: {
-                ...metadata,
-                name: name.trim(),
+        try {
+            const saved = await saveProfile(user?.id, {
+                name,
                 accountType,
-                balance: Number.isFinite(nextBalance) ? nextBalance : 0,
-            },
-        });
+                balance,
+            });
 
-        setSaving(false);
-        if (updateError) {
-            setError(updateError.message);
-            return;
+            if (saved) {
+                setName(saved.name);
+                setAccountType(saved.accountType);
+                setBalance(saved.balance);
+            }
+            setMessage("Profile updated.");
+        } catch (updateError) {
+            setError(updateError.message || "Could not save profile.");
+        } finally {
+            setSaving(false);
         }
-        setMessage("Profile updated.");
     }
 
     async function handleSignOut() {
