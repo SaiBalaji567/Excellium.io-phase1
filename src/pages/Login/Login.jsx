@@ -3,13 +3,14 @@ import { Link, useNavigate } from "react-router-dom";
 
 import AuthCard from "../../components/auth/AuthCard";
 import AuthInput from "../../components/auth/AuthInput";
+import GoogleButton from "../../components/auth/GoogleButton";
 import Button from "../../components/common/Button/Button";
 
 import { useAuth } from "../../context/AuthContext";
 
 function Login() {
     const navigate = useNavigate();
-    const { signIn } = useAuth();
+    const { signIn, signInWithGoogle } = useAuth();
 
     const [formData, setFormData] = useState({
         email: "",
@@ -17,6 +18,7 @@ function Login() {
     });
 
     const [loading, setLoading] = useState(false);
+    const [googleLoading, setGoogleLoading] = useState(false);
     const [error, setError] = useState("");
 
     function handleChange(e) {
@@ -33,7 +35,7 @@ function Login() {
     async function handleSubmit(e) {
         e.preventDefault();
 
-        if (loading) return;
+        if (loading || googleLoading) return;
 
         setLoading(true);
         setError("");
@@ -53,6 +55,20 @@ function Login() {
         navigate("/home", {
             replace: true,
         });
+    }
+
+    async function handleGoogleSignIn() {
+        if (loading || googleLoading) return;
+
+        setGoogleLoading(true);
+        setError("");
+
+        const { error } = await signInWithGoogle();
+
+        if (error) {
+            setGoogleLoading(false);
+            setError(error.message);
+        }
     }
 
     return (
@@ -125,13 +141,12 @@ function Login() {
                     <div className="h-px flex-1 bg-[var(--border)]" />
                 </div>
 
-                <button
-                    type="button"
-                    disabled
-                    className="w-full cursor-not-allowed rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] py-4 text-[var(--text-muted)] opacity-60"
+                <GoogleButton
+                    onClick={handleGoogleSignIn}
+                    disabled={loading || googleLoading}
                 >
-                    Google Sign-In Coming Soon
-                </button>
+                    {googleLoading ? "Opening Google..." : "Continue with Google"}
+                </GoogleButton>
 
                 <p className="text-center text-sm text-[var(--text-secondary)]">
                     Don't have an account?{" "}

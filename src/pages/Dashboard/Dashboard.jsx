@@ -532,24 +532,6 @@ function Dashboard() {
                                         <p className="mt-4 max-w-2xl leading-7 text-[var(--text-secondary)]">
                                             Describe your idea, then test and improve it here.
                                         </p>
-                                        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                                            {[
-                                                ["/define", "Define or modify a trading strategy"],
-                                                ["/test", "Validate and backtest the current strategy"],
-                                                ["/report", "Generate a performance and risk report"],
-                                                ["/deploy", "Prepare deployment/code for a supported platform"],
-                                            ].map(([cmd, desc]) => (
-                                                <button
-                                                    key={cmd}
-                                                    type="button"
-                                                    onClick={() => setInput(`${cmd} `)}
-                                                    className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/40 p-4 text-left hover:border-[var(--green)]/30"
-                                                >
-                                                    <p className="font-mono text-sm font-semibold text-[var(--green)]">{cmd}</p>
-                                                    <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{desc}</p>
-                                                </button>
-                                            ))}
-                                        </div>
                                     </div>
                                 ) : null}
 

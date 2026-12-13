@@ -94,6 +94,18 @@ export function AuthProvider({ children }) {
         });
     }
 
+    async function signInWithGoogle() {
+        return supabase.auth.signInWithOAuth({
+            provider: "google",
+            options: {
+                redirectTo: `${window.location.origin}/home`,
+                queryParams: {
+                    prompt: "select_account",
+                },
+            },
+        });
+    }
+
     async function signOut() {
         return supabase.auth.signOut();
     }
@@ -104,6 +116,7 @@ export function AuthProvider({ children }) {
         loading,
         signUp,
         signIn,
+        signInWithGoogle,
         signOut,
     };
 

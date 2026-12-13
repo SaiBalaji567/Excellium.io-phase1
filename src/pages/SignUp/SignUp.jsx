@@ -3,13 +3,14 @@ import { Link, useNavigate } from "react-router-dom";
 
 import AuthCard from "../../components/auth/AuthCard";
 import AuthInput from "../../components/auth/AuthInput";
+import GoogleButton from "../../components/auth/GoogleButton";
 import Button from "../../components/common/Button/Button";
 
 import { useAuth } from "../../context/AuthContext";
 import { validatePassword } from "../../utils/password";
 
 function SignUp() {
-    const { signUp } = useAuth();
+    const { signUp, signInWithGoogle } = useAuth();
     const navigate = useNavigate();
 
     const [formData, setFormData] = useState({
@@ -19,6 +20,7 @@ function SignUp() {
     });
 
     const [loading, setLoading] = useState(false);
+    const [googleLoading, setGoogleLoading] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
@@ -68,6 +70,21 @@ function SignUp() {
         }
 
         navigate("/home", { replace: true });
+    }
+
+    async function handleGoogleSignIn() {
+        if (loading || googleLoading) return;
+
+        setGoogleLoading(true);
+        setError("");
+        setSuccess("");
+
+        const { error } = await signInWithGoogle();
+
+        if (error) {
+            setGoogleLoading(false);
+            setError(error.message);
+        }
     }
 
     return (
@@ -145,12 +162,12 @@ function SignUp() {
                     <div className="h-px flex-1 bg-[var(--border)]" />
                 </div>
 
-                <button
-                    type="button"
-                    className="w-full rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] py-4 transition hover:border-[var(--green)]"
+                <GoogleButton
+                    onClick={handleGoogleSignIn}
+                    disabled={loading || googleLoading || Boolean(success)}
                 >
-                    Continue with Google
-                </button>
+                    {googleLoading ? "Opening Google..." : "Continue with Google"}
+                </GoogleButton>
 
                 <p className="text-center text-sm text-[var(--text-secondary)]">
                     Already have an account?{" "}
