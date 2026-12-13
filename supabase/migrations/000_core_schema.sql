@@ -11,9 +11,6 @@ create table if not exists public.strategies (
     updated_at timestamptz not null default now()
 );
 
-create index if not exists idx_strategies_user_updated
-    on public.strategies (user_id, updated_at desc);
-
 create table if not exists public.strategy_messages (
     id uuid primary key default gen_random_uuid(),
     user_id uuid references auth.users(id) on delete cascade,
@@ -24,6 +21,19 @@ create table if not exists public.strategy_messages (
     items jsonb,
     created_at timestamptz not null default now()
 );
+
+-- Existing installations may predate these columns.
+alter table public.strategies
+    add column if not exists user_id uuid references auth.users(id) on delete cascade;
+
+alter table public.strategy_messages
+    add column if not exists user_id uuid references auth.users(id) on delete cascade;
+
+alter table public.strategy_messages
+    add column if not exists items jsonb;
+
+create index if not exists idx_strategies_user_updated
+    on public.strategies (user_id, updated_at desc);
 
 create index if not exists idx_strategy_messages_strategy_created
     on public.strategy_messages (strategy_id, created_at);
