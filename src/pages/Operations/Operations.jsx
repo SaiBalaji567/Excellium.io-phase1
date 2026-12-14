@@ -395,10 +395,10 @@ function Operations() {
     const engineRunning = Boolean(engine?.running);
 
     return (
-        <main className="min-h-screen bg-[var(--bg-primary)]">
+        <main className="flex min-h-screen flex-col bg-[var(--bg-primary)]">
             <DashboardNavbar ctaLabel="" ctaTo="" />
 
-            <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+            <section className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="max-w-3xl">
                         <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">

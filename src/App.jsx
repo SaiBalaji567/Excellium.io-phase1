@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 import Landing from "./pages/Landing/Landing";
 import Login from "./pages/Login/Login";
@@ -12,6 +12,8 @@ import Wallet from "./pages/Wallet/Wallet";
 import Operations from "./pages/Operations/Operations";
 import Privacy from "./pages/Legal/Privacy";
 import Terms from "./pages/Legal/Terms";
+import NotFound from "./pages/NotFound/NotFound";
+import NetworkError from "./pages/NetworkError/NetworkError";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 
@@ -90,8 +92,35 @@ function AnimatedRoutes() {
 
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/terms" element={<Terms />} />
+                <Route path="/network-error" element={<NetworkError />} />
+                <Route path="*" element={<NotFound />} />
 
             </Routes>
+        </div>
+    );
+}
+
+function OfflineBanner() {
+    const [offline, setOffline] = useState(
+        typeof navigator !== "undefined" ? !navigator.onLine : false
+    );
+
+    useEffect(() => {
+        const onOffline = () => setOffline(true);
+        const onOnline = () => setOffline(false);
+        window.addEventListener("offline", onOffline);
+        window.addEventListener("online", onOnline);
+        return () => {
+            window.removeEventListener("offline", onOffline);
+            window.removeEventListener("online", onOnline);
+        };
+    }, []);
+
+    if (!offline) return null;
+
+    return (
+        <div className="fixed inset-x-0 top-0 z-[100] border-b border-red-500/30 bg-red-500/10 px-4 py-3 text-center text-sm text-red-200 backdrop-blur">
+            No internet connection. Some features may not work.
         </div>
     );
 }
@@ -99,6 +128,7 @@ function AnimatedRoutes() {
 function App() {
     return (
         <BrowserRouter>
+            <OfflineBanner />
             <AnimatedRoutes />
         </BrowserRouter>
     );

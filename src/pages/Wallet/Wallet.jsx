@@ -77,10 +77,10 @@ function Wallet() {
     return (
         <main className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">
             <div className="pointer-events-none absolute left-1/2 top-0 h-[min(600px,92vw)] w-[min(600px,92vw)] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[180px]" />
-            <div className="relative z-10">
+            <div className="relative z-10 flex min-h-screen flex-col">
                 <DashboardNavbar ctaLabel="Start Trading" ctaTo="/dashboard" />
 
-                <section className="mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
+                <section className="mx-auto w-full max-w-7xl flex-1 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
                     <div className="max-w-3xl">
                         <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
                             Wallet

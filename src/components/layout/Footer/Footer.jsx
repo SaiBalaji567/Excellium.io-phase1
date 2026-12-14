@@ -1,9 +1,13 @@
 import { Link } from "react-router-dom";
 import Container from "../../common/Container/Container";
+import { useAuth } from "../../../context/AuthContext";
 
 function Footer() {
+    const { user } = useAuth();
+    const appLink = (path) => (user ? path : "/login");
+
     return (
-        <footer className="border-t border-[var(--border)] bg-[var(--bg-primary)]">
+        <footer className="mt-auto border-t border-[var(--border)] bg-[var(--bg-primary)]">
             <Container>
                 <div className="py-14 sm:py-16">
                     <div className="grid gap-10 md:grid-cols-2 xl:grid-cols-4">
@@ -22,9 +26,9 @@ function Footer() {
                             </h3>
                             <nav className="flex flex-col gap-3">
                                 <Link to="/" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Home</Link>
-                                <Link to="/home" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Dashboard</Link>
-                                <Link to="/dashboard" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Strategy Builder</Link>
-                                <Link to="/profile" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Profile</Link>
+                                <Link to={appLink("/home")} className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Dashboard</Link>
+                                <Link to={appLink("/dashboard")} className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">AI Core</Link>
+                                <Link to={appLink("/operations")} className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Operations</Link>
                             </nav>
                         </div>
 
@@ -35,8 +39,8 @@ function Footer() {
                             <nav className="flex flex-col gap-3">
                                 <a href="/#features" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Features</a>
                                 <a href="/#faq" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">FAQ</a>
-                                <Link to="/dashboard" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">AI Core</Link>
-                                <Link to="/wallet" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Wallet</Link>
+                                <Link to={appLink("/dashboard")} className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">AI Core</Link>
+                                <Link to={appLink("/wallet")} className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Wallet</Link>
                             </nav>
                         </div>
 
