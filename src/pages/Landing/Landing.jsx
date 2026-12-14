@@ -11,7 +11,7 @@ function Landing() {
       <Hero />
       <Features />
       <FAQ />
-      <Footer />
+      <Footer variant="public" />
     </>
   );
 }

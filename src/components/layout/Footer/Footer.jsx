@@ -2,8 +2,9 @@ import { Link } from "react-router-dom";
 import Container from "../../common/Container/Container";
 import { useAuth } from "../../../context/AuthContext";
 
-function Footer() {
+function Footer({ variant = "auto" }) {
     const { user } = useAuth();
+    const isApp = variant === "app" || (variant === "auto" && Boolean(user));
 
     return (
         <footer className="mt-auto border-t border-[var(--border)] bg-[var(--bg-primary)]">
@@ -15,13 +16,13 @@ function Footer() {
                                 EXCELLIUM
                             </h2>
                             <p className="mt-5 max-w-sm leading-7 text-[var(--text-secondary)]">
-                                {user
+                                {isApp
                                     ? "Build, test, and manage your trading strategies."
                                     : "Build and test trading strategies with AI."}
                             </p>
                         </div>
 
-                        {user ? (
+                        {isApp ? (
                             <>
                                 <div>
                                     <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
