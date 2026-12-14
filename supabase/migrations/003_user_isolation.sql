@@ -43,7 +43,7 @@ declare
     pol record;
 begin
     for pol in
-        select policyname
+        select policyname, tablename
         from pg_policies
         where schemaname = 'public'
           and tablename in ('strategies', 'strategy_messages', 'backtest_runs', 'profiles')
