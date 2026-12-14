@@ -14,6 +14,7 @@ import DashboardNavbar from "../../components/dashboard/DashboardNavbar";
 import Footer from "../../components/layout/Footer/Footer";
 import { useAuth } from "../../context/AuthContext";
 import { getProfile, profileFromMetadata } from "../../services/profileService";
+import { loadPaperAccounts, loadPaperTrades } from "../../services/paperService";
 import { supabase } from "../../services/supabase";
 
 function formatDate(value) {
@@ -21,6 +22,30 @@ function formatDate(value) {
     const d = new Date(value);
     if (Number.isNaN(d.getTime())) return "—";
     return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+}
+
+function toNumber(value, fallback = 0) {
+    const number = Number(value);
+    return Number.isFinite(number) ? number : fallback;
+}
+
+function formatPrice(value) {
+    const number = toNumber(value);
+    if (!number) return "—";
+    const digits = number >= 1000 ? 2 : number >= 1 ? 4 : 6;
+    return number.toLocaleString(undefined, {
+        maximumFractionDigits: digits,
+        minimumFractionDigits: Math.min(digits, 2),
+    });
+}
+
+function formatMoney(value) {
+    const number = toNumber(value);
+    return number.toLocaleString(undefined, {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2,
+    });
 }
 
 function stageLabel(stage) {
@@ -31,6 +56,7 @@ function stageLabel(stage) {
         backtest: "Backtest",
         report: "Report",
         code: "Code",
+        deployed: "Paper trading",
     };
     return map[stage] || "Draft";
 }
@@ -73,6 +99,9 @@ function Home() {
     const [strategies, setStrategies] = useState([]);
     const [loadingStrategies, setLoadingStrategies] = useState(true);
     const [profile, setProfile] = useState(() => profileFromMetadata(user));
+    const [paperTrades, setPaperTrades] = useState([]);
+    const [paperAccounts, setPaperAccounts] = useState([]);
+    const [loadingTrades, setLoadingTrades] = useState(true);
 
     const { name, accountType, balance } = profile;
 
@@ -119,6 +148,38 @@ function Home() {
         load();
         return () => {
             active = false;
+        };
+    }, [user?.id]);
+
+    useEffect(() => {
+        let active = true;
+        async function loadPaper() {
+            if (!user?.id) {
+                if (active) {
+                    setPaperTrades([]);
+                    setPaperAccounts([]);
+                    setLoadingTrades(false);
+                }
+                return;
+            }
+
+            setLoadingTrades(true);
+            const [tradeRes, accountRes] = await Promise.all([
+                loadPaperTrades(user.id, 8),
+                loadPaperAccounts(user.id),
+            ]);
+
+            if (!active) return;
+            setPaperTrades(tradeRes.error ? [] : tradeRes.data || []);
+            setPaperAccounts(accountRes.error ? [] : accountRes.data || []);
+            setLoadingTrades(false);
+        }
+        loadPaper();
+
+        const timer = setInterval(loadPaper, 20000);
+        return () => {
+            active = false;
+            clearInterval(timer);
         };
     }, [user?.id]);
 
@@ -174,26 +235,105 @@ function Home() {
                         <Panel
                             title="Recent Trades"
                             icon={LineChart}
+                            action={
+                                <Link
+                                    to="/operations"
+                                    className="inline-flex items-center gap-1 text-sm font-medium text-[var(--green)] hover:underline"
+                                >
+                                    Open operations
+                                    <ArrowRight size={14} />
+                                </Link>
+                            }
                         >
-                            <div className="overflow-x-auto">
-                                <table className="min-w-full text-left text-sm">
-                                    <thead className="text-[var(--text-muted)]">
-                                        <tr className="border-b border-[var(--border)]">
-                                            <th className="py-3 pr-4 font-medium">Instrument</th>
-                                            <th className="py-3 pr-4 font-medium">Entry</th>
-                                            <th className="py-3 pr-4 font-medium">Exit</th>
-                                            <th className="py-3 pr-4 font-medium">P&amp;L</th>
-                                            <th className="py-3 font-medium">Status</th>
-                                        </tr>
-                                    </thead>
-                                </table>
+                            <div className="mb-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[var(--text-muted)]">
+                                <span>
+                                    {paperAccounts.filter((a) => a.status === "active").length} paper strategy(ies) running
+                                </span>
+                                <span aria-hidden="true">•</span>
+                                <span>
+                                    {paperTrades.filter((t) => t.status === "open").length} open position(s)
+                                </span>
+                                <span aria-hidden="true">•</span>
+                                <span>Simulated money, real market candles</span>
                             </div>
-                            <div className="mt-4">
+
+                            {loadingTrades ? (
+                                <p className="text-sm text-[var(--text-secondary)]">Loading paper trades...</p>
+                            ) : paperTrades.length === 0 ? (
                                 <EmptyState
-                                    title="No trades yet"
-                                    description="Trades will appear here when live trading is connected."
+                                    title="No paper trades yet"
+                                    description="Deploy a tested strategy in Operations. Every simulated entry and exit appears here automatically."
                                 />
-                            </div>
+                            ) : (
+                                <div className="overflow-x-auto">
+                                    <table className="min-w-full text-left text-sm">
+                                        <thead className="text-[var(--text-muted)]">
+                                            <tr className="border-b border-[var(--border)]">
+                                                <th className="py-3 pr-4 font-medium">Instrument</th>
+                                                <th className="py-3 pr-4 font-medium">Side</th>
+                                                <th className="py-3 pr-4 font-medium">Entry</th>
+                                                <th className="py-3 pr-4 font-medium">Exit</th>
+                                                <th className="py-3 pr-4 font-medium">P&amp;L</th>
+                                                <th className="py-3 font-medium">Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {paperTrades.map((trade) => {
+                                                const pnl = toNumber(trade.pnl);
+                                                const isOpen = trade.status === "open";
+                                                return (
+                                                    <tr
+                                                        key={trade.id}
+                                                        className="border-b border-[var(--border)]/60 last:border-b-0"
+                                                    >
+                                                        <td className="py-3 pr-4 text-[var(--text-primary)]">
+                                                            {trade.symbol}
+                                                            <span className="ml-2 text-xs text-[var(--text-muted)]">
+                                                                {trade.timeframe}
+                                                            </span>
+                                                        </td>
+                                                        <td className="py-3 pr-4 text-[var(--text-secondary)]">
+                                                            {trade.direction === "long" ? "Long" : "Short"}
+                                                        </td>
+                                                        <td className="py-3 pr-4 text-[var(--text-primary)]">
+                                                            {formatPrice(trade.entry_price)}
+                                                        </td>
+                                                        <td className="py-3 pr-4 text-[var(--text-primary)]">
+                                                            {isOpen ? "—" : formatPrice(trade.exit_price)}
+                                                        </td>
+                                                        <td
+                                                            className={`py-3 pr-4 font-medium ${
+                                                                isOpen
+                                                                    ? "text-[var(--text-muted)]"
+                                                                    : pnl > 0
+                                                                      ? "text-[var(--green)]"
+                                                                      : pnl < 0
+                                                                        ? "text-red-300"
+                                                                        : "text-[var(--text-secondary)]"
+                                                            }`}
+                                                        >
+                                                            {isOpen
+                                                                ? "Open"
+                                                                : `${pnl > 0 ? "+" : ""}${formatMoney(pnl)}`}
+                                                        </td>
+                                                        <td className="py-3">
+                                                            <span
+                                                                className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${
+                                                                    isOpen
+                                                                        ? "border-[var(--green)]/25 bg-[var(--green)]/10 text-[var(--green)]"
+                                                                        : "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-secondary)]"
+                                                                }`}
+                                                            >
+                                                                {isOpen ? "Open" : trade.exit_reason || "Closed"}
+                                                            </span>
+                                                        </td>
+                                                    </tr>
+                                                );
+                                            })}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            )}
                         </Panel>
 
                         <Panel

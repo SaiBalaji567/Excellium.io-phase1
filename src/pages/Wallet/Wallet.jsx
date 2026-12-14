@@ -1,10 +1,18 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Landmark, Shield, Wallet as WalletIcon } from "lucide-react";
+import {
+    ArrowRight,
+    ArrowUpRight,
+    Landmark,
+    LineChart,
+    Shield,
+    Wallet as WalletIcon,
+} from "lucide-react";
 
 import DashboardNavbar from "../../components/dashboard/DashboardNavbar";
 import Footer from "../../components/layout/Footer/Footer";
 import { useAuth } from "../../context/AuthContext";
+import { loadPaperAccounts, loadPaperTrades } from "../../services/paperService";
 import { getProfile, profileFromMetadata } from "../../services/profileService";
 
 function InfoRow({ label, value }) {
@@ -36,6 +44,35 @@ function Wallet() {
 
     const { accountType, balance, name } = profile;
     const isLive = accountType === "live";
+    const [paperAccounts, setPaperAccounts] = useState([]);
+    const [paperTrades, setPaperTrades] = useState([]);
+
+    useEffect(() => {
+        let active = true;
+        async function loadPaper() {
+            if (!user?.id) return;
+            const [accountRes, tradeRes] = await Promise.all([
+                loadPaperAccounts(user.id),
+                loadPaperTrades(user.id, 100),
+            ]);
+            if (!active) return;
+            setPaperAccounts(accountRes.error ? [] : accountRes.data || []);
+            setPaperTrades(tradeRes.error ? [] : tradeRes.data || []);
+        }
+        loadPaper();
+        return () => {
+            active = false;
+        };
+    }, [user?.id]);
+
+    const paperEquity = paperAccounts.reduce(
+        (sum, account) => sum + (Number(account.equity) || 0),
+        0
+    );
+    const openPositions = paperTrades.filter((t) => t.status === "open").length;
+    const realizedPnl = paperTrades
+        .filter((t) => t.status === "closed")
+        .reduce((sum, trade) => sum + (Number(trade.pnl) || 0), 0);
 
     return (
         <main className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">
@@ -132,6 +169,62 @@ function Wallet() {
                                         </p>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="mt-6 rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-6 sm:p-8">
+                        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                            <div className="flex items-center gap-3">
+                                <LineChart size={20} className="text-[var(--green)]" />
+                                <h2 className="text-xl font-semibold text-[var(--text-primary)]">Paper trading</h2>
+                            </div>
+                            <Link
+                                to="/operations"
+                                className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--green)] hover:underline"
+                            >
+                                Open operations
+                                <ArrowRight size={14} />
+                            </Link>
+                        </div>
+                        <p className="mt-3 max-w-3xl text-sm leading-6 text-[var(--text-secondary)]">
+                            Paper trading uses simulated money on real market candles. It is separate from the profile balance above and never sends broker orders.
+                        </p>
+
+                        <div className="mt-6 grid gap-4 sm:grid-cols-3">
+                            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/40 p-5">
+                                <p className="text-sm text-[var(--text-muted)]">Paper equity</p>
+                                <p className="mt-2 text-2xl font-semibold text-[var(--text-primary)]">
+                                    ${paperEquity.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                                </p>
+                                <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                                    {paperAccounts.length} deployment(s)
+                                </p>
+                            </div>
+                            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/40 p-5">
+                                <p className="text-sm text-[var(--text-muted)]">Open positions</p>
+                                <p className="mt-2 text-2xl font-semibold text-[var(--text-primary)]">{openPositions}</p>
+                                <p className="mt-1 text-xs text-[var(--text-secondary)]">Simulated and monitored 24/7</p>
+                            </div>
+                            <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/40 p-5">
+                                <p className="text-sm text-[var(--text-muted)]">Realized P&amp;L</p>
+                                <p
+                                    className={`mt-2 text-2xl font-semibold ${
+                                        realizedPnl > 0
+                                            ? "text-[var(--green)]"
+                                            : realizedPnl < 0
+                                              ? "text-red-300"
+                                              : "text-[var(--text-primary)]"
+                                    }`}
+                                >
+                                    {realizedPnl > 0 ? "+" : ""}$
+                                    {Math.abs(realizedPnl).toLocaleString(undefined, {
+                                        maximumFractionDigits: 2,
+                                    })}
+                                </p>
+                                <p className="mt-1 text-xs text-[var(--text-secondary)]">
+                                    {paperTrades.filter((t) => t.status === "closed").length} closed trade(s)
+                                </p>
                             </div>
                         </div>
                     </div>

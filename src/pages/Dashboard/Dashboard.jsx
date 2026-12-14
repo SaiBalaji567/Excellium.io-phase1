@@ -15,10 +15,10 @@ import { useConversation } from "../../context/ConversationContext";
 import {
     analyzePerformance,
     discussStrategy,
-    generateCode,
     respondToStrategy,
 } from "../../services/aiService";
 import { inferBacktestConfig, runBacktest, saveBacktestRun } from "../../services/backtestService";
+import { deployPaperStrategy } from "../../services/paperService";
 import { supabase } from "../../services/supabase";
 
 const COMMANDS = ["/define", "/test", "/report", "/deploy"];
@@ -365,19 +365,76 @@ function Dashboard() {
     }
 
     async function handleDeploy(strategy) {
-        const description = activeStrategy?.name || "Strategy";
-        const platform = /mql5|mt5|meta\s*trader/i.test(description + " " + JSON.stringify(aiPlan || {})) ? "mql5" : "pine";
-        const code = await generateCode(description, platform);
-        let strategyQuery = supabase
-            .from("strategies")
-            .update({ workflow_stage: "code", updated_at: new Date().toISOString() })
-            .eq("id", strategy.id);
-        if (user?.id) strategyQuery = strategyQuery.eq("user_id", user.id);
-        await strategyQuery;
-        await persistAssistant(
-            strategy.id,
-            `Deploy preparation (${platform === "mql5" ? "MQL5" : "Pine Script"}):\n\n${code}\n\nLive deployment is not connected in this build. I can help you refine rules and retest before connecting an execution adapter.`
-        );
+        let query = supabase
+            .from("backtest_runs")
+            .select("spec,symbol,timeframe,created_at")
+            .eq("strategy_id", strategy.id);
+
+        if (user?.id) query = query.eq("user_id", user.id);
+
+        const { data: run, error: runError } = await query
+            .order("created_at", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+
+        if (runError) {
+            await persistAssistant(
+                strategy.id,
+                `Could not load the latest backtest: ${runError.message}`
+            );
+            return;
+        }
+
+        if (!run?.spec) {
+            await persistAssistant(
+                strategy.id,
+                "No completed backtest found. Run /test first — paper trading deploys the exact rules from a finished backtest."
+            );
+            return;
+        }
+
+        const symbol = run.symbol || run.spec?.symbol;
+        const timeframe = run.timeframe || run.spec?.timeframe;
+
+        try {
+            const result = await deployPaperStrategy({
+                strategyId: strategy.id,
+                spec: run.spec,
+                symbol,
+                timeframe,
+                initialCapital:
+                    Number(lastBacktest?.metrics?.initialCapital) || 10000,
+                description: strategy.name,
+            });
+
+            let updateQuery = supabase
+                .from("strategies")
+                .update({
+                    workflow_stage: "deployed",
+                    updated_at: new Date().toISOString(),
+                })
+                .eq("id", strategy.id);
+            if (user?.id) updateQuery = updateQuery.eq("user_id", user.id);
+            await updateQuery;
+
+            const account = result?.account || {};
+            const firstCheck =
+                result?.evaluation?.ok === false
+                    ? `\n\nFirst market check failed: ${result.evaluation.error}`
+                    : "";
+
+            await persistAssistant(
+                strategy.id,
+                `Paper trading deployed on ${
+                    account.symbol || symbol
+                } ${account.timeframe || timeframe}.\n\nThe engine checks real market candles every 30 seconds and logs every simulated entry and exit in Operations. No real broker orders are sent.${firstCheck}`
+            );
+        } catch (deployError) {
+            await persistAssistant(
+                strategy.id,
+                `Paper deployment failed: ${deployError.message}`
+            );
+        }
     }
 
     async function handleSend() {
