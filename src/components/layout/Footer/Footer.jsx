@@ -4,7 +4,6 @@ import { useAuth } from "../../../context/AuthContext";
 
 function Footer() {
     const { user } = useAuth();
-    const appLink = (path) => (user ? path : "/login");
 
     return (
         <footer className="mt-auto border-t border-[var(--border)] bg-[var(--bg-primary)]">
@@ -16,45 +15,85 @@ function Footer() {
                                 EXCELLIUM
                             </h2>
                             <p className="mt-5 max-w-sm leading-7 text-[var(--text-secondary)]">
-                                Build and test trading strategies with AI.
+                                {user
+                                    ? "Build, test, and manage your trading strategies."
+                                    : "Build and test trading strategies with AI."}
                             </p>
                         </div>
 
-                        <div>
-                            <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
-                                Navigation
-                            </h3>
-                            <nav className="flex flex-col gap-3">
-                                <Link to="/" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Home</Link>
-                                <Link to={appLink("/home")} className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Dashboard</Link>
-                                <Link to={appLink("/dashboard")} className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">AI Core</Link>
-                                <Link to={appLink("/operations")} className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Operations</Link>
-                            </nav>
-                        </div>
+                        {user ? (
+                            <>
+                                <div>
+                                    <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
+                                        Platform
+                                    </h3>
+                                    <nav className="flex flex-col gap-3">
+                                        <Link to="/home" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Home</Link>
+                                        <Link to="/dashboard" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">AI Core</Link>
+                                        <Link to="/operations" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Operations</Link>
+                                        <Link to="/wallet" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Wallet</Link>
+                                        <Link to="/profile" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Profile</Link>
+                                    </nav>
+                                </div>
 
-                        <div>
-                            <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
-                                Product
-                            </h3>
-                            <nav className="flex flex-col gap-3">
-                                <a href="/#features" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Features</a>
-                                <a href="/#faq" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">FAQ</a>
-                                <Link to={appLink("/dashboard")} className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">AI Core</Link>
-                                <Link to={appLink("/wallet")} className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Wallet</Link>
-                            </nav>
-                        </div>
+                                <div>
+                                    <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
+                                        Resources
+                                    </h3>
+                                    <nav className="flex flex-col gap-3">
+                                        <a href="mailto:support@excellium.io" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Support</a>
+                                        <a href="mailto:support@excellium.io?subject=Excellium%20Documentation%20Request" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Documentation</a>
+                                        <Link to="/privacy" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Privacy Policy</Link>
+                                        <Link to="/terms" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Terms of Service</Link>
+                                    </nav>
+                                </div>
 
-                        <div>
-                            <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
-                                Docs & Support
-                            </h3>
-                            <nav className="flex flex-col gap-3">
-                                <a href="mailto:support@excellium.io" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Support</a>
-                                <a href="mailto:support@excellium.io?subject=Excellium%20Documentation%20Request" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Documentation</a>
-                                <Link to="/privacy" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Privacy Policy</Link>
-                                <Link to="/terms" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Terms of Service</Link>
-                            </nav>
-                        </div>
+                                <div>
+                                    <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
+                                        Account
+                                    </h3>
+                                    <nav className="flex flex-col gap-3">
+                                        <Link to="/profile" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Profile</Link>
+                                        <Link to="/wallet" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Wallet</Link>
+                                        <a href="mailto:support@excellium.io?subject=Excellium%20Support" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Contact</a>
+                                    </nav>
+                                </div>
+                            </>
+                        ) : (
+                            <>
+                                <div>
+                                    <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
+                                        Product
+                                    </h3>
+                                    <nav className="flex flex-col gap-3">
+                                        <Link to="/" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Home</Link>
+                                        <a href="/#features" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Features</a>
+                                        <a href="/#faq" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">FAQ</a>
+                                    </nav>
+                                </div>
+
+                                <div>
+                                    <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
+                                        Account
+                                    </h3>
+                                    <nav className="flex flex-col gap-3">
+                                        <Link to="/login" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Log in</Link>
+                                        <Link to="/signup" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Sign up</Link>
+                                    </nav>
+                                </div>
+
+                                <div>
+                                    <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.18em] text-[var(--text-primary)]">
+                                        Legal & Support
+                                    </h3>
+                                    <nav className="flex flex-col gap-3">
+                                        <a href="mailto:support@excellium.io" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Support</a>
+                                        <Link to="/privacy" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Privacy Policy</Link>
+                                        <Link to="/terms" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Terms of Service</Link>
+                                    </nav>
+                                </div>
+                            </>
+                        )}
                     </div>
 
                     <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[var(--border)] pt-6 sm:flex-row sm:items-center">
