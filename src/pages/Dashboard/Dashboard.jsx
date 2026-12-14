@@ -89,7 +89,7 @@ function Dashboard() {
         endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
     }, [messages, busy]);
 
-    async function loadStrategies(selectId = null) {
+    async function loadStrategies(selectId = null, autoSelectRecent = false) {
         if (!user?.id) {
             setStrategies([]);
             setStrategiesLoading(false);
@@ -111,8 +111,10 @@ function Dashboard() {
         }
         const list = data || [];
         setStrategies(list);
-        if (selectId) {
-            const found = list.find((s) => s.id === selectId) || null;
+
+        const targetId = selectId || (autoSelectRecent && !activeStrategy?.id ? list[0]?.id : null);
+        if (targetId) {
+            const found = list.find((s) => s.id === targetId) || null;
             if (found) {
                 setActiveStrategy(found);
                 await loadConversation(found.id);
@@ -122,36 +124,9 @@ function Dashboard() {
     }
 
     useEffect(() => {
-        let cancelled = false;
-        async function run() {
-            if (!user?.id) {
-                if (!cancelled) {
-                    setStrategies([]);
-                    setStrategiesLoading(false);
-                }
-                return;
-            }
-            setStrategiesLoading(true);
-            const { data, error: loadError } = await supabase
-                .from("strategies")
-                .select("id,name,workflow_stage,created_at,updated_at")
-                .eq("user_id", user.id)
-                .order("updated_at", { ascending: false })
-                .limit(50);
-            if (cancelled) return;
-            setStrategiesLoading(false);
-            if (loadError) {
-                console.error("Failed to load strategies:", loadError);
-                setError(loadError.message);
-                setStrategies([]);
-                return;
-            }
-            setStrategies(data || []);
-        }
-        void run();
-        return () => {
-            cancelled = true;
-        };
+        const t = setTimeout(() => loadStrategies(null, true), 0);
+        return () => clearTimeout(t);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user?.id]);
 
     const filteredStrategies = useMemo(() => {
@@ -437,6 +412,34 @@ function Dashboard() {
         }
     }
 
+    function looksLikeStrategy(text) {
+        const value = (text || "").trim().toLowerCase();
+        if (value.length < 18) return false;
+        const hits = [
+            "buy", "sell", "long", "short", "entry", "exit", "stop", "take profit",
+            "tp", "sl", "rsi", "ema", "sma", "macd", "breakout", "cross", "price",
+            "gold", "xau", "btc", "eur", "us30", "nas", "risk", "timeframe",
+            "15m", "1h", "4h", "1d", "5m", "scalp", "swing", "when", "if",
+        ];
+        let score = 0;
+        for (const hit of hits) {
+            if (value.includes(hit)) score += 1;
+        }
+        return score >= 2;
+    }
+
+    function isSmallTalk(text) {
+        const value = (text || "").trim().toLowerCase();
+        if (!value) return false;
+        const greetings = [
+            "hi", "hii", "hey", "hello", "yo", "sup", "hola",
+            "good morning", "good afternoon", "good evening",
+            "thanks", "thank you", "ok", "okay", "cool", "nice",
+            "great", "how are you", "what's up", "whats up",
+        ];
+        return greetings.some((g) => value === g || value.startsWith(`${g} `) || value.startsWith(`${g}!`) || value.startsWith(`${g}.`));
+    }
+
     async function handleSend() {
         const raw = input;
         const trimmed = raw.trim();
@@ -451,8 +454,12 @@ function Dashboard() {
             await addMessage({ role: "user", type: "user", text: trimmed }, strategy.id);
             setInput("");
 
-            if (command === "/define" || (!command && !lastBacktest && Object.keys(aiPlan || {}).length === 0 && messages.length === 0)) {
-                await handleDefine(command ? args : trimmed, strategy);
+            const noContext = !lastBacktest && Object.keys(aiPlan || {}).length === 0 && messages.length === 0;
+            const defineText = command === "/define" ? args : trimmed;
+            const treatAsDefine = command === "/define" || (noContext && !command && looksLikeStrategy(trimmed) && !isSmallTalk(trimmed));
+
+            if (treatAsDefine) {
+                await handleDefine(defineText, strategy);
             } else if (command === "/test") {
                 await handleDefine(args || activeStrategy?.name || "Strategy", strategy).catch(() => {});
                 await handleTest(strategy);
@@ -461,26 +468,32 @@ function Dashboard() {
             } else if (command === "/deploy") {
                 await handleDeploy(strategy);
             } else {
-                // Normal conversational follow-up.
+                // Normal conversational follow-up / small talk.
                 const history = (messages || []).slice(-20).map((m) => ({
                     role: m.role || (m.type === "user" ? "user" : "assistant"),
                     text: m.text || "",
                 }));
                 history.push({ role: "user", text: trimmed });
+                const stage = lastBacktest ? "report" : (Object.keys(aiPlan || {}).length > 0 ? "clarify" : "interpret");
                 const result = await respondToStrategy({
-                    description: args || activeStrategy?.name || trimmed,
+                    description: activeStrategy?.name || "",
                     message: trimmed,
-                    stage: lastBacktest ? "report" : "clarify",
+                    stage,
                     history,
                     currentPlan: aiPlan || {},
                     backtestResult: lastBacktest,
                 });
-                setAiPlan(result.executablePlan || aiPlan || {});
+                if (result.executablePlan && Object.keys(result.executablePlan).length > 0) {
+                    setAiPlan(result.executablePlan);
+                }
                 const text = (result.blocks || [])
                     .map((b) => (b.type === "list" ? (b.items || []).map((i) => `- ${i}`).join("\n") : b.text || ""))
                     .filter(Boolean)
                     .join("\n\n");
-                await persistAssistant(strategy.id, text || "Got it. Tell me what to change, or use /test.");
+                const fallback = isSmallTalk(trimmed)
+                    ? "Hey! I'm here. Tell me what you want to trade or build — for example, \"Buy gold when RSI is oversold on 1H with 1% risk\". Or use /define, /test, /report, /deploy."
+                    : "Got it. Tell me more about the strategy you want to build, or use /test when the rules are clear.";
+                await persistAssistant(strategy.id, text || fallback);
             }
 
             await loadStrategies(strategy.id);
