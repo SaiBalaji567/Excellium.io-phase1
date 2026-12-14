@@ -568,13 +568,28 @@ function Operations() {
                                 <p className="text-sm text-[var(--text-secondary)]">
                                     Loading strategies...
                                 </p>
-                            ) : strategies.length === 0 ? (
-                                <EmptyState
-                                    title="No strategies yet"
-                                    description="Create and backtest a strategy in AI Core. It will appear here ready for paper deployment."
-                                />
-                            ) : (
-                                strategies.map((strategy) => {
+                            ) : (() => {
+                                const deployable = strategies.filter((s) => {
+                                    const account = accountByStrategy[s.id];
+                                    const run = latestRuns[s.id];
+                                    const stage = (s.workflow_stage || "").toLowerCase();
+                                    return Boolean(
+                                        account ||
+                                        run ||
+                                        ["report", "code", "deployed"].includes(stage)
+                                    );
+                                });
+
+                                if (deployable.length === 0) {
+                                    return (
+                                        <EmptyState
+                                            title="No deployed or ready strategies"
+                                            description="Finish a backtest in AI Core. Tested and deployed strategies appear here."
+                                        />
+                                    );
+                                }
+
+                                return deployable.map((strategy) => {
                                     const run = latestRuns[strategy.id];
                                     const account =
                                         accountByStrategy[strategy.id];
@@ -800,8 +815,8 @@ function Operations() {
                                             </div>
                                         </div>
                                     );
-                                })
-                            )}
+                                });
+                            })()}
                         </div>
                     </div>
 
