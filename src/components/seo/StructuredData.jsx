@@ -20,7 +20,7 @@ export function FaqSchema() {
                         name: "What is Excellium?",
                         acceptedAnswer: {
                             "@type": "Answer",
-                            text: "Excellium is a trading workspace that turns plain-English strategy ideas into structured rules, then lets you review, backtest, and generate code for supported platforms.",
+                            text: "Excellium is an AI-powered trading workspace that helps turn plain-English strategy ideas into structured trading logic, review them, backtest them, and generate code for supported platforms.",
                         },
                     },
                     {

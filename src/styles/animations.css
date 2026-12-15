@@ -1,21 +1,21 @@
 .fade-up {
-  animation: fadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeUp .8s ease forwards;
 }
 
 .fade-in {
-  animation: fadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeIn .8s ease forwards;
 }
 
 .fade-left {
-  animation: fadeLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeLeft .8s ease forwards;
 }
 
 .fade-right {
-  animation: fadeRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeRight .8s ease forwards;
 }
 
 .page-transition {
-  animation: pageEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: pageEnter .28s ease-out both;
   will-change: opacity, transform;
 }
 
@@ -33,8 +33,9 @@
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -45,6 +46,7 @@
   from {
     opacity: 0;
   }
+
   to {
     opacity: 1;
   }
@@ -53,8 +55,9 @@
 @keyframes fadeLeft {
   from {
     opacity: 0;
-    transform: translateX(8px);
+    transform: translateX(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -64,8 +67,9 @@
 @keyframes fadeRight {
   from {
     opacity: 0;
-    transform: translateX(8px);
+    transform: translateX(20px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);

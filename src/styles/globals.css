@@ -59,11 +59,19 @@ a {
   overflow-wrap: break-word;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+@keyframes hero-glow-drift {
+  0% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) translate3d(6%, 4%, 0) scale(1.04);
+  }
+  100% {
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) scale(1);
+  }
 }
 
-:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
+.hero-glow-ambient {
+  animation: hero-glow-drift 10s ease-in-out infinite;
+  will-change: transform;
 }

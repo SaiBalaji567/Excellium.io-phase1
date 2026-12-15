@@ -1,62 +1,67 @@
 export const features = [
     {
         id: 1,
-        title: "Strategy Builder",
+        title: "AI Strategy Builder",
         description:
-            "Describe a setup in plain words, then review its rules, filters, and risk limits before testing.",
+            "Describe your idea in plain words and get a trading strategy you can test and improve.",
         status: "Live",
-        link: "Open AI Core",
-        route: "/dashboard",
-        icon: "Builder",
+        link: "Open Builder →",
+        route: "/strategy",
+        icon: "⌁",
     },
+
     {
         id: 2,
-        title: "Backtesting",
-        description:
-            "Run your saved rules on historical candles and inspect the result before anything is deployed.",
-        status: "Live",
-        link: "Run a test",
-        route: "/dashboard",
-        icon: "Backtest",
-    },
-    {
-        id: 3,
-        title: "Paper Trading",
-        description:
-            "Deploy final rules to simulated money with real market candles, then watch every entry and exit.",
-        status: "Live",
-        link: "View operations",
-        route: "/operations",
-        icon: "Operations",
-    },
-    {
-        id: 4,
         title: "Strategy Library",
         description:
-            "Keep your saved strategies in one place and continue where you left off.",
-        status: "Planned",
-        link: "Planned",
+            "Save your strategies and reuse them anytime.",
+        status: "Coming Soon",
+        link: "Coming Soon",
         route: "/library",
-        icon: "Library",
+        icon: "☰",
     },
+
     {
-        id: 5,
-        title: "Setup Validator",
+        id: 3,
+        title: "AI Setup Validator",
         description:
-            "Review a chart setup against a clear checklist before you commit to a test.",
-        status: "Planned",
-        link: "Planned",
+            "Upload a chart and get simple feedback on your trade setup.",
+        status: "Coming Soon",
+        link: "Coming Soon",
         route: "/validator",
-        icon: "Validator",
+        icon: "◎",
     },
+
     {
-        id: 6,
+        id: 4,
         title: "Code Converter",
         description:
-            "Move strategy logic between supported platforms without rewriting the same rules twice.",
-        status: "Planned",
-        link: "Planned",
+            "Convert strategy code between supported platforms.",
+        status: "Coming Soon",
+        link: "Coming Soon",
         route: "/converter",
-        icon: "Converter",
+        icon: "⇄",
+    },
+
+    {
+        id: 5,
+        title: "Indicator Generator",
+        description:
+            "Create custom indicators with AI.",
+        status: "Coming Soon",
+        link: "Coming Soon",
+        route: "/indicators",
+        icon: "◫",
+    },
+
+    {
+        id: 6,
+        title: "Trade Automation",
+        description:
+            "Run and monitor your strategies automatically when live execution is connected.",
+        status: "Coming Soon",
+        link: "Coming Soon",
+        route: "/automation",
+        icon: "⚙",
     },
 ];

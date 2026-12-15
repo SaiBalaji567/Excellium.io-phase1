@@ -8,7 +8,6 @@ import { FaqSchema } from "../../components/seo/StructuredData";
 function Landing() {
   return (
     <>
-      {/* Design adaptation of unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. */}
       <FaqSchema />
       <Navbar />
       <Hero />

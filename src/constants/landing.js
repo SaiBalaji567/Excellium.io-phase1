@@ -1,8 +1,12 @@
 export const heroContent = {
-    eyebrow: "Strategy workspace",
-    title: "From trading idea to tested rules",
+    eyebrow: "PHASE 1 • EARLY ACCESS",
+
+    title: "AI Trading.",
+
     description:
-        "Describe your strategy in plain words. Excellium turns it into rule-by-rule logic, a backtest you can inspect, and paper trading you can monitor.",
-    primaryButton: "Start building",
-    secondaryButton: "See the workflow",
+        "Tell Excellium your trading idea in simple words. It helps you build a strategy, test it on past market data, and get ready-to-use code.",
+
+    primaryButton: "Start Building",
+
+    secondaryButton: "Explore Features",
 };

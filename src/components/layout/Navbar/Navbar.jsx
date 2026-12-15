@@ -12,25 +12,25 @@ function Navbar() {
     const close = () => setOpen(false);
 
     return (
-        <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--bg-primary)]">
+        <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--surface-glass)] backdrop-blur-xl">
             <Container>
-                <div className="flex h-16 items-center justify-between gap-4">
+                <div className="flex h-20 items-center justify-between gap-4">
                     <Link
                         to="/"
-                        className="min-w-0 font-mono text-lg font-medium tracking-[0.12em] text-[var(--text-primary)] transition-colors hover:text-[var(--green)]"
+                        className="min-w-0 font-mono text-xl font-bold tracking-[0.16em] text-[var(--text-primary)] transition-colors duration-300 hover:text-[var(--green)] sm:text-2xl sm:tracking-[0.2em]"
                         onClick={close}
                     >
                         EXCELLIUM
                     </Link>
 
                     <div className="hidden items-center gap-6 md:flex">
-                        <a href="#features" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">Features</a>
-                        <a href="#faq" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">FAQ</a>
+                        <a href="#features" className="text-sm text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]">Features</a>
+                        <a href="#faq" className="text-sm text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]">FAQ</a>
                         {!user ? (
                             <>
-                                <Link to="/login" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)]">Sign in</Link>
+                                <Link to="/login" className="text-sm text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]">Sign in</Link>
                                 <Link to="/signup">
-                                    <Button>Get started</Button>
+                                    <Button>Get Started</Button>
                                 </Link>
                             </>
                         ) : null}
@@ -42,9 +42,9 @@ function Navbar() {
                         aria-expanded={open}
                         aria-controls="mobile-nav"
                         onClick={() => setOpen((v) => !v)}
-                        className="inline-flex rounded-lg border border-[var(--border)] p-2 transition-colors hover:border-[var(--text-muted)] md:hidden"
+                        className="inline-flex rounded-xl border border-[var(--border)] bg-transparent p-3 transition-all duration-300 hover:border-[var(--green)] hover:bg-[var(--bg-card)] md:hidden"
                     >
-                        {open ? <X size={18} className="text-[var(--text-primary)]" /> : <Menu size={18} className="text-[var(--text-primary)]" />}
+                        {open ? <X size={22} className="text-[var(--text-primary)]" /> : <Menu size={22} className="text-[var(--text-primary)]" />}
                     </button>
                 </div>
 
@@ -53,14 +53,14 @@ function Navbar() {
                         id="mobile-nav"
                         className="border-t border-[var(--border)] py-4 md:hidden"
                     >
-                        <div className="flex flex-col gap-2">
-                            <a href="#features" onClick={close} className="rounded-lg px-2 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Features</a>
-                            <a href="#faq" onClick={close} className="rounded-lg px-2 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]">FAQ</a>
+                        <div className="flex flex-col gap-3">
+                            <a href="#features" onClick={close} className="rounded-lg px-2 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]">Features</a>
+                            <a href="#faq" onClick={close} className="rounded-lg px-2 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]">FAQ</a>
                             {!user ? (
                                 <>
-                                    <Link to="/login" onClick={close} className="rounded-lg px-2 py-2 text-sm text-[var(--text-secondary)] hover:text-[var(--text-primary)]">Sign in</Link>
+                                    <Link to="/login" onClick={close} className="rounded-lg px-2 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)]">Sign in</Link>
                                     <Link to="/signup" onClick={close} className="pt-2">
-                                        <Button className="w-full">Get started</Button>
+                                        <Button className="w-full">Get Started</Button>
                                     </Link>
                                 </>
                             ) : null}
