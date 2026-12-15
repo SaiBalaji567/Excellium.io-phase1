@@ -3,10 +3,12 @@ import Hero from "../../components/landing/Hero/Hero";
 import Features from "../../components/landing/Features/Features";
 import FAQ from "../../components/landing/FAQ/FAQ";
 import Footer from "../../components/layout/Footer/Footer";
+import { FaqSchema } from "../../components/seo/StructuredData";
 
 function Landing() {
   return (
     <>
+      <FaqSchema />
       <Navbar />
       <Hero />
       <Features />

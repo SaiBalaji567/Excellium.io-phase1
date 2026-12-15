@@ -1,15 +1,20 @@
-import { Link } from "react-router-dom";
 import Container from "../../components/common/Container/Container";
+import Breadcrumbs from "../../components/seo/Breadcrumbs";
+import { BreadcrumbSchema } from "../../components/seo/StructuredData";
+
+const breadcrumbs = [
+    { label: "Home", to: "/" },
+    { label: "Terms of Service" },
+];
 
 function Terms() {
     return (
         <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
             <Container>
                 <div className="mx-auto max-w-3xl py-16 sm:py-20">
-                    <Link to="/" className="text-sm font-medium text-[var(--green)] hover:underline">
-                        ← Back to Excellium
-                    </Link>
-                    <h1 className="mt-6 text-3xl font-bold sm:text-4xl">Terms of Service</h1>
+                    <BreadcrumbSchema items={breadcrumbs} />
+                    <Breadcrumbs items={breadcrumbs} />
+                    <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Terms of Service</h1>
                     <p className="mt-4 leading-7 text-[var(--text-secondary)]">
                         By using Excellium, you agree to these terms.
                     </p>
