@@ -10,14 +10,14 @@ function Button({
     ...props
 }) {
     const base =
-        "inline-flex items-center justify-center rounded-2xl font-mono font-semibold transition-all duration-300 ease-out focus:outline-none focus:ring-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
+        "inline-flex items-center justify-center rounded-xl font-mono font-medium transition-colors duration-150 focus:outline-none focus:ring-2 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
 
     const variants = {
         primary:
-            "bg-[var(--green)] text-black shadow-[var(--shadow-button)] hover:-translate-y-1 hover:bg-[var(--green-light)] hover:shadow-[var(--shadow-button-hover)] focus:ring-[var(--green)]/40",
+            "bg-[var(--green)] text-black hover:bg-[var(--green-light)] focus:ring-[var(--green)]/40",
 
         secondary:
-            "border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:border-[var(--green)] hover:bg-[var(--bg-card)] focus:ring-[var(--green)]/30",
+            "border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:border-[var(--text-muted)] hover:bg-[var(--bg-card)] focus:ring-[var(--green)]/30",
 
         ghost:
             "bg-transparent text-[var(--green)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)] focus:ring-[var(--green)]/30",
@@ -25,8 +25,8 @@ function Button({
 
     const sizes = {
         sm: "px-4 py-2 text-sm",
-        md: "px-7 py-3 text-sm",
-        lg: "px-9 py-4 text-base",
+        md: "px-5 py-3 text-sm",
+        lg: "px-6 py-3 text-sm",
     };
 
     return (
