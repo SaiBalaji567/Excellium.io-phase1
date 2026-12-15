@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import AuthCard from "../../components/auth/AuthCard";
@@ -10,7 +10,13 @@ import { useAuth } from "../../context/AuthContext";
 
 function Login() {
     const navigate = useNavigate();
-    const { signIn, signInWithGoogle } = useAuth();
+    const { user, loading: authLoading, signIn, signInWithGoogle } = useAuth();
+
+    useEffect(() => {
+        if (!authLoading && user) {
+            navigate("/home", { replace: true });
+        }
+    }, [authLoading, user, navigate]);
 
     const [formData, setFormData] = useState({
         email: "",

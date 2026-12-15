@@ -20,6 +20,13 @@ export function AuthProvider({ children }) {
         let mounted = true;
 
         async function initializeAuth() {
+            const hasAuthCallback =
+                typeof window !== "undefined" &&
+                (new URLSearchParams(window.location.search).has("code") ||
+                    new URLSearchParams(window.location.search).has("error") ||
+                    window.location.hash.includes("access_token") ||
+                    window.location.hash.includes("refresh_token"));
+
             try {
                 const {
                     data: { session },
@@ -45,7 +52,9 @@ export function AuthProvider({ children }) {
                 setSession(null);
                 setUser(null);
             } finally {
-                if (mounted) {
+                // OAuth/PKCE callbacks resolve via onAuthStateChange; don't
+                // drop loading early or ProtectedRoute will bounce to /login.
+                if (mounted && !hasAuthCallback) {
                     setLoading(false);
                 }
             }
@@ -65,8 +74,14 @@ export function AuthProvider({ children }) {
             }
         );
 
+        // Safety net: never hang on a broken callback.
+        const timeout = setTimeout(() => {
+            if (mounted) setLoading(false);
+        }, 5000);
+
         return () => {
             mounted = false;
+            clearTimeout(timeout);
             subscription.unsubscribe();
         };
     }, []);
