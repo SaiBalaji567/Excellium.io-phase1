@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import AuthCard from "../../components/auth/AuthCard";
@@ -10,14 +10,8 @@ import { useAuth } from "../../context/AuthContext";
 import { validatePassword } from "../../utils/password";
 
 function SignUp() {
-    const { user, loading: authLoading, signUp, signInWithGoogle } = useAuth();
+    const { user, loading: authLoading, signUp, signInWithGoogle, signOut } = useAuth();
     const navigate = useNavigate();
-
-    useEffect(() => {
-        if (!authLoading && user) {
-            navigate("/home", { replace: true });
-        }
-    }, [authLoading, user, navigate]);
 
     const [formData, setFormData] = useState({
         email: "",
@@ -91,6 +85,34 @@ function SignUp() {
             setGoogleLoading(false);
             setError(error.message);
         }
+    }
+
+    if (!authLoading && user) {
+        return (
+            <AuthCard
+                title="You're signed in"
+                subtitle={`Signed in as ${user.email || "your account"}.`}
+            >
+                <div className="space-y-4">
+                    <Button
+                        size="lg"
+                        className="w-full"
+                        onClick={() => navigate("/home", { replace: true })}
+                    >
+                        Continue to Home
+                    </Button>
+                    <button
+                        type="button"
+                        onClick={async () => {
+                            await signOut();
+                        }}
+                        className="w-full rounded-2xl border border-[var(--border)] px-6 py-3 font-semibold text-[var(--text-primary)] transition hover:border-[var(--green)]"
+                    >
+                        Sign out
+                    </button>
+                </div>
+            </AuthCard>
+        );
     }
 
     return (
