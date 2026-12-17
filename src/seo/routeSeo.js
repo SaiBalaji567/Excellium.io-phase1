@@ -4,7 +4,7 @@ export const routeSeo = {
     "/": {
         title: "Excellium — AI Trading Strategy Workspace",
         description:
-            "Describe a trading strategy in plain English, review the structured logic, backtest it with historical market data, and deploy paper trading in one workspace.",
+            "AI trading strategy generator: describe rules in plain English, backtest on historical candles, generate Pine Script or MQL5 code, and monitor paper trading.",
         canonical: "/",
     },
     "/login": {

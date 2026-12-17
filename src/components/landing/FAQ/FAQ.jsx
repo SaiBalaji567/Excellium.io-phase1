@@ -3,39 +3,7 @@ import { ChevronDown } from "lucide-react";
 
 import Container from "../../common/Container/Container";
 import Section from "../../common/Section/Section";
-
-const faqs = [
-    {
-        question: "What is Excellium?",
-        answer:
-            "Excellium is an AI-powered trading workspace that helps you turn plain-English strategy ideas into structured trading logic, review them, backtest them, and generate code for supported platforms.",
-    },
-    {
-        question: "Do I need coding experience to use Excellium?",
-        answer:
-            "No. You can describe your strategy in plain English. Excellium helps interpret the idea, clarify missing details, and generate strategy code. You should still review the output before using it.",
-    },
-    {
-        question: "Which platforms are supported?",
-        answer:
-            "Excellium currently focuses on Pine Script v6 and MQL5 strategy generation workflows. Platform support may expand as the product evolves.",
-    },
-    {
-        question: "Is the backtest result real trading performance?",
-        answer:
-            "No. Backtests are historical simulations based on available market data and the strategy model used. Past or simulated performance does not guarantee future results.",
-    },
-    {
-        question: "Can Excellium execute trades automatically?",
-        answer:
-            "Trade automation is part of the Excellium roadmap. The current product focuses on strategy generation, review, and backtesting workflows before live execution features are connected.",
-    },
-    {
-        question: "Is my strategy data saved?",
-        answer:
-            "When you are signed in, your strategy workspace data can be saved to your account so you can continue where you left off.",
-    },
-];
+import { faqs } from "../../../constants/faqs";
 
 function FAQ() {
     const [openIndex, setOpenIndex] = useState(0);
