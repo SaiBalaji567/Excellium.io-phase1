@@ -1,4 +1,4 @@
-import { aiApi } from "./api";
+import { aiApi, dedupePromise, getErrorMessage } from "./api";
 import { supabase } from "./supabase";
 
 async function authHeaders() {
@@ -21,22 +21,22 @@ async function post(path, body) {
         });
         return data;
     } catch (error) {
-        const detail = error?.response?.data?.detail;
-        throw new Error(
-            detail || error?.message || "Paper trading request failed.",
-            { cause: error }
-        );
+        throw new Error(getErrorMessage(error) || "Paper trading request failed.", {
+            cause: error,
+        });
     }
 }
 
 export async function getPaperEngineHealth() {
-    try {
-        const { data } = await aiApi.get("/paper/health", { timeout: 12000 });
-        return data;
-    } catch (error) {
-        console.error("Paper engine health check failed:", error);
-        return null;
-    }
+    return dedupePromise("paper-engine-health", async () => {
+        try {
+            const { data } = await aiApi.get("/paper/health", { timeout: 12000 });
+            return data;
+        } catch (error) {
+            console.error("Paper engine health check failed:", error);
+            return null;
+        }
+    });
 }
 
 export function deployPaperStrategy({

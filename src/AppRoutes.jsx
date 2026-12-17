@@ -1,15 +1,9 @@
 import { Routes, Route, useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 import Landing from "./pages/Landing/Landing";
 import Login from "./pages/Login/Login";
 import SignUp from "./pages/SignUp/SignUp";
-import Home from "./pages/Home/Home";
-import Dashboard from "./pages/Dashboard/Dashboard";
-import Strategy from "./pages/Strategy/Strategy";
-import Profile from "./pages/Profile/Profile";
-import Wallet from "./pages/Wallet/Wallet";
-import Operations from "./pages/Operations/Operations";
 import Privacy from "./pages/Legal/Privacy";
 import Terms from "./pages/Legal/Terms";
 import NotFound from "./pages/NotFound/NotFound";
@@ -17,6 +11,23 @@ import NetworkError from "./pages/NetworkError/NetworkError";
 
 import ProtectedRoute from "./routes/ProtectedRoute";
 import Seo from "./components/seo/Seo";
+
+// Protected pages load after the public shell so a first-time visitor does
+// not download the full workspace bundle before signing in.
+const Home = lazy(() => import("./pages/Home/Home"));
+const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
+const Strategy = lazy(() => import("./pages/Strategy/Strategy"));
+const Profile = lazy(() => import("./pages/Profile/Profile"));
+const Wallet = lazy(() => import("./pages/Wallet/Wallet"));
+const Operations = lazy(() => import("./pages/Operations/Operations"));
+
+function PageLoader() {
+    return (
+        <div className="flex min-h-[50vh] items-center justify-center text-sm text-[var(--text-muted)]">
+            Loading…
+        </div>
+    );
+}
 
 export function AnimatedRoutes() {
     const location = useLocation();
@@ -28,76 +39,74 @@ export function AnimatedRoutes() {
     return (
         <div key={location.pathname} className="page-transition">
             <Seo />
-            <Routes location={location}>
+            <Suspense fallback={<PageLoader />}>
+                <Routes location={location}>
+                    {/* Public Routes */}
+                    <Route path="/" element={<Landing />} />
+                    <Route path="/login" element={<Login />} />
+                    <Route path="/signup" element={<SignUp />} />
 
-                {/* Public Routes */}
+                    {/* Protected Routes */}
+                    <Route
+                        path="/home"
+                        element={
+                            <ProtectedRoute>
+                                <Home />
+                            </ProtectedRoute>
+                        }
+                    />
 
-                <Route path="/" element={<Landing />} />
-                <Route path="/login" element={<Login />} />
-                <Route path="/signup" element={<SignUp />} />
+                    <Route
+                        path="/dashboard"
+                        element={
+                            <ProtectedRoute>
+                                <Dashboard />
+                            </ProtectedRoute>
+                        }
+                    />
 
-                {/* Protected Routes */}
+                    <Route
+                        path="/strategy"
+                        element={
+                            <ProtectedRoute>
+                                <Strategy />
+                            </ProtectedRoute>
+                        }
+                    />
 
-                <Route
-                    path="/home"
-                    element={
-                        <ProtectedRoute>
-                            <Home />
-                        </ProtectedRoute>
-                    }
-                />
+                    <Route
+                        path="/profile"
+                        element={
+                            <ProtectedRoute>
+                                <Profile />
+                            </ProtectedRoute>
+                        }
+                    />
 
-                <Route
-                    path="/dashboard"
-                    element={
-                        <ProtectedRoute>
-                            <Dashboard />
-                        </ProtectedRoute>
-                    }
-                />
+                    <Route
+                        path="/wallet"
+                        element={
+                            <ProtectedRoute>
+                                <Wallet />
+                            </ProtectedRoute>
+                        }
+                    />
 
-                <Route
-                    path="/strategy"
-                    element={
-                        <ProtectedRoute>
-                            <Strategy />
-                        </ProtectedRoute>
-                    }
-                />
+                    <Route
+                        path="/operations"
+                        element={
+                            <ProtectedRoute>
+                                <Operations />
+                            </ProtectedRoute>
+                        }
+                    />
 
-                <Route
-                    path="/profile"
-                    element={
-                        <ProtectedRoute>
-                            <Profile />
-                        </ProtectedRoute>
-                    }
-                />
-
-                <Route
-                    path="/wallet"
-                    element={
-                        <ProtectedRoute>
-                            <Wallet />
-                        </ProtectedRoute>
-                    }
-                />
-
-                <Route
-                    path="/operations"
-                    element={
-                        <ProtectedRoute>
-                            <Operations />
-                        </ProtectedRoute>
-                    }
-                />
-
-                <Route path="/privacy" element={<Privacy />} />
-                <Route path="/terms" element={<Terms />} />
-                <Route path="/network-error" element={<NetworkError />} />
-                <Route path="*" element={<NotFound />} />
-
-            </Routes>
+                    <Route path="/privacy" element={<Privacy />} />
+                    <Route path="/terms" element={<Terms />} />
+                    <Route path="/network-error" element={<NetworkError />} />
+                    <Route path="*" element={<NotFound />} />
+                </Routes>
+            </Suspense>
         </div>
     );
 }
