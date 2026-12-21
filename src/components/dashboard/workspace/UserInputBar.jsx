@@ -138,7 +138,7 @@ function UserInputBar({
                     onChange={(e) => setInput(e.target.value)}
                     placeholder={
                         loading
-                            ? "Excellium is analyzing..."
+                            ? "Niveshak is analyzing..."
                             : workflowStage === "interpret"
                                 ? "Review or suggest corrections..."
                                 : workflowStage === "clarify"

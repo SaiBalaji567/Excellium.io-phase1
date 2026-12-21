@@ -118,7 +118,7 @@ function SignUp() {
     return (
         <AuthCard
             title="Create your account"
-            subtitle="Start building strategies with AI."
+            subtitle="Start building strategies with Niveshak."
         >
             <form onSubmit={handleSubmit} className="space-y-6">
 

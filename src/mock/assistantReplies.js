@@ -19,7 +19,7 @@ Proceeding to the clarification stage...`,
         title: "Strategy Clarification",
         questionNumber: "Question 1 of 2",
         question:
-            "How should Excellium handle a new valid setup if a position is already open?",
+            "How should Niveshak handle a new valid setup if a position is already open?",
         helper:
             "Please specify the desired behavior.",
     },

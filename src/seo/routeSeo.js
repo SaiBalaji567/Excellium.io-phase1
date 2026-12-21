@@ -2,44 +2,44 @@ const SITE_URL = "https://excellium-io-phase1.vercel.app";
 
 export const routeSeo = {
     "/": {
-        title: "Excellium — AI Trading Strategy Workspace",
+        title: "Niveshak.ai — AI Trading Companion & Strategy Builder",
         description:
-            "AI trading strategy generator: describe rules in plain English, backtest on historical candles, generate Pine Script or MQL5 code, and monitor paper trading.",
+            "Tell Niveshak your trading idea in plain English. Backtest it on historical candles, generate Pine Script or MQL5 code, and monitor paper trading.",
         canonical: "/",
     },
     "/login": {
-        title: "Sign In — Excellium",
-        description: "Sign in to your Excellium trading strategy workspace.",
+        title: "Sign In — Niveshak.ai",
+        description: "Sign in to continue building strategies with Niveshak.",
         canonical: "/login",
     },
     "/signup": {
-        title: "Create Account — Excellium",
+        title: "Create Account — Niveshak.ai",
         description:
-            "Create an Excellium account to build, review, backtest, and monitor AI-assisted trading strategies.",
+            "Create your Niveshak account to build, review, backtest, and monitor AI-assisted trading strategies.",
         canonical: "/signup",
     },
     "/privacy": {
-        title: "Privacy Policy — Excellium",
+        title: "Privacy Policy — Niveshak.ai",
         description:
-            "Read how Excellium handles account information, strategy workspace data, and support requests.",
+            "Read how Niveshak.ai handles account information, strategy workspace data, and support requests.",
         canonical: "/privacy",
     },
     "/terms": {
-        title: "Terms of Service — Excellium",
+        title: "Terms of Service — Niveshak.ai",
         description:
-            "Review the terms for using Excellium's AI-assisted strategy drafting, analysis, backtesting, and paper trading tools.",
+            "Review the terms for using Niveshak.ai for AI-assisted strategy drafting, analysis, backtesting, and paper trading.",
         canonical: "/terms",
     },
     "/network-error": {
-        title: "Connection Problem — Excellium",
+        title: "Connection Problem — Niveshak.ai",
         description:
-            "Excellium could not reach the server. Check your connection and retry.",
+            "Niveshak could not reach the server. Check your connection and retry.",
         canonical: "/network-error",
         noindex: true,
     },
     "/404": {
-        title: "Page Not Found — Excellium",
-        description: "The Excellium page you requested was not found.",
+        title: "Page Not Found — Niveshak.ai",
+        description: "The Niveshak.ai page you requested was not found.",
         canonical: "/404",
         noindex: true,
     },
@@ -56,23 +56,23 @@ export function getRouteSeo(path) {
     if (exact) return exact;
     if (cleanPath.startsWith("/home")) {
         return {
-            title: "Dashboard — Excellium",
-            description: "Your Excellium strategy dashboard and recent activity.",
+            title: "Dashboard — Niveshak.ai",
+            description: "Your Niveshak strategy dashboard and recent activity.",
             canonical: "/home",
             noindex: true,
         };
     }
     if (cleanPath.startsWith("/dashboard")) {
         return {
-            title: "AI Core — Excellium",
-            description: "Build and test trading strategies in the Excellium AI Core chat workspace.",
+            title: "AI Core — Niveshak.ai",
+            description: "Chat with Niveshak to build and test trading strategies.",
             canonical: "/dashboard",
             noindex: true,
         };
     }
     if (cleanPath.startsWith("/operations")) {
         return {
-            title: "Operations — Excellium",
+            title: "Operations — Niveshak.ai",
             description: "Monitor deployed paper-trading strategies and simulated trade logs.",
             canonical: "/operations",
             noindex: true,
@@ -80,23 +80,23 @@ export function getRouteSeo(path) {
     }
     if (cleanPath.startsWith("/wallet")) {
         return {
-            title: "Wallet — Excellium",
-            description: "View your Excellium demo account balance and simulated paper-trading activity.",
+            title: "Wallet — Niveshak.ai",
+            description: "View your Niveshak demo account balance and simulated paper-trading activity.",
             canonical: "/wallet",
             noindex: true,
         };
     }
     if (cleanPath.startsWith("/profile")) {
         return {
-            title: "Profile — Excellium",
-            description: "Manage your Excellium account profile.",
+            title: "Profile — Niveshak.ai",
+            description: "Manage your Niveshak account profile.",
             canonical: "/profile",
             noindex: true,
         };
     }
     return {
-        title: "Page Not Found — Excellium",
-        description: "The Excellium page you requested was not found.",
+        title: "Page Not Found — Niveshak.ai",
+        description: "The Niveshak.ai page you requested was not found.",
         canonical: "/404",
         noindex: true,
     };

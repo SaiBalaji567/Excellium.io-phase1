@@ -54,7 +54,7 @@ function StrategyForm({ onInterpret }) {
 
                     <p className="mt-3 max-w-3xl text-base text-[var(--text-secondary)] sm:text-lg">
                         Explain your trading strategy in natural language.
-                        Excellium will interpret it, resolve ambiguities,
+                        Niveshak will interpret it, resolve ambiguities,
                         backtest it and generate production-ready code.
                     </p>
                 </div>

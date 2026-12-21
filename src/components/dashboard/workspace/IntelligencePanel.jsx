@@ -41,11 +41,11 @@ function IntelligencePanel({ children }) {
                 <div className="min-w-0">
 
                     <h2 className="text-lg font-semibold text-[var(--text-primary)] sm:text-xl">
-                        Excellium Intelligence
+                        Niveshak Intelligence
                     </h2>
 
                     <p className="text-sm text-[var(--text-muted)]">
-                        Institutional Strategy Analysis Engine
+                        Your strategy analysis companion
                     </p>
 
                 </div>

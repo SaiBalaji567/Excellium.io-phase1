@@ -8,7 +8,7 @@ function ProtectedRoute({ children }) {
         return (
             <div className="flex min-h-screen items-center justify-center bg-[var(--bg-primary)]">
                 <div className="text-sm text-[var(--text-secondary)]">
-                    Loading Excellium...
+                    Loading Niveshak...
                 </div>
             </div>
         );

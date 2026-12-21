@@ -12,7 +12,7 @@ function Features() {
                 <div className="mb-20 text-center">
 
                     <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
-                        Platform Modules
+                        What Niveshak Can Do
                     </span>
 
                     <h2 className="mt-6 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl">

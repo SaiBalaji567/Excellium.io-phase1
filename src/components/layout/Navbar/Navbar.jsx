@@ -20,7 +20,7 @@ function Navbar() {
                         className="min-w-0 font-mono text-xl font-bold tracking-[0.16em] text-[var(--text-primary)] transition-colors duration-300 hover:text-[var(--green)] sm:text-2xl sm:tracking-[0.2em]"
                         onClick={close}
                     >
-                        EXCELLIUM
+                        NIVESHAK.AI
                     </Link>
 
                     <div className="hidden items-center gap-6 md:flex">

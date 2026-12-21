@@ -2,7 +2,7 @@ const content = {
     interpret: {
         title: "Interpret Strategy",
         description:
-            "Review Excellium's understanding of your trading strategy before moving forward.",
+            "Review how Niveshak understood your trading strategy before moving forward.",
     },
 
     clarify: {

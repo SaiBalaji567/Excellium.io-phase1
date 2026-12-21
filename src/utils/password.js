@@ -1,4 +1,4 @@
-// Password policy helpers for Excellium.
+// Password policy helpers for Niveshak.
 // Enforces a strong password before submission.
 
 export const PASSWORD_MIN_LENGTH = 8;

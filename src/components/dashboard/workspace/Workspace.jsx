@@ -126,7 +126,7 @@ function CodeGenerationPanel() {
 
     const pineCode = `//@version=6
 strategy(
-    "Excellium Strategy",
+    "Niveshak Strategy",
     overlay = true
 )
 
@@ -147,7 +147,7 @@ if strategy.position_size > 0
     )`;
 
     const mql5Code = `//+------------------------------------------------------------------+
-//| Excellium Strategy                                               |
+//| Niveshak Strategy                                               |
 //+------------------------------------------------------------------+
 #property strict
 
@@ -175,7 +175,7 @@ void OnTick()
             0,
             0,
             0,
-            "Excellium Strategy"
+            "Niveshak Strategy"
         );
     }
 }`;

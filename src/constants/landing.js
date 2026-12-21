@@ -4,7 +4,7 @@ export const heroContent = {
     title: "AI Trading.",
 
     description:
-        "Tell Excellium your trading idea in simple words. It helps you build a strategy, test it on past market data, and get ready-to-use code.",
+        "Tell Niveshak your trading idea in simple words. It listens, helps you shape a strategy, tests it on past market data, and gets your code ready.",
 
     primaryButton: "Start Building",
 

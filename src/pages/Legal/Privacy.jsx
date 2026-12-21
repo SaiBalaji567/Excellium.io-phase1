@@ -16,7 +16,7 @@ function Privacy() {
                     <Breadcrumbs items={breadcrumbs} />
                     <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Privacy Policy</h1>
                     <p className="mt-4 leading-7 text-[var(--text-secondary)]">
-                        Excellium respects your privacy. This page explains what information we collect and how we use it.
+                        Niveshak.ai respects your privacy. This page explains what information we collect and how we use it.
                     </p>
 
                     <div className="mt-10 space-y-8 text-[var(--text-secondary)]">
