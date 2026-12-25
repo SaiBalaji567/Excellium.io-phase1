@@ -26,7 +26,7 @@ function AuthCard({ title, subtitle, children }) {
 
                         {/* Logo */}
                         <h1 className="text-center font-mono text-2xl font-bold tracking-[0.16em] text-[var(--text-primary)] sm:text-3xl sm:tracking-[0.2em]">
-                            NIVESHAK.AI
+                            EXCELLIUM
                         </h1>
 
                         {/* Heading */}

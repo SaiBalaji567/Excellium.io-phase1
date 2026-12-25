@@ -143,7 +143,7 @@ function Hero() {
                     <div className="fade-up rounded-3xl border border-[var(--border)] bg-[var(--surface-soft)] px-4 py-8 backdrop-blur-xl sm:px-8 sm:py-10 md:px-16 md:py-12">
 
                         <p className="font-mono text-[clamp(2rem,8vw,4.75rem)] font-bold leading-none tracking-[0.12em] text-[var(--text-primary)] sm:tracking-[0.18em]">
-                            NIVESHAK.AI
+                            EXCELLIUM
                         </p>
 
                         {/* Eyebrow */}

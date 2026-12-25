@@ -8,7 +8,7 @@ const clarification = [
     {
         id: 2,
         question:
-            ": If another valid setup appears while a position is already open, should Niveshak ignore it or open another position?",
+            ": If another valid setup appears while a position is already open, should Excellium ignore it or open another position?",
     },
 ];
 

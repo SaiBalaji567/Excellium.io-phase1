@@ -212,7 +212,7 @@ function Home() {
                 <section className="mx-auto w-full max-w-7xl flex-1 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
                     <div className="max-w-4xl">
                         <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
-                            Niveshak.ai Dashboard
+                            Excellium Dashboard
                         </span>
                         <h1 className="mt-6 text-[clamp(2rem,7vw,3.75rem)] font-bold leading-tight text-[var(--text-primary)]">
                             Welcome back, {name}.
@@ -413,7 +413,7 @@ function Home() {
                                 ) : activityItems.length === 0 ? (
                                     <EmptyState
                                         title="No recent activity"
-                                        description="Your strategy and account updates will appear here as you use Niveshak."
+                                        description="Your strategy and account updates will appear here as you use Excellium."
                                     />
                                 ) : (
                                     activityItems.map((item) => (

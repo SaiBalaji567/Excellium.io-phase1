@@ -11,7 +11,7 @@ class ErrorBoundary extends Component {
     }
 
     componentDidCatch(error, info) {
-        console.error("Niveshak ErrorBoundary caught:", error, info);
+        console.error("Excellium ErrorBoundary caught:", error, info);
         // Optional: send to monitoring service here.
     }
 

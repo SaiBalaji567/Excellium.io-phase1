@@ -641,7 +641,7 @@ function Dashboard() {
                             <div className="mx-auto flex max-w-4xl flex-col gap-5">
                                 {!activeStrategy && messages.length === 0 ? (
                                     <div className="py-8 sm:py-14">
-                                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[var(--green)]">Niveshak AI Core</p>
+                                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[var(--green)]">Excellium AI Core</p>
                                         <h1 className="mt-4 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">Build your strategy in one chat.</h1>
                                         <p className="mt-4 max-w-2xl leading-7 text-[var(--text-secondary)]">
                                             Describe your idea, then test and improve it here.

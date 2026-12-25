@@ -23,7 +23,7 @@ function DashboardNavbar({ ctaLabel = "Open Builder", ctaTo = "/dashboard" }) {
                         onClick={close}
                         className="min-w-0 font-mono text-lg font-bold tracking-[0.14em] text-[var(--text-primary)] transition-colors duration-300 hover:text-[var(--green)] sm:text-2xl sm:tracking-[0.2em]"
                     >
-                        NIVESHAK.AI
+                        EXCELLIUM
                     </Link>
 
                     <nav className="hidden items-center gap-6 md:flex">
