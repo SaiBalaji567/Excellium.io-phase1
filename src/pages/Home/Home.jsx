@@ -62,7 +62,7 @@ function stageLabel(stage) {
 }
 
 function statusTone(stage) {
-    if (stage === "code" || stage === "report") return "bg-[var(--green)]/10 text-[var(--green)]";
+    if (stage === "code" || stage === "report") return "bg-[var(--green-tint)] text-[var(--green-ink)]";
     return "bg-[var(--bg-primary)] text-[var(--text-secondary)]";
 }
 
@@ -73,7 +73,7 @@ function Panel({ title, icon: Icon, action, children }) {
         <section className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-5 sm:p-6">
             <div className="mb-5 flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--green)]/10 text-[var(--green)]">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--green-tint)] text-[var(--green-ink)]">
                         <Icon size={18} />
                     </div>
                     <h2 className="text-xl font-semibold text-[var(--text-primary)]">{title}</h2>
@@ -194,7 +194,7 @@ function Home() {
 
     return (
         <main className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">
-            <div className="pointer-events-none absolute left-1/2 top-0 h-[min(600px,92vw)] w-[min(600px,92vw)] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[180px]" />
+            <div className="pointer-events-none absolute left-1/2 top-0 h-[min(600px,92vw)] w-[min(600px,92vw)] -translate-x-1/2 rounded-full bg-[var(--green-tint)] blur-[180px]" />
             <div
                 className="pointer-events-none absolute inset-0 opacity-[0.04]"
                 style={{
@@ -211,7 +211,7 @@ function Home() {
 
                 <section className="mx-auto w-full max-w-7xl flex-1 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
                     <div className="max-w-4xl">
-                        <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
+                        <span className="inline-flex rounded-full border border-[var(--green-tint-20)] bg-[var(--green-tint)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green-ink)]">
                             Excellium Dashboard
                         </span>
                         <h1 className="mt-6 text-[clamp(2rem,7vw,3.75rem)] font-bold leading-tight text-[var(--text-primary)]">
@@ -238,7 +238,7 @@ function Home() {
                             action={
                                 <Link
                                     to="/operations"
-                                    className="inline-flex items-center gap-1 text-sm font-medium text-[var(--green)] hover:underline"
+                                    className="inline-flex items-center gap-1 text-sm font-medium text-[var(--green-ink)] hover:underline"
                                 >
                                     Open operations
                                     <ArrowRight size={14} />
@@ -306,7 +306,7 @@ function Home() {
                                                                 isOpen
                                                                     ? "text-[var(--text-muted)]"
                                                                     : pnl > 0
-                                                                      ? "text-[var(--green)]"
+                                                                      ? "text-[var(--green-ink)]"
                                                                       : pnl < 0
                                                                         ? "text-red-300"
                                                                         : "text-[var(--text-secondary)]"
@@ -320,7 +320,7 @@ function Home() {
                                                             <span
                                                                 className={`inline-flex rounded-full border px-3 py-1 text-xs font-semibold ${
                                                                     isOpen
-                                                                        ? "border-[var(--green)]/25 bg-[var(--green)]/10 text-[var(--green)]"
+                                                                        ? "border-[var(--green-tint-25)] bg-[var(--green-tint)] text-[var(--green-ink)]"
                                                                         : "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-secondary)]"
                                                                 }`}
                                                             >
@@ -340,7 +340,7 @@ function Home() {
                             title="Your Strategies"
                             icon={FileText}
                             action={
-                                <Link to="/dashboard" className="inline-flex items-center gap-2 text-sm font-medium text-[var(--green)] hover:underline">
+                                <Link to="/dashboard" className="inline-flex items-center gap-2 text-sm font-medium text-[var(--green-ink)] hover:underline">
                                     <Plus size={14} />
                                     New strategy
                                 </Link>
@@ -369,7 +369,7 @@ function Home() {
                                                 </span>
                                                 <Link
                                                     to="/dashboard"
-                                                    className="inline-flex items-center gap-1 text-sm font-medium text-[var(--green)] hover:underline"
+                                                    className="inline-flex items-center gap-1 text-sm font-medium text-[var(--green-ink)] hover:underline"
                                                 >
                                                     Open
                                                     <ArrowRight size={14} />
@@ -398,7 +398,7 @@ function Home() {
                             <div className="space-y-3">
                                 <div className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)]/45 p-4">
                                     <div className="flex items-start gap-3">
-                                        <Clock3 size={16} className="mt-0.5 shrink-0 text-[var(--green)]" />
+                                        <Clock3 size={16} className="mt-0.5 shrink-0 text-[var(--green-ink)]" />
                                         <div>
                                             <p className="text-sm font-medium text-[var(--text-primary)]">Account mode: {accountType === "live" ? "Live" : "Demo"}</p>
                                             <p className="mt-1 text-sm text-[var(--text-secondary)]">

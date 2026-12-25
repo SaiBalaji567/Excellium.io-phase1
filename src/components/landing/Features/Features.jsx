@@ -11,7 +11,7 @@ function Features() {
 
                 <div className="mb-20 text-center">
 
-                    <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
+                    <span className="inline-flex rounded-full border border-[var(--green-tint-20)] bg-[var(--green-tint)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green-ink)]">
                         Platform Modules
                     </span>
 
@@ -34,14 +34,14 @@ function Features() {
 
                             <div className="flex items-start justify-between">
 
-                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--green)]/20 bg-[var(--green)]/10 text-2xl text-[var(--green)]">
+                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--green-tint-20)] bg-[var(--green-tint)] text-2xl text-[var(--green-ink)]">
                                     {feature.icon}
                                 </div>
 
                                 <span
                                     className={`rounded-full px-3 py-1 text-xs font-semibold ${
                                         feature.status === "Live"
-                                            ? "bg-[var(--green)]/10 text-[var(--green)]"
+                                            ? "bg-[var(--green-tint)] text-[var(--green-ink)]"
                                             : "bg-[var(--bg-secondary)] text-[var(--text-secondary)]"
                                     }`}
                                 >
@@ -61,7 +61,7 @@ function Features() {
                             {feature.status === "Live" ? (
                                 <Link
                                     to={feature.route}
-                                    className="mt-8 inline-flex items-center text-sm font-semibold text-[var(--green)] transition-all duration-300 group-hover:translate-x-1"
+                                    className="mt-8 inline-flex items-center text-sm font-semibold text-[var(--green-ink)] transition-all duration-300 group-hover:translate-x-1"
                                 >
                                     {feature.link}
                                 </Link>

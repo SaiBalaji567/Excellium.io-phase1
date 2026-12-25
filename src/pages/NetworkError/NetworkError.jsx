@@ -5,10 +5,10 @@ function NetworkError() {
     return (
         <main className="flex min-h-screen items-center justify-center bg-[var(--bg-primary)] px-6 py-16">
             <div className="w-full max-w-lg text-center">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--green)]">
+                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--green-ink)]">
                     <WifiOff size={24} />
                 </div>
-                <p className="mt-6 font-mono text-sm font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
+                <p className="mt-6 font-mono text-sm font-semibold uppercase tracking-[0.3em] text-[var(--green-ink)]">
                     Network error
                 </p>
                 <h1 className="mt-4 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">

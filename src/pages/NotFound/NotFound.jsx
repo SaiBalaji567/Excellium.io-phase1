@@ -4,7 +4,7 @@ function NotFound() {
     return (
         <main className="flex min-h-screen items-center justify-center bg-[var(--bg-primary)] px-6 py-16">
             <div className="w-full max-w-lg text-center">
-                <p className="font-mono text-sm font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
+                <p className="font-mono text-sm font-semibold uppercase tracking-[0.3em] text-[var(--green-ink)]">
                     404
                 </p>
                 <h1 className="mt-4 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">

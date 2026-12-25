@@ -237,8 +237,8 @@ void OnTick()
                         duration-300
                         ${
                             language === "pine"
-                                ? "border-[var(--green)] bg-[var(--green)]/10"
-                                : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--green)]/50"
+                                ? "border-[var(--green)] bg-[var(--green-tint)]"
+                                : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--green-tint-50)]"
                         }
                     `}
                 >
@@ -249,7 +249,7 @@ void OnTick()
                         </h3>
 
                         {language === "pine" && (
-                            <span className="text-[var(--green)]">
+                            <span className="text-[var(--green-ink)]">
                                 ✓
                             </span>
                         )}
@@ -276,8 +276,8 @@ void OnTick()
                         duration-300
                         ${
                             language === "mql5"
-                                ? "border-[var(--green)] bg-[var(--green)]/10"
-                                : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--green)]/50"
+                                ? "border-[var(--green)] bg-[var(--green-tint)]"
+                                : "border-[var(--border)] bg-[var(--bg-primary)] hover:border-[var(--green-tint-50)]"
                         }
                     `}
                 >
@@ -288,7 +288,7 @@ void OnTick()
                         </h3>
 
                         {language === "mql5" && (
-                            <span className="text-[var(--green)]">
+                            <span className="text-[var(--green-ink)]">
                                 ✓
                             </span>
                         )}
@@ -361,7 +361,7 @@ void OnTick()
                     <span
                         className={
                             generated
-                                ? "text-xs text-[var(--green)]"
+                                ? "text-xs text-[var(--green-ink)]"
                                 : "text-xs text-[var(--text-muted)]"
                         }
                     >

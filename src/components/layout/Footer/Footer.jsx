@@ -29,11 +29,11 @@ function Footer({ variant = "auto" }) {
                                         Platform
                                     </h3>
                                     <nav className="flex flex-col gap-3">
-                                        <Link to="/home" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Home</Link>
-                                        <Link to="/dashboard" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">AI Core</Link>
-                                        <Link to="/operations" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Operations</Link>
-                                        <Link to="/wallet" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Wallet</Link>
-                                        <Link to="/profile" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Profile</Link>
+                                        <Link to="/home" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Home</Link>
+                                        <Link to="/dashboard" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">AI Core</Link>
+                                        <Link to="/operations" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Operations</Link>
+                                        <Link to="/wallet" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Wallet</Link>
+                                        <Link to="/profile" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Profile</Link>
                                     </nav>
                                 </div>
 
@@ -42,10 +42,10 @@ function Footer({ variant = "auto" }) {
                                         Resources
                                     </h3>
                                     <nav className="flex flex-col gap-3">
-                                        <a href="mailto:support@excellium.io" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Support</a>
-                                        <a href="mailto:support@excellium.io?subject=Excellium%20Documentation%20Request" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Documentation</a>
-                                        <Link to="/privacy" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Privacy Policy</Link>
-                                        <Link to="/terms" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Terms of Service</Link>
+                                        <a href="mailto:support@excellium.io" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Support</a>
+                                        <a href="mailto:support@excellium.io?subject=Excellium%20Documentation%20Request" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Documentation</a>
+                                        <Link to="/privacy" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Privacy Policy</Link>
+                                        <Link to="/terms" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Terms of Service</Link>
                                     </nav>
                                 </div>
 
@@ -54,9 +54,9 @@ function Footer({ variant = "auto" }) {
                                         Account
                                     </h3>
                                     <nav className="flex flex-col gap-3">
-                                        <Link to="/profile" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Profile</Link>
-                                        <Link to="/wallet" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Wallet</Link>
-                                        <a href="mailto:support@excellium.io?subject=Excellium%20Support" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Contact</a>
+                                        <Link to="/profile" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Profile</Link>
+                                        <Link to="/wallet" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Wallet</Link>
+                                        <a href="mailto:support@excellium.io?subject=Excellium%20Support" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Contact</a>
                                     </nav>
                                 </div>
                             </>
@@ -67,9 +67,9 @@ function Footer({ variant = "auto" }) {
                                         Product
                                     </h3>
                                     <nav className="flex flex-col gap-3">
-                                        <Link to="/" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Home</Link>
-                                        <a href="/#features" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Features</a>
-                                        <a href="/#faq" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">FAQ</a>
+                                        <Link to="/" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Home</Link>
+                                        <a href="/#features" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Features</a>
+                                        <a href="/#faq" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">FAQ</a>
                                     </nav>
                                 </div>
 
@@ -78,8 +78,8 @@ function Footer({ variant = "auto" }) {
                                         Account
                                     </h3>
                                     <nav className="flex flex-col gap-3">
-                                        <Link to="/login" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Log in</Link>
-                                        <Link to="/signup" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Sign up</Link>
+                                        <Link to="/login" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Log in</Link>
+                                        <Link to="/signup" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Sign up</Link>
                                     </nav>
                                 </div>
 
@@ -88,9 +88,9 @@ function Footer({ variant = "auto" }) {
                                         Legal & Support
                                     </h3>
                                     <nav className="flex flex-col gap-3">
-                                        <a href="mailto:support@excellium.io" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Support</a>
-                                        <Link to="/privacy" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Privacy Policy</Link>
-                                        <Link to="/terms" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green)]">Terms of Service</Link>
+                                        <a href="mailto:support@excellium.io" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Support</a>
+                                        <Link to="/privacy" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Privacy Policy</Link>
+                                        <Link to="/terms" className="text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--green-ink)]">Terms of Service</Link>
                                     </nav>
                                 </div>
                             </>

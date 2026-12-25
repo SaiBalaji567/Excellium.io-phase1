@@ -89,13 +89,13 @@ function ConversationRenderer() {
                                     max-w-full
                                     rounded-2xl
                                     border
-                                    border-[var(--green)]/20
-                                    bg-[var(--green)]/5
+                                    border-[var(--green-tint-20)]
+                                    bg-[var(--green-tint-soft)]
                                     p-6
                                     animate-[fadeIn_.35s]
                                 "
                             >
-                                <h3 className="mb-4 text-lg font-semibold text-[var(--green)]">
+                                <h3 className="mb-4 text-lg font-semibold text-[var(--green-ink)]">
 
                                     Verification Required
 
@@ -184,15 +184,15 @@ function ConversationRenderer() {
                                         max-w-3xl
                                         rounded-2xl
                                         border
-                                        border-[var(--green)]/25
-                                        bg-[var(--green)]/5
+                                        border-[var(--green-tint-25)]
+                                        bg-[var(--green-tint-soft)]
                                         p-8
                                         animate-[fadeIn_.35s]
                                     "
                                 >
                                     <div className="mb-6">
 
-                                        <h3 className="text-2xl font-semibold text-[var(--green)]">
+                                        <h3 className="text-2xl font-semibold text-[var(--green-ink)]">
 
                                             ❓ {block.title}
 

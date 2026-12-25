@@ -140,7 +140,7 @@ function ProgressTracker({ workflowStage }) {
                                                         ? `
                                                             border-[var(--green)]
                                                             bg-[var(--bg-secondary)]
-                                                            text-[var(--green)]
+                                                            text-[var(--green-ink)]
                                                             shadow-[0_0_24px_rgba(45,227,139,.22)]
                                                         `
                                                         : `
@@ -167,7 +167,7 @@ function ProgressTracker({ workflowStage }) {
                                                     inset-[-5px]
                                                     rounded-full
                                                     border
-                                                    border-[var(--green)]/20
+                                                    border-[var(--green-tint-20)]
                                                     animate-pulse
                                                 "
                                             />
@@ -186,7 +186,7 @@ function ProgressTracker({ workflowStage }) {
                                             ${active ? "block" : "hidden sm:block"}
                                             ${
                                                 active
-                                                    ? "font-semibold text-[var(--green)]"
+                                                    ? "font-semibold text-[var(--green-ink)]"
                                                     : completed
                                                         ? "text-[var(--text-primary)]"
                                                         : "text-[var(--text-muted)]"

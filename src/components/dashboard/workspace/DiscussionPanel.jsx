@@ -26,8 +26,8 @@ function ExecutablePlanCard({ plan }) {
     ].filter(([, v]) => v != null && v !== "");
 
     return (
-        <div className="rounded-3xl border border-[var(--green)]/20 bg-[var(--green)]/5 p-5 sm:p-8">
-            <h2 className="text-xl font-semibold text-[var(--green)] sm:text-2xl">
+        <div className="rounded-3xl border border-[var(--green-tint-20)] bg-[var(--green-tint-soft)] p-5 sm:p-8">
+            <h2 className="text-xl font-semibold text-[var(--green-ink)] sm:text-2xl">
                 📋 Executable Plan
             </h2>
             <p className="mt-2 text-sm text-[var(--text-muted)]">
@@ -56,7 +56,7 @@ function DiscussionPanel({ discussion = [], issues = [], verdict = "proceed", po
         <div className="space-y-6">
             {discussion.length > 0 && (
                 <div className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/60 p-5 backdrop-blur-xl sm:p-8">
-                    <h2 className="text-xl font-semibold text-[var(--green)] sm:text-2xl">
+                    <h2 className="text-xl font-semibold text-[var(--green-ink)] sm:text-2xl">
                         🤖 AI Agent Discussion
                     </h2>
                     <p className="mt-2 text-sm text-[var(--text-muted)]">
@@ -69,7 +69,7 @@ function DiscussionPanel({ discussion = [], issues = [], verdict = "proceed", po
                                 key={i}
                                 className="rounded-2xl border border-[var(--border)] bg-[var(--bg-primary)] p-4 sm:p-5"
                             >
-                                <div className="mb-2 text-sm font-semibold text-[var(--green)]">
+                                <div className="mb-2 text-sm font-semibold text-[var(--green-ink)]">
                                     {d.agent}
                                 </div>
                                 <p className="leading-7 text-[var(--text-secondary)]">
@@ -124,7 +124,7 @@ function DiscussionPanel({ discussion = [], issues = [], verdict = "proceed", po
                         <span
                             className={`rounded-full px-4 py-2 text-sm font-semibold ${
                                 verdict === "proceed"
-                                    ? "bg-[var(--green)]/10 text-[var(--green)]"
+                                    ? "bg-[var(--green-tint)] text-[var(--green-ink)]"
                                     : verdict === "impossible"
                                     ? "bg-red-500/10 text-red-400"
                                     : "bg-yellow-500/10 text-yellow-400"

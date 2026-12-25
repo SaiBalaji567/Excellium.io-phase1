@@ -8,7 +8,7 @@ function DashboardNavbar({ ctaLabel = "Open Builder", ctaTo = "/dashboard" }) {
     const navClass = ({ isActive }) =>
         `text-sm font-medium transition-colors duration-300 ${
             isActive
-                ? "text-[var(--green)]"
+                ? "text-[var(--green-ink)]"
                 : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
         }`;
 
@@ -21,7 +21,7 @@ function DashboardNavbar({ ctaLabel = "Open Builder", ctaTo = "/dashboard" }) {
                     <Link
                         to="/home"
                         onClick={close}
-                        className="min-w-0 font-mono text-lg font-bold tracking-[0.14em] text-[var(--text-primary)] transition-colors duration-300 hover:text-[var(--green)] sm:text-2xl sm:tracking-[0.2em]"
+                        className="min-w-0 font-mono text-lg font-bold tracking-[0.14em] text-[var(--text-primary)] transition-colors duration-300 hover:text-[var(--green-ink)] sm:text-2xl sm:tracking-[0.2em]"
                     >
                         EXCELLIUM
                     </Link>
@@ -55,7 +55,7 @@ function DashboardNavbar({ ctaLabel = "Open Builder", ctaTo = "/dashboard" }) {
                     <Link
                         to="/profile"
                         aria-label="Open profile"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-all duration-300 hover:border-[var(--green)] hover:bg-[var(--green)]/10 hover:text-[var(--green)] sm:h-11 sm:w-11"
+                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-secondary)] transition-all duration-300 hover:border-[var(--green)] hover:bg-[var(--green-tint)] hover:text-[var(--green-ink)] sm:h-11 sm:w-11"
                     >
                         <CircleUserRound size={22} />
                     </Link>

@@ -102,14 +102,14 @@ function Profile() {
 
     return (
         <main className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">
-            <div className="pointer-events-none absolute left-1/2 top-0 h-[min(600px,92vw)] w-[min(600px,92vw)] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[180px]" />
+            <div className="pointer-events-none absolute left-1/2 top-0 h-[min(600px,92vw)] w-[min(600px,92vw)] -translate-x-1/2 rounded-full bg-[var(--green-tint)] blur-[180px]" />
             <div className="relative z-10">
                 <DashboardNavbar ctaLabel="Go to Dashboard" ctaTo="/dashboard" />
 
                 <section className="mx-auto max-w-7xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
                     <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
                         <div>
-                            <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
+                            <span className="inline-flex rounded-full border border-[var(--green-tint-20)] bg-[var(--green-tint)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green-ink)]">
                                 Profile
                             </span>
                             <h1 className="mt-4 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
@@ -135,7 +135,7 @@ function Profile() {
                             className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-5 sm:p-8"
                         >
                             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
-                                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[var(--green)]/30 bg-[var(--green)]/10 text-xl font-bold text-[var(--green)] sm:h-20 sm:w-20 sm:text-2xl">
+                                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[var(--green-tint-30)] bg-[var(--green-tint)] text-xl font-bold text-[var(--green-ink)] sm:h-20 sm:w-20 sm:text-2xl">
                                     {initials || <User />}
                                 </div>
                                 <div className="min-w-0">
@@ -207,7 +207,7 @@ function Profile() {
                             </div>
 
                             {error && <p className="mt-4 text-sm text-red-400">{error}</p>}
-                            {message && <p className="mt-4 text-sm text-[var(--green)]">{message}</p>}
+                            {message && <p className="mt-4 text-sm text-[var(--green-ink)]">{message}</p>}
 
                             <button
                                 type="submit"
@@ -237,7 +237,7 @@ function Profile() {
 
                             <div className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-6">
                                 <div className="flex items-center gap-3">
-                                    <Bot size={20} className="text-[var(--green)]" />
+                                    <Bot size={20} className="text-[var(--green-ink)]" />
                                     <h3 className="text-lg font-semibold text-[var(--text-primary)]">
                                         Connected Brokers
                                     </h3>
@@ -252,7 +252,7 @@ function Profile() {
 
                             <div className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-6">
                                 <div className="flex items-center gap-3">
-                                    <FolderOpen size={20} className="text-[var(--green)]" />
+                                    <FolderOpen size={20} className="text-[var(--green-ink)]" />
                                     <h3 className="text-lg font-semibold text-[var(--text-primary)]">
                                         Saved Strategies
                                     </h3>
@@ -262,7 +262,7 @@ function Profile() {
                                 </p>
                                 <Link
                                     to="/dashboard"
-                                    className="mt-4 inline-flex text-sm font-semibold text-[var(--green)] hover:underline"
+                                    className="mt-4 inline-flex text-sm font-semibold text-[var(--green-ink)] hover:underline"
                                 >
                                     Open strategy builder →
                                 </Link>

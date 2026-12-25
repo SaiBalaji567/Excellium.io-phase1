@@ -142,7 +142,7 @@ function Login() {
                 <div className="flex justify-end">
                     <Link
                         to="/forgot-password"
-                        className="text-sm text-[var(--green)] hover:underline"
+                        className="text-sm text-[var(--green-ink)] hover:underline"
                     >
                         Forgot Password?
                     </Link>
@@ -181,7 +181,7 @@ function Login() {
 
                     <Link
                         to="/signup"
-                        className="font-semibold text-[var(--green)] hover:underline"
+                        className="font-semibold text-[var(--green-ink)] hover:underline"
                     >
                         Create Account
                     </Link>

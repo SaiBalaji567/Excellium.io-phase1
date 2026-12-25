@@ -14,13 +14,13 @@ function Button({
 
     const variants = {
         primary:
-            "bg-[var(--green)] text-black shadow-[var(--shadow-button)] hover:-translate-y-1 hover:bg-[var(--green-light)] hover:shadow-[var(--shadow-button-hover)] focus:ring-[var(--green)]/40",
+            "bg-[var(--green)] text-black shadow-[var(--shadow-button)] hover:-translate-y-1 hover:bg-[var(--green-light)] hover:shadow-[var(--shadow-button-hover)] focus:ring-[var(--green-tint-40)]",
 
         secondary:
-            "border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:border-[var(--green)] hover:bg-[var(--bg-card)] focus:ring-[var(--green)]/30",
+            "border border-[var(--border)] bg-[var(--bg-secondary)] text-[var(--text-primary)] hover:border-[var(--green)] hover:bg-[var(--bg-card)] focus:ring-[var(--green-tint-30)]",
 
         ghost:
-            "bg-transparent text-[var(--green)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)] focus:ring-[var(--green)]/30",
+            "bg-transparent text-[var(--green-ink)] hover:bg-[var(--bg-card)] hover:text-[var(--text-primary)] focus:ring-[var(--green-tint-30)]",
     };
 
     const sizes = {

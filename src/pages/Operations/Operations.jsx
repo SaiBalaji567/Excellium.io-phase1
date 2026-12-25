@@ -86,10 +86,10 @@ function formatRelative(value) {
 
 function StatusPill({ status }) {
     const tones = {
-        active: "border-[var(--green)]/25 bg-[var(--green)]/10 text-[var(--green)]",
+        active: "border-[var(--green-tint-25)] bg-[var(--green-tint)] text-[var(--green-ink)]",
         paused: "border-yellow-500/25 bg-yellow-500/10 text-yellow-400",
         stopped: "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-secondary)]",
-        open: "border-[var(--green)]/25 bg-[var(--green)]/10 text-[var(--green)]",
+        open: "border-[var(--green-tint-25)] bg-[var(--green-tint)] text-[var(--green-ink)]",
         closed: "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-secondary)]",
     };
     const labels = {
@@ -117,7 +117,7 @@ function SummaryCard({ label, value, sub, tone }) {
             <p
                 className={`mt-2 text-2xl font-semibold ${
                     tone === "green"
-                        ? "text-[var(--green)]"
+                        ? "text-[var(--green-ink)]"
                         : tone === "red"
                           ? "text-red-400"
                           : "text-[var(--text-primary)]"
@@ -401,7 +401,7 @@ function Operations() {
             <section className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6 lg:px-8">
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="max-w-3xl">
-                        <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
+                        <span className="inline-flex rounded-full border border-[var(--green-tint-20)] bg-[var(--green-tint)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green-ink)]">
                             Paper Trading
                         </span>
                         <h1 className="mt-6 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
@@ -511,7 +511,7 @@ function Operations() {
                 ) : null}
 
                 {notice ? (
-                    <div className="mt-6 rounded-2xl border border-[var(--green)]/20 bg-[var(--green)]/5 p-4 text-sm leading-6 text-[var(--text-secondary)]">
+                    <div className="mt-6 rounded-2xl border border-[var(--green-tint-20)] bg-[var(--green-tint-soft)] p-4 text-sm leading-6 text-[var(--text-secondary)]">
                         {notice}
                     </div>
                 ) : null}
@@ -552,7 +552,7 @@ function Operations() {
                             <div className="flex items-center gap-3">
                                 <Activity
                                     size={18}
-                                    className="text-[var(--green)]"
+                                    className="text-[var(--green-ink)]"
                                 />
                                 <h2 className="text-xl font-semibold text-[var(--text-primary)]">
                                     Strategy Deployment
@@ -732,7 +732,7 @@ function Operations() {
                                                                     disabled={
                                                                         isBusy
                                                                     }
-                                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--green)]/50 disabled:opacity-50"
+                                                                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] transition hover:border-[var(--green-tint-50)] disabled:opacity-50"
                                                                 >
                                                                     <Activity
                                                                         size={14}
@@ -825,7 +825,7 @@ function Operations() {
                             <div className="flex items-center gap-3">
                                 <Shield
                                     size={18}
-                                    className="text-[var(--green)]"
+                                    className="text-[var(--green-ink)]"
                                 />
                                 <h2 className="text-lg font-semibold text-[var(--text-primary)]">
                                     How paper trading works
@@ -851,7 +851,7 @@ function Operations() {
                             </ul>
                             <Link
                                 to="/dashboard"
-                                className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[var(--green)] hover:underline"
+                                className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[var(--green-ink)] hover:underline"
                             >
                                 Open AI Core
                                 <ArrowRight size={14} />
@@ -888,7 +888,7 @@ function Operations() {
                 <div className="mt-8 rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-6">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-3">
-                            <Activity size={18} className="text-[var(--green)]" />
+                            <Activity size={18} className="text-[var(--green-ink)]" />
                             <h2 className="text-xl font-semibold text-[var(--text-primary)]">
                                 Open Positions
                             </h2>
@@ -936,7 +936,7 @@ function Operations() {
                                                         className={`inline-flex items-center gap-1 font-medium ${
                                                             trade.direction ===
                                                             "long"
-                                                                ? "text-[var(--green)]"
+                                                                ? "text-[var(--green-ink)]"
                                                                 : "text-red-300"
                                                         }`}
                                                     >
@@ -979,7 +979,7 @@ function Operations() {
                 <div className="mt-8 rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-6">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-3">
-                            <Activity size={18} className="text-[var(--green)]" />
+                            <Activity size={18} className="text-[var(--green-ink)]" />
                             <h2 className="text-xl font-semibold text-[var(--text-primary)]">
                                 Recent Trades
                             </h2>
@@ -1045,7 +1045,7 @@ function Operations() {
                                                             trade.status === "open"
                                                                 ? "text-[var(--text-muted)]"
                                                                 : pnl > 0
-                                                                  ? "text-[var(--green)]"
+                                                                  ? "text-[var(--green-ink)]"
                                                                   : pnl < 0
                                                                     ? "text-red-300"
                                                                     : "text-[var(--text-secondary)]"

@@ -30,7 +30,7 @@ function IntelligencePanel({ children }) {
                         rounded-full
                         border
                         border-[var(--green)]
-                        bg-[var(--green)]/10
+                        bg-[var(--green-tint)]
                         sm:h-12
                         sm:w-12
                     "

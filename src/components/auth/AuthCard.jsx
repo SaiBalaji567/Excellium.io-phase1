@@ -5,7 +5,7 @@ function AuthCard({ title, subtitle, children }) {
         <section className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">
 
             {/* Background Glow */}
-            <div className="pointer-events-none absolute left-1/2 top-20 h-[min(520px,90vw)] w-[min(520px,90vw)] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[140px]" />
+            <div className="pointer-events-none absolute left-1/2 top-20 h-[min(520px,90vw)] w-[min(520px,90vw)] -translate-x-1/2 rounded-full bg-[var(--green-tint)] blur-[140px]" />
 
             {/* Grid */}
             <div

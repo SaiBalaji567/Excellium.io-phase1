@@ -44,7 +44,7 @@ function Terms() {
                         <section>
                             <h2 className="text-xl font-semibold text-[var(--text-primary)]">Contact</h2>
                             <p className="mt-3 leading-7">
-                                Questions about these terms: <a className="text-[var(--green)] hover:underline" href="mailto:support@excellium.io">support@excellium.io</a>.
+                                Questions about these terms: <a className="text-[var(--green-ink)] hover:underline" href="mailto:support@excellium.io">support@excellium.io</a>.
                             </p>
                         </section>
                     </div>

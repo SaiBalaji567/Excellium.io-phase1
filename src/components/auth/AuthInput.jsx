@@ -56,10 +56,10 @@ function AuthInput({
                         transition-all
                         duration-300
                         placeholder:text-[var(--text-muted)]
-                        hover:border-[var(--green)]/40
+                        hover:border-[var(--green-tint-40)]
                         focus:border-[var(--green)]
                         focus:ring-4
-                        focus:ring-[var(--green)]/10
+                        focus:ring-[var(--green-tint)]
                     "
                 />
 
@@ -75,7 +75,7 @@ function AuthInput({
                             text-[var(--text-muted)]
                             transition-colors
                             duration-300
-                            hover:text-[var(--green)]
+                            hover:text-[var(--green-ink)]
                         "
                     >
                         {showPassword ? (

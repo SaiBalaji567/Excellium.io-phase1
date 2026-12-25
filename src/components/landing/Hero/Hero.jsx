@@ -120,7 +120,7 @@ function Hero() {
             />
 
             {/* Secondary static glow for depth */}
-            <div className="pointer-events-none absolute right-[10%] top-[15%] h-[min(260px,50vw)] w-[min(260px,50vw)] rounded-full bg-[var(--green)]/5 blur-[100px]" />
+            <div className="pointer-events-none absolute right-[10%] top-[15%] h-[min(260px,50vw)] w-[min(260px,50vw)] rounded-full bg-[var(--green-tint-soft)] blur-[100px]" />
 
             {/* Gradient Overlay */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(45,227,139,0.08),transparent_55%)]" />
@@ -147,7 +147,7 @@ function Hero() {
                         </p>
 
                         {/* Eyebrow */}
-                        <span className="mt-5 inline-flex max-w-full select-none items-center rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--green)] sm:mt-6 sm:text-xs sm:tracking-[0.3em]">
+                        <span className="mt-5 inline-flex max-w-full select-none items-center rounded-full border border-[var(--green-tint-20)] bg-[var(--green-tint)] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--green-ink)] sm:mt-6 sm:text-xs sm:tracking-[0.3em]">
                             {heroContent.eyebrow}
                         </span>
 
@@ -157,7 +157,7 @@ function Hero() {
                                 Algo trading
                             </span>
                             <br />
-                            <span className="text-[var(--green)]">AI Trading.</span>
+                            <span className="text-[var(--green-ink)]">AI Trading.</span>
                         </h1>
 
                         {/* Description */}

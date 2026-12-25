@@ -12,7 +12,7 @@ function FAQ() {
         <Section id="faq">
             <Container>
                 <div className="mx-auto max-w-3xl text-center">
-                    <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
+                    <span className="inline-flex rounded-full border border-[var(--green-tint-20)] bg-[var(--green-tint)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green-ink)]">
                         FAQ
                     </span>
                     <h2 className="mt-6 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl">
@@ -41,7 +41,7 @@ function FAQ() {
                                     </span>
                                     <ChevronDown
                                         size={20}
-                                        className={`shrink-0 text-[var(--green)] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
+                                        className={`shrink-0 text-[var(--green-ink)] transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`}
                                     />
                                 </button>
                                 {isOpen && (

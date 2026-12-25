@@ -522,7 +522,7 @@ function Dashboard() {
                 <button
                     type="button"
                     onClick={startNewConversation}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)]/50 px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--green)]/30"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-primary)]/50 px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--green-tint-30)]"
                 >
                     <MessageSquarePlus size={14} />
                     New
@@ -569,7 +569,7 @@ function Dashboard() {
                                     onClick={() => openStrategy(s)}
                                     className={`mb-1 w-full rounded-xl px-3 py-2.5 text-left transition ${
                                         active
-                                            ? "bg-[var(--green)]/10 text-[var(--text-primary)]"
+                                            ? "bg-[var(--green-tint)] text-[var(--text-primary)]"
                                             : "text-[var(--text-secondary)] hover:bg-[var(--bg-primary)]/50 hover:text-[var(--text-primary)]"
                                     }`}
                                 >
@@ -641,7 +641,7 @@ function Dashboard() {
                             <div className="mx-auto flex max-w-4xl flex-col gap-5">
                                 {!activeStrategy && messages.length === 0 ? (
                                     <div className="py-8 sm:py-14">
-                                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[var(--green)]">Excellium AI Core</p>
+                                        <p className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-[var(--green-ink)]">Excellium AI Core</p>
                                         <h1 className="mt-4 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">Build your strategy in one chat.</h1>
                                         <p className="mt-4 max-w-2xl leading-7 text-[var(--text-secondary)]">
                                             Describe your idea, then test and improve it here.
@@ -709,7 +709,7 @@ function Dashboard() {
                                                     key={cmd}
                                                     type="button"
                                                     onClick={() => setInput((v) => (v.startsWith(cmd) ? v : `${cmd} ${v.replace(/^\/\w+\s*/, "")}`.trim() + " "))}
-                                                    className="rounded-md border border-[var(--border)] px-2 py-1 font-mono hover:border-[var(--green)]/30 hover:text-[var(--text-primary)]"
+                                                    className="rounded-md border border-[var(--border)] px-2 py-1 font-mono hover:border-[var(--green-tint-30)] hover:text-[var(--text-primary)]"
                                                 >
                                                     {cmd}
                                                 </button>

@@ -97,7 +97,7 @@ Avoid trading during major news events.`}
                             duration-300
                             focus:border-[var(--green)]
                             focus:ring-4
-                            focus:ring-[var(--green)]/10
+                            focus:ring-[var(--green-tint)]
                             disabled:opacity-60
                         "
                     />
@@ -140,7 +140,7 @@ Avoid trading during major news events.`}
                                 sm:text-base
                                 ${
                                     platform === "pine"
-                                        ? "border-[var(--green)] bg-[var(--green)]/10 text-[var(--green)]"
+                                        ? "border-[var(--green)] bg-[var(--green-tint)] text-[var(--green-ink)]"
                                         : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--green)]"
                                 }
                             `}
@@ -164,7 +164,7 @@ Avoid trading during major news events.`}
                                 sm:text-base
                                 ${
                                     platform === "mql5"
-                                        ? "border-[var(--green)] bg-[var(--green)]/10 text-[var(--green)]"
+                                        ? "border-[var(--green)] bg-[var(--green-tint)] text-[var(--green-ink)]"
                                         : "border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--green)]"
                                 }
                             `}
@@ -178,7 +178,7 @@ Avoid trading during major news events.`}
 
                 <div className="mt-10 rounded-3xl border border-[var(--border)] bg-[var(--bg-primary)] p-6">
 
-                    <h3 className="text-lg font-semibold text-[var(--green)]">
+                    <h3 className="text-lg font-semibold text-[var(--green-ink)]">
                         💡 Best Practices
                     </h3>
 

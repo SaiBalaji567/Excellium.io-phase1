@@ -9,7 +9,7 @@ function Breadcrumbs({ items }) {
                 <span key={`${item.label}-${index}`} className="flex items-center gap-2">
                     {index > 0 && <span aria-hidden="true">/</span>}
                     {item.to ? (
-                        <Link to={item.to} className="hover:text-[var(--green)]">
+                        <Link to={item.to} className="hover:text-[var(--green-ink)]">
                             {item.label}
                         </Link>
                     ) : (

@@ -17,7 +17,7 @@ function Navbar() {
                 <div className="flex h-20 items-center justify-between gap-4">
                     <Link
                         to="/"
-                        className="min-w-0 font-mono text-xl font-bold tracking-[0.16em] text-[var(--text-primary)] transition-colors duration-300 hover:text-[var(--green)] sm:text-2xl sm:tracking-[0.2em]"
+                        className="min-w-0 font-mono text-xl font-bold tracking-[0.16em] text-[var(--text-primary)] transition-colors duration-300 hover:text-[var(--green-ink)] sm:text-2xl sm:tracking-[0.2em]"
                         onClick={close}
                     >
                         EXCELLIUM

@@ -39,7 +39,7 @@ function ThinkingPanel({ onComplete }) {
         >
             <div className="mb-8">
 
-                <h2 className="text-2xl font-semibold text-[var(--green)]">
+                <h2 className="text-2xl font-semibold text-[var(--green-ink)]">
                     🧠 Excellium Intelligence
                 </h2>
 
@@ -79,7 +79,7 @@ function ThinkingPanel({ onComplete }) {
                         return (
                             <div
                                 key={index}
-                                className="animate-pulse font-medium text-[var(--green)]"
+                                className="animate-pulse font-medium text-[var(--green-ink)]"
                             >
                                 ⟳ {step}
                             </div>

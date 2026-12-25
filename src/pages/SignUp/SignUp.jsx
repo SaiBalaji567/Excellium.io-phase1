@@ -162,8 +162,8 @@ function SignUp() {
                 )}
 
                 {success && (
-                    <div className="rounded-xl border border-[var(--green)]/20 bg-[var(--green)]/10 p-4">
-                        <p className="text-sm leading-6 text-[var(--green)]">
+                    <div className="rounded-xl border border-[var(--green-tint-20)] bg-[var(--green-tint)] p-4">
+                        <p className="text-sm leading-6 text-[var(--green-ink)]">
                             {success}
                         </p>
                     </div>
@@ -201,7 +201,7 @@ function SignUp() {
                     Already have an account?{" "}
                     <Link
                         to="/login"
-                        className="font-semibold text-[var(--green)] hover:underline"
+                        className="font-semibold text-[var(--green-ink)] hover:underline"
                     >
                         Sign In
                     </Link>

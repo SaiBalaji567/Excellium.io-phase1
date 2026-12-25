@@ -18,6 +18,16 @@
   --green-dark: #21C876;
   --green-light: #5CF2A6;
 
+  /* Green text and translucent green surfaces (no color-mix dependency) */
+  --green-ink: #2DE38B;
+  --green-tint-soft: rgba(45, 227, 139, 0.05);
+  --green-tint: rgba(45, 227, 139, 0.10);
+  --green-tint-20: rgba(45, 227, 139, 0.20);
+  --green-tint-25: rgba(45, 227, 139, 0.25);
+  --green-tint-30: rgba(45, 227, 139, 0.30);
+  --green-tint-40: rgba(45, 227, 139, 0.40);
+  --green-tint-50: rgba(45, 227, 139, 0.50);
+
   --danger: #EF4444;
   --warning: #F59E0B;
 
@@ -70,6 +80,15 @@
     --green-dark: #129458;
     --green-light: #2AD884;
 
+    --green-ink: #0B7345;
+    --green-tint-soft: rgba(23, 184, 109, 0.06);
+    --green-tint: rgba(23, 184, 109, 0.10);
+    --green-tint-20: rgba(23, 184, 109, 0.22);
+    --green-tint-25: rgba(23, 184, 109, 0.26);
+    --green-tint-30: rgba(23, 184, 109, 0.30);
+    --green-tint-40: rgba(23, 184, 109, 0.38);
+    --green-tint-50: rgba(23, 184, 109, 0.46);
+
     --danger: #DC2626;
     --warning: #D97706;
 
@@ -106,6 +125,15 @@
   --green-dark: #129458;
   --green-light: #2AD884;
 
+  --green-ink: #0B7345;
+  --green-tint-soft: rgba(23, 184, 109, 0.06);
+  --green-tint: rgba(23, 184, 109, 0.10);
+  --green-tint-20: rgba(23, 184, 109, 0.22);
+  --green-tint-25: rgba(23, 184, 109, 0.26);
+  --green-tint-30: rgba(23, 184, 109, 0.30);
+  --green-tint-40: rgba(23, 184, 109, 0.38);
+  --green-tint-50: rgba(23, 184, 109, 0.46);
+
   --danger: #DC2626;
   --warning: #D97706;
 
@@ -124,4 +152,23 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+}
+
+/* Keep status text legible in light mode without changing the dark theme. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) :is(.text-red-200, .text-red-300, .text-red-400, .text-red-200\/80) {
+    color: #B91C1C;
+  }
+
+  :root:not([data-theme="dark"]) :is(.text-yellow-100, .text-yellow-300, .text-yellow-400, .text-yellow-400\/80, .text-yellow-400\/90, .text-yellow-100\/70) {
+    color: #9A5B04;
+  }
+}
+
+:root[data-theme="light"] :is(.text-red-200, .text-red-300, .text-red-400, .text-red-200\/80) {
+  color: #B91C1C;
+}
+
+:root[data-theme="light"] :is(.text-yellow-100, .text-yellow-300, .text-yellow-400, .text-yellow-400\/80, .text-yellow-400\/90, .text-yellow-100\/70) {
+  color: #9A5B04;
 }

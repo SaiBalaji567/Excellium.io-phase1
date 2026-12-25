@@ -76,13 +76,13 @@ function Wallet() {
 
     return (
         <main className="relative min-h-screen overflow-hidden bg-[var(--bg-primary)]">
-            <div className="pointer-events-none absolute left-1/2 top-0 h-[min(600px,92vw)] w-[min(600px,92vw)] -translate-x-1/2 rounded-full bg-[var(--green)]/10 blur-[180px]" />
+            <div className="pointer-events-none absolute left-1/2 top-0 h-[min(600px,92vw)] w-[min(600px,92vw)] -translate-x-1/2 rounded-full bg-[var(--green-tint)] blur-[180px]" />
             <div className="relative z-10 flex min-h-screen flex-col">
                 <DashboardNavbar ctaLabel="Start Trading" ctaTo="/dashboard" />
 
                 <section className="mx-auto w-full max-w-7xl flex-1 px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8">
                     <div className="max-w-3xl">
-                        <span className="inline-flex rounded-full border border-[var(--green)]/20 bg-[var(--green)]/10 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green)]">
+                        <span className="inline-flex rounded-full border border-[var(--green-tint-20)] bg-[var(--green-tint)] px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.3em] text-[var(--green-ink)]">
                             Wallet
                         </span>
                         <h1 className="mt-6 text-[clamp(2rem,6vw,3.25rem)] font-bold leading-tight text-[var(--text-primary)]">
@@ -102,13 +102,13 @@ function Wallet() {
                                         ${balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                     </p>
                                 </div>
-                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--green)]/25 bg-[var(--green)]/10 text-[var(--green)]">
+                                <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[var(--green-tint-25)] bg-[var(--green-tint)] text-[var(--green-ink)]">
                                     <WalletIcon size={24} />
                                 </div>
                             </div>
 
                             <div className="mt-6 flex flex-wrap gap-3">
-                                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${isLive ? "bg-red-500/10 text-red-400" : "bg-[var(--green)]/10 text-[var(--green)]"}`}>
+                                <span className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${isLive ? "bg-red-500/10 text-red-400" : "bg-[var(--green-tint)] text-[var(--green-ink)]"}`}>
                                     {isLive ? "Live account" : "Demo account"}
                                 </span>
                                 <span className="inline-flex rounded-full border border-[var(--border)] bg-[var(--bg-primary)] px-3 py-1 text-xs text-[var(--text-secondary)]">
@@ -124,7 +124,7 @@ function Wallet() {
                             </div>
 
                             <div className="mt-6">
-                                <Link to="/profile" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--green)] hover:underline">
+                                <Link to="/profile" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--green-ink)] hover:underline">
                                     Manage account settings
                                     <ArrowUpRight size={14} />
                                 </Link>
@@ -133,7 +133,7 @@ function Wallet() {
 
                         <div className="rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-6 sm:p-8">
                             <div className="flex items-center gap-3">
-                                <Landmark size={20} className="text-[var(--green)]" />
+                                <Landmark size={20} className="text-[var(--green-ink)]" />
                                 <h2 className="text-xl font-semibold text-[var(--text-primary)]">Deposit / Withdrawal</h2>
                             </div>
                             <p className="mt-3 text-sm leading-6 text-[var(--text-secondary)]">
@@ -159,9 +159,9 @@ function Wallet() {
                                         Withdraw (Unavailable)
                                     </button>
                                 </div>
-                                <div className="rounded-xl border border-[var(--green)]/20 bg-[var(--green)]/5 p-4 text-sm leading-6 text-[var(--text-secondary)]">
+                                <div className="rounded-xl border border-[var(--green-tint-20)] bg-[var(--green-tint-soft)] p-4 text-sm leading-6 text-[var(--text-secondary)]">
                                     <div className="flex items-start gap-2">
-                                        <Shield size={16} className="mt-0.5 shrink-0 text-[var(--green)]" />
+                                        <Shield size={16} className="mt-0.5 shrink-0 text-[var(--green-ink)]" />
                                         <p>
                                             {isLive
                                                 ? "Live mode is on, but payments are not connected yet."
@@ -176,12 +176,12 @@ function Wallet() {
                     <div className="mt-6 rounded-3xl border border-[var(--border)] bg-[var(--bg-secondary)]/55 p-6 sm:p-8">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                             <div className="flex items-center gap-3">
-                                <LineChart size={20} className="text-[var(--green)]" />
+                                <LineChart size={20} className="text-[var(--green-ink)]" />
                                 <h2 className="text-xl font-semibold text-[var(--text-primary)]">Paper trading</h2>
                             </div>
                             <Link
                                 to="/operations"
-                                className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--green)] hover:underline"
+                                className="inline-flex items-center gap-1 text-sm font-semibold text-[var(--green-ink)] hover:underline"
                             >
                                 Open operations
                                 <ArrowRight size={14} />
@@ -211,7 +211,7 @@ function Wallet() {
                                 <p
                                     className={`mt-2 text-2xl font-semibold ${
                                         realizedPnl > 0
-                                            ? "text-[var(--green)]"
+                                            ? "text-[var(--green-ink)]"
                                             : realizedPnl < 0
                                               ? "text-red-300"
                                               : "text-[var(--text-primary)]"

@@ -104,14 +104,14 @@ function formatAge(seconds) {
 }
 
 const VERDICT_STYLES = {
-    promising: "border-[var(--green)]/40 bg-[var(--green)]/10 text-[var(--green)]",
+    promising: "border-[var(--green-tint-40)] bg-[var(--green-tint)] text-[var(--green-ink)]",
     mixed: "border-yellow-500/40 bg-yellow-500/10 text-yellow-300",
     weak: "border-red-500/40 bg-red-500/10 text-red-300",
     insufficient_data: "border-[var(--border)] bg-[var(--bg-primary)] text-[var(--text-secondary)]",
 };
 
 function highlightTone(tone) {
-    if (tone === "positive") return "text-[var(--green)]";
+    if (tone === "positive") return "text-[var(--green-ink)]";
     if (tone === "negative") return "text-red-400";
     if (tone === "warning") return "text-yellow-400";
     return "text-[var(--text-primary)]";
@@ -156,7 +156,7 @@ function describeFilters(filters = []) {
 function Metric({ label, value, tone = "neutral" }) {
     const toneClass =
         tone === "positive"
-            ? "text-[var(--green)]"
+            ? "text-[var(--green-ink)]"
             : tone === "negative"
                 ? "text-red-400"
                 : tone === "warning"
@@ -335,7 +335,7 @@ function ProgressPanel({ currentStep }) {
                             <span
                                 className={
                                     done
-                                        ? "text-[var(--green)]"
+                                        ? "text-[var(--green-ink)]"
                                         : active
                                             ? "text-yellow-400"
                                             : "text-[var(--text-muted)]"
@@ -347,7 +347,7 @@ function ProgressPanel({ currentStep }) {
                             <span
                                 className={
                                     done
-                                        ? "text-[var(--green)]"
+                                        ? "text-[var(--green-ink)]"
                                         : active
                                             ? "text-[var(--text-primary)]"
                                             : "text-[var(--text-muted)]"
@@ -433,7 +433,7 @@ function PerformanceReport({ result, analysis, report, analysisLoading, onRerun 
                 <button
                     type="button"
                     onClick={onRerun}
-                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-5 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--green)] hover:text-[var(--green)]"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-5 py-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--green)] hover:text-[var(--green-ink)]"
                 >
                     <RefreshCw size={16} />
                     Re-run
@@ -562,7 +562,7 @@ function PerformanceReport({ result, analysis, report, analysisLoading, onRerun 
                     </div>
                     <div className="text-right text-sm">
                         <p className="text-[var(--text-muted)]">Final equity</p>
-                        <p className="font-semibold text-[var(--green)]">
+                        <p className="font-semibold text-[var(--green-ink)]">
                             {formatCurrency(metrics.finalEquity)}
                         </p>
                     </div>
@@ -690,7 +690,7 @@ function PerformanceReport({ result, analysis, report, analysisLoading, onRerun 
                                     <span
                                         className={
                                             value >= 0
-                                                ? "text-[10px] text-[var(--green)]"
+                                                ? "text-[10px] text-[var(--green-ink)]"
                                                 : "text-[10px] text-red-400"
                                         }
                                     >
@@ -812,7 +812,7 @@ function PerformanceReport({ result, analysis, report, analysisLoading, onRerun 
                                             <span
                                                 className={
                                                     trade.direction === "long"
-                                                        ? "rounded-full bg-[var(--green)]/10 px-3 py-1 text-xs font-medium text-[var(--green)]"
+                                                        ? "rounded-full bg-[var(--green-tint)] px-3 py-1 text-xs font-medium text-[var(--green-ink)]"
                                                         : "rounded-full bg-red-500/10 px-3 py-1 text-xs font-medium text-red-400"
                                                 }
                                             >
@@ -836,7 +836,7 @@ function PerformanceReport({ result, analysis, report, analysisLoading, onRerun 
                                         <td
                                             className={
                                                 Number(trade.rMultiple) >= 0
-                                                    ? "px-6 py-4 text-[var(--green)]"
+                                                    ? "px-6 py-4 text-[var(--green-ink)]"
                                                     : "px-6 py-4 text-red-400"
                                             }
                                         >
@@ -845,7 +845,7 @@ function PerformanceReport({ result, analysis, report, analysisLoading, onRerun 
                                         <td
                                             className={
                                                 Number(trade.pnl) >= 0
-                                                    ? "px-6 py-4 text-[var(--green)]"
+                                                    ? "px-6 py-4 text-[var(--green-ink)]"
                                                     : "px-6 py-4 text-red-400"
                                             }
                                         >
@@ -885,7 +885,7 @@ function PerformanceReport({ result, analysis, report, analysisLoading, onRerun 
                 </div>
             )}
 
-            <div className="rounded-2xl border border-[var(--green)]/20 bg-[var(--green)]/5 p-7">
+            <div className="rounded-2xl border border-[var(--green-tint-20)] bg-[var(--green-tint-soft)] p-7">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                     <div>
                         <p className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
@@ -939,7 +939,7 @@ function PerformanceReport({ result, analysis, report, analysisLoading, onRerun 
                 {report && (
                     <div className="mt-6 grid gap-6 md:grid-cols-2">
                         <div>
-                            <h4 className="text-sm font-semibold text-[var(--green)]">
+                            <h4 className="text-sm font-semibold text-[var(--green-ink)]">
                                 What worked
                             </h4>
                             {report.strengths?.length ? (
@@ -1006,7 +1006,7 @@ function PerformanceReport({ result, analysis, report, analysisLoading, onRerun 
                 </p>
             </div>
 
-            <div className="rounded-2xl border border-[var(--green)]/30 bg-[var(--green)]/5 p-7">
+            <div className="rounded-2xl border border-[var(--green-tint-30)] bg-[var(--green-tint-soft)] p-7">
                 <h3 className="text-xl font-semibold text-[var(--text-primary)]">
                     Strategy Approval Required
                 </h3>
